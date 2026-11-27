@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asesmen Sumatif Bab 4 — Teorema Pythagoras | Matematika Kelas VIII</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#dbe3ee; --blue:#3730a3; --blue2:#4f46e5; --pale:#eef2ff; --green:#047857; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f6fb; color:var(--ink); font:16px/1.6 Arial, Helvetica, sans-serif; }
+  .page { max-width:900px; margin:24px auto; padding:34px 42px; background:#fff; box-shadow:0 4px 22px #0f172a12; }
+  header { text-align:center; border-bottom:2px solid var(--blue); padding-bottom:18px; margin-bottom:6px; }
+  .school { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  h1 { margin:0; color:var(--blue); font-size:26px; line-height:1.25; }
+  .subtitle { margin:8px 0 0; color:var(--muted); }
+  .meta { margin:6px 0 0; font-size:13px; color:var(--blue2); font-weight:700; }
+  .identity { display:flex; flex-wrap:wrap; gap:10px 24px; margin:18px 0; }
+  .identity span { flex:1 1 180px; border-bottom:1px solid #94a3b8; padding-bottom:5px; }
+  .kisi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:16px 0 8px; font-size:14.5px; }
+  .kisi strong { display:block; margin-bottom:4px; color:var(--blue); font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+  .kisi ul { margin:4px 0 0; padding-left:20px; }
+  .instructions { background:var(--pale); border-left:4px solid var(--blue); padding:14px 18px; margin:16px 0 26px; break-inside:avoid; }
+  .instructions p { margin:4px 0; }
+  .instructions .note { margin-top:10px; padding-top:8px; border-top:1px dashed #c7d2fe; font-size:14px; }
+  h2.sec { margin:34px 0 4px; padding:10px 14px; background:var(--blue); color:#fff; border-radius:8px; font-size:17px; break-after:avoid; }
+  .secnote { margin:0 0 14px; font-size:13.5px; color:var(--muted); font-style:italic; }
+  .question { padding:0 0 18px; margin:0 0 22px; border-bottom:1px solid var(--line); break-inside:avoid; }
+  .qhead { font-weight:700; font-size:17px; margin-bottom:6px; }
+  .tag { display:inline-block; font-size:12px; color:var(--blue); background:var(--pale); padding:3px 8px; border-radius:4px; margin-left:6px; vertical-align:2px; }
+  .topic { color:var(--muted); font-size:13px; font-weight:400; }
+  .stem { margin:6px 0 9px; }
+  .options { list-style:none; padding:0 0 0 12px; margin:0 0 10px; }
+  .options li { margin:3px 0; }
+  .box { display:inline-block; width:13px; height:13px; border:1.5px solid #94a3b8; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+  table.match { width:100%; border-collapse:collapse; margin:8px 0 10px; font-size:15px; }
+  table.match td, table.match th { border:1px solid var(--line); padding:7px 9px; vertical-align:top; }
+  table.match th { background:#f8fafc; font-size:13px; text-align:left; color:#334155; }
+  table.match td.no { width:34px; text-align:center; color:var(--muted); }
+  table.match td.jwb { width:84px; }
+  table.match ol.lis { margin:0; padding-left:0; list-style:none; }
+  table.match ol.lis li { margin:3px 0; }
+  table.match ol.lis li b { display:inline-block; width:18px; color:var(--blue); }
+  .answerline { margin:8px 0 4px; }
+  .answerline span { display:inline-block; min-width:180px; border-bottom:1px solid #94a3b8; }
+  .lines { margin:6px 0 4px; }
+  .lines div { border-bottom:1px solid #cbd5e1; height:26px; }
+  .answer { margin:10px 0 5px; color:var(--green); font-weight:700; }
+  .explanation { margin:0; padding:10px 12px; background:#f8fafc; border-left:3px solid #94a3b8; }
+  .explanation strong { color:#334155; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:30px; }
+  .toolbar { max-width:900px; margin:18px auto 0; display:flex; justify-content:flex-end; gap:10px; padding:0 8px; }
+  button { font:inherit; border:0; border-radius:8px; background:var(--blue); color:#fff; padding:10px 15px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--blue); border:1.5px solid #c7d2fe; }
+  .toolbar .back { display:inline-flex; align-items:center; text-decoration:none; color:var(--blue);
+    background:#fff; border:1.5px solid #c7d2fe; border-radius:8px; padding:10px 15px; font-weight:600;
+    margin-right:auto; }
+  @media print { .toolbar .back { display:none; } }
+  details.solbox { border:1px dashed var(--line); border-radius:8px; margin:10px 0 4px; padding:8px 12px; background:#f8fafc; }
+  details.solbox summary { cursor:pointer; font-weight:600; color:var(--blue); }
+  details.solbox[open] { background:#fff; }
+  .stimulus { margin:10px 0 12px; padding:12px 14px; background:#f8fafc; border:1px solid var(--line); border-left:4px solid var(--blue2); border-radius:0 8px 8px 0; break-inside:avoid; }
+  .stim-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:7px; }
+  .stim-label { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#fff; background:var(--blue2); padding:3px 8px; border-radius:4px; }
+  .stim-span { font-size:12px; color:var(--muted); font-weight:700; }
+  .stim-title { font-weight:700; font-size:15.5px; }
+  .stimulus p { margin:5px 0; }
+  .stimulus table { width:100%; border-collapse:collapse; margin:6px 0; font-size:14.5px; }
+  .stimulus table th, .stimulus table td { border:1px solid var(--line); padding:6px 9px; text-align:left; }
+  .stimulus table th { background:#eef2ff; font-size:13.5px; }
+  .stim-note { font-size:13px; color:var(--muted); font-style:italic; }
+  .formula { margin:6px 0; padding:10px 12px; background:#fff; border:1px dashed #c7d2fe; border-radius:6px; text-align:center; font-size:17px; }
+  figure.denah { margin:8px 0 2px; text-align:center; }
+  figure.denah svg { max-width:100%; height:auto; }
+  figure.denah figcaption { font-size:13px; color:var(--muted); margin-top:2px; }
+  @media(max-width:640px) { .page{margin:0;padding:22px 18px;box-shadow:none} h1{font-size:21px}.toolbar{padding:12px;justify-content:center} table.match{font-size:14px} }
+  @media print {
+    body { background:#fff; font-size:11pt; }
+    .toolbar { display:none; }
+    .page { max-width:none; margin:0; padding:0; box-shadow:none; }
+    .question { break-inside:avoid; }
+    h2.sec { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .instructions, .explanation { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    details.solbox summary { display:none; }
+    details.solbox { border:0; padding:0; background:#fff; }
+    button.ghost { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a class="back" href="index.html">← ATP Kelas VIII</a><button class="ghost" onclick="toggleAll(this)">🔑 Buka semua pembahasan</button><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>
+<main class="page">
+<header>
+  <div class="school">SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo</div>
+  <h1>ASESMEN SUMATIF AKHIR BAB 4</h1>
+  <p class="subtitle">Teorema Pythagoras</p>
+  <p class="meta">20 soal · 5 bentuk soal · skor maksimal 100</p>
+</header>
+
+<div class="identity">
+  <span>Nama: ______________________________</span>
+  <span>Kelas: __________</span>
+  <span>Tanggal: __________________</span>
+</div>
+
+<section class="kisi"><strong>Tujuan pembelajaran yang diukur</strong><ul><li>Menemukan konsep dan menunjukkan kebenaran Teorema Pythagoras pada segitiga siku-siku.</li><li>Menghitung panjang salah satu sisi segitiga siku-siku jika dua sisi lain diketahui.</li><li>Mengidentifikasi jenis segitiga dan menentukan kelompok bilangan tripel Pythagoras.</li><li>Menerapkan Teorema Pythagoras untuk menyelesaikan masalah nyata, termasuk jarak dua titik.</li></ul></section>
+
+<section class="instructions">
+  <strong>Petunjuk pengerjaan</strong>
+  <p><strong>A. Pilihan ganda (soal 1–10)</strong> — 4 poin. Pilih satu jawaban yang paling tepat.</p>
+  <p><strong>B. Pilihan ganda kompleks (soal 11–14)</strong> — 5 poin. Pilih semua jawaban benar; poin penuh bila seluruh pilihan benar terpilih dan tidak ada pilihan salah.</p>
+  <p><strong>C. Menjodohkan (soal 15–16)</strong> — 5 poin. Tulis huruf jawaban pada kolom “Jawaban”.</p>
+  <p><strong>D. Isian singkat (soal 17–18)</strong> — 5 poin. Tulis jawaban akhir pada garis yang tersedia.</p>
+  <p><strong>E. Uraian (soal 19–20)</strong> — 10 poin. Tuliskan langkah penyelesaian secara lengkap.</p>
+  <p><strong>Stimulus.</strong> Sebagian soal menyajikan stimulus (teks, tabel, atau gambar). Bacalah dengan cermat karena datanya menjadi dasar menjawab.</p>
+  <p class="note"><strong>Catatan:</strong> kunci dan pembahasan tertutup. Klik <strong>“Lihat kunci &amp; pembahasan”</strong> pada tiap soal untuk membukanya; bagian yang tertutup tidak ikut tercetak, sehingga hasil cetak merupakan lembar soal bersih.</p>
+</section>
+
+<h2 class="sec">A. Pilihan Ganda</h2>
+<p class="secnote">Soal 1–10 · 4 poin per soal · total 40 poin.</p>
+<section class="question">
+<div class="qhead">Soal 1 <span class="tag">Pilihan Ganda</span> <span class="topic">• Sisi miring</span></div>
+<p class="stem">Sebuah segitiga siku-siku memiliki sisi tegak 6 cm dan 8 cm. Panjang sisi miringnya adalah …</p>
+<ul class="options"><li>A. 10 cm</li><li>B. 12 cm</li><li>C. 14 cm</li><li>D. 48 cm</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> c² = 6² + 8² = 36 + 64 = 100 → c = <strong>10 cm</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 2 <span class="tag">Pilihan Ganda</span> <span class="topic">• Sisi tegak</span></div>
+<p class="stem">Panjang sisi miring sebuah segitiga siku-siku 13 cm dan salah satu sisi tegaknya 5 cm. Panjang sisi tegak lainnya adalah …</p>
+<ul class="options"><li>A. 8 cm</li><li>B. 12 cm</li><li>C. 14 cm</li><li>D. 18 cm</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> b² = 13² − 5² = 169 − 25 = 144 → b = <strong>12 cm</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 3 <span class="tag">Pilihan Ganda</span> <span class="topic">• Tripel Pythagoras</span></div>
+<p class="stem">Kelompok bilangan berikut yang merupakan tripel Pythagoras adalah …</p>
+<ul class="options"><li>A. (5, 12, 14)</li><li>B. (8, 15, 17)</li><li>C. (7, 23, 25)</li><li>D. (9, 12, 16)</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Uji sisi terpanjang: 8² + 15² = 64 + 225 = 289 = 17² ✓. (5, 12, 14): 25 + 144 = 169 ≠ 196 ✗. (7, 23, 25): 49 + 529 = 578 ≠ 625 ✗. (9, 12, 16): 81 + 144 = 225 ≠ 256 ✗.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 4 <span class="tag">Pilihan Ganda</span> <span class="topic">• Jenis segitiga</span></div>
+<p class="stem">Segitiga dengan panjang sisi 9 cm, 12 cm, dan 15 cm berjenis …</p>
+<ul class="options"><li>A. lancip</li><li>B. siku-siku</li><li>C. tumpul</li><li>D. bukan segitiga</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Bandingkan 15² dengan 9² + 12²: 225 = 81 + 144 = 225. Karena keduanya sama, segitiga <strong>siku-siku</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 5 <span class="tag">Pilihan Ganda</span> <span class="topic">• Jenis segitiga</span></div>
+<p class="stem">Segitiga dengan panjang sisi 5 cm, 6 cm, dan 8 cm berjenis …</p>
+<ul class="options"><li>A. siku-siku</li><li>B. lancip</li><li>C. tumpul</li><li>D. bukan segitiga</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Sisi terpanjang 8: 8² = 64 dan 5² + 6² = 25 + 36 = 61. Karena 64 &gt; 61, segitiga bersudut <strong>tumpul</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 6 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penerapan</span></div>
+<p class="stem">Sebuah segitiga siku-siku sama kaki memiliki panjang sisi tegak 7 cm. Panjang sisi miringnya adalah …</p>
+<ul class="options"><li>A. 7 cm</li><li>B. 7√2 cm</li><li>C. 14 cm</li><li>D. 7√3 cm</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Kedua sisi tegak sama panjang: c² = 7² + 7² = 49 + 49 = 98 → c = <strong>7√2 cm</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 7 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penerapan</span></div>
+<p class="stem">Sebuah tangga bersandar pada dinding. Panjang tangga 13 m dan jarak kaki tangga ke dinding 5 m. Tinggi ujung tangga dari tanah adalah …</p>
+<ul class="options"><li>A. 8 m</li><li>B. 10 m</li><li>C. 12 m</li><li>D. 18 m</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> t² = 13² − 5² = 169 − 25 = 144 → t = <strong>12 m</strong>. Sisi miring adalah tangga, bukan tinggi.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 8 <span class="tag">Pilihan Ganda</span> <span class="topic">• Diagonal</span></div>
+<p class="stem">Sebuah persegi panjang berukuran 16 cm × 12 cm. Panjang diagonalnya adalah …</p>
+<ul class="options"><li>A. 18 cm</li><li>B. 20 cm</li><li>C. 24 cm</li><li>D. 28 cm</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> d² = 16² + 12² = 256 + 144 = 400 → d = <strong>20 cm</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-span">· untuk soal 9–10</span> <span class="stim-title">Lapangan sekolah</span></div>
+<p>Lapangan sekolah berbentuk persegi panjang berukuran panjang <strong>24 m</strong> dan lebar <strong>7 m</strong>. Seorang siswa berjalan dari satu sudut lapangan menuju sudut di seberangnya.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 9 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penerapan</span></div>
+<p class="stem">Berdasarkan stimulus, panjang diagonal lapangan tersebut adalah …</p>
+<ul class="options"><li>A. 23 m</li><li>B. 24 m</li><li>C. 25 m</li><li>D. 31 m</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> d² = 24² + 7² = 576 + 49 = 625 → d = <strong>25 m</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 10 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penerapan</span></div>
+<p class="stem">Masih dari stimulus yang sama, selisih jarak jika seorang siswa berjalan menyusuri dua sisi lapangan (24 m + 7 m) dengan berjalan langsung melalui diagonal adalah …</p>
+<ul class="options"><li>A. 4 m</li><li>B. 6 m</li><li>C. 8 m</li><li>D. 10 m</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Menyusuri dua sisi = 24 + 7 = 31 m. Diagonal = 25 m. Selisihnya 31 − 25 = <strong>6 m</strong>.</p>
+</details>
+</section>
+<h2 class="sec">B. Pilihan Ganda Kompleks</h2>
+<p class="secnote">Soal 11–14 · 5 poin per soal · total 20 poin.</p>
+<section class="question">
+<div class="qhead">Soal 11 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Tripel Pythagoras</span></div>
+<p class="stem">Manakah kelompok bilangan berikut yang merupakan tripel Pythagoras?</p>
+<ul class="options"><li><span class="box"></span>A. (6, 8, 10)</li><li><span class="box"></span>B. (5, 12, 13)</li><li><span class="box"></span>C. (9, 12, 16)</li><li><span class="box"></span>D. (7, 24, 25)</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> A: 36 + 64 = 100 ✓. B: 25 + 144 = 169 ✓. D: 49 + 576 = 625 ✓. C: 81 + 144 = 225 ≠ 256 ✗.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 12 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Jenis segitiga</span></div>
+<p class="stem">Perhatikan segitiga dengan panjang sisi 7 cm, 24 cm, dan 25 cm. Pernyataan yang benar adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Segitiga tersebut siku-siku</li><li><span class="box"></span>B. Sudut siku-siku berada di depan sisi 25 cm</li><li><span class="box"></span>C. Kelilingnya 56 cm</li><li><span class="box"></span>D. Luasnya 168 cm²</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> 7² + 24² = 49 + 576 = 625 = 25², jadi siku-siku (A) dan sudut siku-siku menghadap sisi terpanjang 25 cm (B). Keliling = 7 + 24 + 25 = 56 cm (C). Luas = ½ · 7 · 24 = 84 cm², bukan 168 cm² — D salah.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 13 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Segitiga 3-4-5</span></div>
+<p class="stem">Perhatikan segitiga dengan panjang sisi 3 cm, 4 cm, dan 5 cm. Pernyataan yang benar adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Berlaku 3² + 4² = 5²</li><li><span class="box"></span>B. Segitiga tersebut siku-siku</li><li><span class="box"></span>C. Kelilingnya 12 cm</li><li><span class="box"></span>D. Luasnya 20 cm²</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> 9 + 16 = 25 = 5² (A) sehingga segitiga siku-siku (B). Keliling = 3 + 4 + 5 = 12 cm (C). Luas = ½ · 3 · 4 = 6 cm², bukan 20 — D salah.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 14 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Penerapan</span></div>
+<p class="stem">Pernyataan berikut yang benar berdasarkan Teorema Pythagoras adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Jarak titik (0, 0) ke (6, 8) adalah 10 satuan</li><li><span class="box"></span>B. Diagonal persegi bersisi 5 cm adalah 10 cm</li><li><span class="box"></span>C. Tinggi segitiga sama sisi bersisi 4 cm adalah 2√3 cm</li><li><span class="box"></span>D. Diagonal persegi panjang 9 cm × 12 cm adalah 15 cm</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, C, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> A: √(6² + 8²) = 10 ✓. C: tinggi = √(4² − 2²) = √12 = 2√3 ✓. D: √(81 + 144) = √225 = 15 ✓. B salah: diagonal persegi bersisi 5 cm adalah 5√2 ≈ 7,07 cm, bukan 10 cm.</p>
+</details>
+</section>
+<h2 class="sec">C. Menjodohkan</h2>
+<p class="secnote">Soal 15–16 · 5 poin per soal · total 10 poin.</p>
+<section class="question">
+<div class="qhead">Soal 15 <span class="tag">Menjodohkan</span> <span class="topic">• Sisi miring</span></div>
+<p class="stem">Pasangkan setiap pasangan sisi tegak dengan panjang sisi miringnya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>9 dan 12</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> 26</li><li><b>B</b> 17</li><li><b>C</b> 25</li><li><b>D</b> 15</li><li><b>E</b> 20</li></ol></td></tr>
+<tr><td class="no">2</td><td>8 dan 15</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>7 dan 24</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>10 dan 24</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – D, 2 – B, 3 – C, 4 – A</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) √(81 + 144) = √225 = 15 → D. (2) √(64 + 225) = √289 = 17 → B. (3) √(49 + 576) = √625 = 25 → C. (4) √(100 + 576) = √676 = 26 → A. Pilihan E (20) adalah pengecoh.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 16 <span class="tag">Menjodohkan</span> <span class="topic">• Jenis segitiga</span></div>
+<p class="stem">Pasangkan setiap ukuran sisi dengan jenis segitiganya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>9, 12, 15</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> siku-siku</li><li><b>B</b> lancip</li><li><b>C</b> tumpul</li><li><b>D</b> bukan segitiga</li><li><b>E</b> segitiga sembarang</li></ol></td></tr>
+<tr><td class="no">2</td><td>5, 6, 8</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>6, 7, 8</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>1, 2, 3</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – A, 2 – C, 3 – B, 4 – D</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) 225 = 81 + 144 → siku-siku (A). (2) 64 &gt; 25 + 36 = 61 → tumpul (C). (3) 64 &lt; 36 + 49 = 85 → lancip (B). (4) 1 + 2 = 3, tidak memenuhi syarat segitiga (jumlah dua sisi harus &gt; sisi ketiga) → bukan segitiga (D).</p>
+</details>
+</section>
+<h2 class="sec">D. Isian Singkat</h2>
+<p class="secnote">Soal 17–18 · 5 poin per soal · total 10 poin.</p>
+<section class="question">
+<div class="qhead">Soal 17 <span class="tag">Isian</span> <span class="topic">• Sisi miring</span></div>
+<p class="stem">Tentukan panjang sisi miring segitiga siku-siku yang sisi tegaknya 15 cm dan 20 cm.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 25 cm</p>
+<p class="explanation"><strong>Pembahasan:</strong> c² = 15² + 20² = 225 + 400 = 625 → c = <strong>25 cm</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 18 <span class="tag">Isian</span> <span class="topic">• Penerapan</span></div>
+<p class="stem">Sebuah tangga panjangnya 10 m disandarkan pada dinding dengan jarak kaki tangga ke dinding 6 m. Tentukan tinggi ujung tangga dari tanah.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 8 m</p>
+<p class="explanation"><strong>Pembahasan:</strong> t² = 10² − 6² = 100 − 36 = 64 → t = <strong>8 m</strong>.</p>
+</details>
+</section>
+<h2 class="sec">E. Uraian</h2>
+<p class="secnote">Soal 19–20 · 10 poin per soal · total 20 poin.</p>
+<section class="question">
+<div class="qhead">Soal 19 <span class="tag">Uraian</span> <span class="topic">• Perhitungan lengkap</span></div>
+<p class="stem">Sebuah segitiga siku-siku memiliki sisi tegak 9 cm dan 12 cm. Hitunglah panjang sisi miring, luas, dan keliling segitiga tersebut. (Tuliskan langkahnya.)</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: sisi miring 15 cm ; luas 54 cm² ; keliling 36 cm</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Sisi miring:</strong> c² = 9² + 12² = 81 + 144 = 225 → c = <strong>15 cm</strong>.<br><strong>Luas:</strong> ½ × 9 × 12 = <strong>54 cm²</strong>.<br><strong>Keliling:</strong> 9 + 12 + 15 = <strong>36 cm</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Kabel penopang tiang bendera</span></div>
+<p>Sebuah tiang bendera setinggi <strong>12 m</strong> berdiri tegak di lapangan. Dua kabel dipasang dari puncak tiang ke dua titik di tanah: kabel pertama ditambatkan <strong>9 m</strong> dari kaki tiang, kabel kedua <strong>5 m</strong> dari kaki tiang.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 20 <span class="tag">Uraian</span> <span class="topic">• Penerapan</span></div>
+<p class="stem">Berdasarkan stimulus, hitung panjang kedua kabel penopang dan tentukan selisihnya.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: kabel 1 = 15 m ; kabel 2 = 13 m ; selisih 2 m</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Kabel 1:</strong> k² = 12² + 9² = 144 + 81 = 225 → k = <strong>15 m</strong>.<br><strong>Kabel 2:</strong> k² = 12² + 5² = 144 + 25 = 169 → k = <strong>13 m</strong>.<br><strong>Selisih:</strong> 15 − 13 = <strong>2 m</strong>. Semakin dekat titik tambatan ke kaki tiang, semakin pendek kabel yang dibutuhkan.</p>
+</details>
+</section>
+<p class="foot">Asesmen Sumatif Akhir Bab 4 — Teorema Pythagoras<br>Matematika Kelas VIII · SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo<br>Skor: PG 40 + PGK 20 + Menjodohkan 10 + Isian 10 + Uraian 20 = 100</p>
+</main>
+
+<script>
+function toggleAll(btn) {
+  var all = document.querySelectorAll('details.solbox');
+  var anyClosed = Array.prototype.some.call(all, function (d) { return !d.open; });
+  all.forEach(function (d) { d.open = anyClosed; });
+  btn.textContent = anyClosed ? '🔒 Tutup semua pembahasan' : '🔑 Buka semua pembahasan';
+}
+</script>
+</body>
+</html>

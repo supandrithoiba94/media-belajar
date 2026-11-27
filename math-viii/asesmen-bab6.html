@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asesmen Sumatif Bab 6 — Statistika dan Peluang | Matematika Kelas VIII</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#dbe3ee; --blue:#3730a3; --blue2:#4f46e5; --pale:#eef2ff; --green:#047857; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f6fb; color:var(--ink); font:16px/1.6 Arial, Helvetica, sans-serif; }
+  .page { max-width:900px; margin:24px auto; padding:34px 42px; background:#fff; box-shadow:0 4px 22px #0f172a12; }
+  header { text-align:center; border-bottom:2px solid var(--blue); padding-bottom:18px; margin-bottom:6px; }
+  .school { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  h1 { margin:0; color:var(--blue); font-size:26px; line-height:1.25; }
+  .subtitle { margin:8px 0 0; color:var(--muted); }
+  .meta { margin:6px 0 0; font-size:13px; color:var(--blue2); font-weight:700; }
+  .identity { display:flex; flex-wrap:wrap; gap:10px 24px; margin:18px 0; }
+  .identity span { flex:1 1 180px; border-bottom:1px solid #94a3b8; padding-bottom:5px; }
+  .kisi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:16px 0 8px; font-size:14.5px; }
+  .kisi strong { display:block; margin-bottom:4px; color:var(--blue); font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+  .kisi ul { margin:4px 0 0; padding-left:20px; }
+  .instructions { background:var(--pale); border-left:4px solid var(--blue); padding:14px 18px; margin:16px 0 26px; break-inside:avoid; }
+  .instructions p { margin:4px 0; }
+  .instructions .note { margin-top:10px; padding-top:8px; border-top:1px dashed #c7d2fe; font-size:14px; }
+  h2.sec { margin:34px 0 4px; padding:10px 14px; background:var(--blue); color:#fff; border-radius:8px; font-size:17px; break-after:avoid; }
+  .secnote { margin:0 0 14px; font-size:13.5px; color:var(--muted); font-style:italic; }
+  .question { padding:0 0 18px; margin:0 0 22px; border-bottom:1px solid var(--line); break-inside:avoid; }
+  .qhead { font-weight:700; font-size:17px; margin-bottom:6px; }
+  .tag { display:inline-block; font-size:12px; color:var(--blue); background:var(--pale); padding:3px 8px; border-radius:4px; margin-left:6px; vertical-align:2px; }
+  .topic { color:var(--muted); font-size:13px; font-weight:400; }
+  .stem { margin:6px 0 9px; }
+  .options { list-style:none; padding:0 0 0 12px; margin:0 0 10px; }
+  .options li { margin:3px 0; }
+  .box { display:inline-block; width:13px; height:13px; border:1.5px solid #94a3b8; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+  table.match { width:100%; border-collapse:collapse; margin:8px 0 10px; font-size:15px; }
+  table.match td, table.match th { border:1px solid var(--line); padding:7px 9px; vertical-align:top; }
+  table.match th { background:#f8fafc; font-size:13px; text-align:left; color:#334155; }
+  table.match td.no { width:34px; text-align:center; color:var(--muted); }
+  table.match td.jwb { width:84px; }
+  table.match ol.lis { margin:0; padding-left:0; list-style:none; }
+  table.match ol.lis li { margin:3px 0; }
+  table.match ol.lis li b { display:inline-block; width:18px; color:var(--blue); }
+  .answerline { margin:8px 0 4px; }
+  .answerline span { display:inline-block; min-width:180px; border-bottom:1px solid #94a3b8; }
+  .lines { margin:6px 0 4px; }
+  .lines div { border-bottom:1px solid #cbd5e1; height:26px; }
+  .answer { margin:10px 0 5px; color:var(--green); font-weight:700; }
+  .explanation { margin:0; padding:10px 12px; background:#f8fafc; border-left:3px solid #94a3b8; }
+  .explanation strong { color:#334155; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:30px; }
+  .toolbar { max-width:900px; margin:18px auto 0; display:flex; justify-content:flex-end; gap:10px; padding:0 8px; }
+  button { font:inherit; border:0; border-radius:8px; background:var(--blue); color:#fff; padding:10px 15px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--blue); border:1.5px solid #c7d2fe; }
+  .toolbar .back { display:inline-flex; align-items:center; text-decoration:none; color:var(--blue);
+    background:#fff; border:1.5px solid #c7d2fe; border-radius:8px; padding:10px 15px; font-weight:600;
+    margin-right:auto; }
+  @media print { .toolbar .back { display:none; } }
+  details.solbox { border:1px dashed var(--line); border-radius:8px; margin:10px 0 4px; padding:8px 12px; background:#f8fafc; }
+  details.solbox summary { cursor:pointer; font-weight:600; color:var(--blue); }
+  details.solbox[open] { background:#fff; }
+  .stimulus { margin:10px 0 12px; padding:12px 14px; background:#f8fafc; border:1px solid var(--line); border-left:4px solid var(--blue2); border-radius:0 8px 8px 0; break-inside:avoid; }
+  .stim-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:7px; }
+  .stim-label { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#fff; background:var(--blue2); padding:3px 8px; border-radius:4px; }
+  .stim-span { font-size:12px; color:var(--muted); font-weight:700; }
+  .stim-title { font-weight:700; font-size:15.5px; }
+  .stimulus p { margin:5px 0; }
+  .stimulus table { width:100%; border-collapse:collapse; margin:6px 0; font-size:14.5px; }
+  .stimulus table th, .stimulus table td { border:1px solid var(--line); padding:6px 9px; text-align:left; }
+  .stimulus table th { background:#eef2ff; font-size:13.5px; }
+  .stim-note { font-size:13px; color:var(--muted); font-style:italic; }
+  .formula { margin:6px 0; padding:10px 12px; background:#fff; border:1px dashed #c7d2fe; border-radius:6px; text-align:center; font-size:17px; }
+  figure.denah { margin:8px 0 2px; text-align:center; }
+  figure.denah svg { max-width:100%; height:auto; }
+  figure.denah figcaption { font-size:13px; color:var(--muted); margin-top:2px; }
+  @media(max-width:640px) { .page{margin:0;padding:22px 18px;box-shadow:none} h1{font-size:21px}.toolbar{padding:12px;justify-content:center} table.match{font-size:14px} }
+  @media print {
+    body { background:#fff; font-size:11pt; }
+    .toolbar { display:none; }
+    .page { max-width:none; margin:0; padding:0; box-shadow:none; }
+    .question { break-inside:avoid; }
+    h2.sec { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .instructions, .explanation { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    details.solbox summary { display:none; }
+    details.solbox { border:0; padding:0; background:#fff; }
+    button.ghost { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a class="back" href="index.html">← ATP Kelas VIII</a><button class="ghost" onclick="toggleAll(this)">🔑 Buka semua pembahasan</button><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>
+<main class="page">
+<header>
+  <div class="school">SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo</div>
+  <h1>ASESMEN SUMATIF AKHIR BAB 6</h1>
+  <p class="subtitle">Statistika dan Peluang</p>
+  <p class="meta">20 soal · 5 bentuk soal · skor maksimal 100</p>
+</header>
+
+<div class="identity">
+  <span>Nama: ______________________________</span>
+  <span>Kelas: __________</span>
+  <span>Tanggal: __________________</span>
+</div>
+
+<section class="kisi"><strong>Tujuan pembelajaran yang diukur</strong><ul><li>Menganalisis data dan menyajikannya dalam tabel frekuensi, histogram, atau diagram lingkaran.</li><li>Menghitung ukuran pemusatan data (mean, median, modus) dari data tunggal.</li><li>Menentukan ukuran penyebaran data seperti jangkauan dan kuartil.</li><li>Menjelaskan peluang empirik dan peluang teoretik dari suatu kejadian pada percobaan sederhana.</li></ul></section>
+
+<section class="instructions">
+  <strong>Petunjuk pengerjaan</strong>
+  <p><strong>A. Pilihan ganda (soal 1–10)</strong> — 4 poin. Pilih satu jawaban yang paling tepat.</p>
+  <p><strong>B. Pilihan ganda kompleks (soal 11–14)</strong> — 5 poin. Pilih semua jawaban benar; poin penuh bila seluruh pilihan benar terpilih dan tidak ada pilihan salah.</p>
+  <p><strong>C. Menjodohkan (soal 15–16)</strong> — 5 poin. Tulis huruf jawaban pada kolom “Jawaban”.</p>
+  <p><strong>D. Isian singkat (soal 17–18)</strong> — 5 poin. Tulis jawaban akhir pada garis yang tersedia.</p>
+  <p><strong>E. Uraian (soal 19–20)</strong> — 10 poin. Tuliskan langkah penyelesaian secara lengkap.</p>
+  <p><strong>Stimulus.</strong> Sebagian soal menyajikan stimulus (teks, tabel, atau gambar). Bacalah dengan cermat karena datanya menjadi dasar menjawab.</p>
+  <p class="note"><strong>Catatan:</strong> kunci dan pembahasan tertutup. Klik <strong>“Lihat kunci &amp; pembahasan”</strong> pada tiap soal untuk membukanya; bagian yang tertutup tidak ikut tercetak, sehingga hasil cetak merupakan lembar soal bersih.</p>
+</section>
+
+<h2 class="sec">A. Pilihan Ganda</h2>
+<p class="secnote">Soal 1–10 · 4 poin per soal · total 40 poin.</p>
+<section class="question">
+<div class="qhead">Soal 1 <span class="tag">Pilihan Ganda</span> <span class="topic">• Modus</span></div>
+<p class="stem">Modus dari data 7, 8, 5, 9, 7, 6, 7 adalah …</p>
+<ul class="options"><li>A. 6</li><li>B. 7</li><li>C. 8</li><li>D. 9</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Modus adalah nilai yang paling sering muncul. Angka 7 muncul 3 kali, lebih banyak dari yang lain, jadi modusnya <strong>7</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 2 <span class="tag">Pilihan Ganda</span> <span class="topic">• Median</span></div>
+<p class="stem">Median dari data 6, 4, 8, 5, 9, 7 adalah …</p>
+<ul class="options"><li>A. 5</li><li>B. 6</li><li>C. 6,5</li><li>D. 7</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Urutkan: 4, 5, 6, 7, 8, 9. Banyak data genap (6), sehingga median = rata-rata dua data tengah = (6 + 7)/2 = <strong>6,5</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 3 <span class="tag">Pilihan Ganda</span> <span class="topic">• Mean</span></div>
+<p class="stem">Rata-rata (mean) dari data 5, 7, 8, 9, 11 adalah …</p>
+<ul class="options"><li>A. 7,5</li><li>B. 8</li><li>C. 8,5</li><li>D. 9</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Jumlah data = 5 + 7 + 8 + 9 + 11 = 40; banyak data = 5. Mean = 40 : 5 = <strong>8</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 4 <span class="tag">Pilihan Ganda</span> <span class="topic">• Jangkauan</span></div>
+<p class="stem">Jangkauan dari data 12, 7, 15, 9, 20 adalah …</p>
+<ul class="options"><li>A. 8</li><li>B. 12</li><li>C. 13</li><li>D. 20</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Jangkauan = data terbesar − data terkecil = 20 − 7 = <strong>13</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 5 <span class="tag">Pilihan Ganda</span> <span class="topic">• Kuartil</span></div>
+<p class="stem">Kuartil bawah (Q₁) dari data 3, 4, 5, 6, 7, 8, 9 adalah …</p>
+<ul class="options"><li>A. 3</li><li>B. 4</li><li>C. 5</li><li>D. 6</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Median data adalah 6. Kelompok bawah = 3, 4, 5 dengan median 4, sehingga Q₁ = <strong>4</strong> (dan Q₃ = 8).</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 6 <span class="tag">Pilihan Ganda</span> <span class="topic">• Diagram lingkaran</span></div>
+<p class="stem">Dari 40 siswa, 25% di antaranya memilih matematika sebagai mata pelajaran favorit. Banyak siswa yang memilih matematika adalah …</p>
+<ul class="options"><li>A. 8 siswa</li><li>B. 10 siswa</li><li>C. 12 siswa</li><li>D. 14 siswa</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> 25% × 40 = ¼ × 40 = <strong>10 siswa</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 7 <span class="tag">Pilihan Ganda</span> <span class="topic">• Peluang teoretik</span></div>
+<p class="stem">Sebuah dadu dilempar satu kali. Peluang muncul mata dadu bilangan prima adalah …</p>
+<ul class="options"><li>A. 1/6</li><li>B. 1/3</li><li>C. 1/2</li><li>D. 2/3</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Bilangan prima pada dadu: 2, 3, 5 → 3 dari 6 kemungkinan. P = 3/6 = <strong>1/2</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 8 <span class="tag">Pilihan Ganda</span> <span class="topic">• Peluang teoretik</span></div>
+<p class="stem">Dalam sebuah kantong terdapat 5 kelereng merah, 3 kelereng biru, dan 2 kelereng hijau. Peluang terambil kelereng biru adalah …</p>
+<ul class="options"><li>A. 1/10</li><li>B. 2/10</li><li>C. 3/10</li><li>D. 5/10</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Banyak kelereng = 5 + 3 + 2 = 10, kelereng biru 3. P(biru) = <strong>3/10</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-span">· untuk soal 9–10</span> <span class="stim-title">Nilai ulangan matematika</span></div>
+<p>Nilai ulangan matematika 20 siswa kelas VIII disajikan pada tabel berikut.</p>
+<table><tr><th>Nilai</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td>Frekuensi (siswa)</td><td>3</td><td>5</td><td>8</td><td>3</td><td>1</td></tr></table>
+</div>
+<section class="question">
+<div class="qhead">Soal 9 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penyajian data</span></div>
+<p class="stem">Berdasarkan stimulus, modus nilai ulangan tersebut adalah …</p>
+<ul class="options"><li>A. 7</li><li>B. 8</li><li>C. 9</li><li>D. 10</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Frekuensi terbesar ada pada nilai 8, yaitu 8 siswa. Jadi modusnya <strong>8</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 10 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penyajian data</span></div>
+<p class="stem">Masih dari stimulus yang sama, rata-rata (mean) nilai ulangan tersebut adalah …</p>
+<ul class="options"><li>A. 7,4</li><li>B. 7,5</li><li>C. 7,7</li><li>D. 8,0</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Jumlah nilai = 6(3) + 7(5) + 8(8) + 9(3) + 10(1) = 18 + 35 + 64 + 27 + 10 = 154. Banyak siswa = 3 + 5 + 8 + 3 + 1 = 20. Mean = 154 : 20 = <strong>7,7</strong>.</p>
+</details>
+</section>
+<h2 class="sec">B. Pilihan Ganda Kompleks</h2>
+<p class="secnote">Soal 11–14 · 5 poin per soal · total 20 poin.</p>
+<section class="question">
+<div class="qhead">Soal 11 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Ukuran pemusatan</span></div>
+<p class="stem">Pernyataan yang benar tentang ukuran pemusatan data adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Mean dipengaruhi nilai data yang sangat ekstrem</li><li><span class="box"></span>B. Median tidak dipengaruhi nilai ekstrem</li><li><span class="box"></span>C. Modus adalah nilai yang paling sering muncul</li><li><span class="box"></span>D. Mean selalu sama dengan median</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> A, B, dan C benar. D salah: mean dan median hanya sama pada data yang simetris, sehingga tidak selalu.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 12 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Ukuran data</span></div>
+<p class="stem">Perhatikan data 4, 6, 6, 8, 10. Pernyataan yang benar adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Mean = 6,8</li><li><span class="box"></span>B. Median = 6</li><li><span class="box"></span>C. Modus = 6</li><li><span class="box"></span>D. Jangkauan = 5</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Mean = 34 : 5 = 6,8 (A); data tengah 6 (B); nilai tersering 6 (C). Jangkauan = 10 − 4 = 6, bukan 5 — D salah.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 13 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Peluang</span></div>
+<p class="stem">Pernyataan yang benar tentang peluang suatu kejadian adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Nilai peluang selalu antara 0 dan 1</li><li><span class="box"></span>B. Peluang kejadian mustahil adalah 0</li><li><span class="box"></span>C. Peluang muncul mata dadu 7 adalah 0</li><li><span class="box"></span>D. Peluang muncul mata dadu genap adalah 1/3</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> A, B, dan C benar. D salah: mata dadu genap 2, 4, 6 → 3/6 = 1/2, bukan 1/3.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 14 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Penyajian data</span></div>
+<p class="stem">Pernyataan yang benar tentang penyajian data adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Histogram digunakan untuk menyajikan data berkelompok</li><li><span class="box"></span>B. Diagram lingkaran menunjukkan proporsi setiap kategori</li><li><span class="box"></span>C. Tabel frekuensi hanya memuat nilai data terbesar</li><li><span class="box"></span>D. Diagram batang dapat menyajikan data kategori</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> A, B, dan D benar. C salah: tabel frekuensi memuat seluruh nilai data beserta frekuensinya, bukan hanya nilai terbesar.</p>
+</details>
+</section>
+<h2 class="sec">C. Menjodohkan</h2>
+<p class="secnote">Soal 15–16 · 5 poin per soal · total 10 poin.</p>
+<section class="question">
+<div class="qhead">Soal 15 <span class="tag">Menjodohkan</span> <span class="topic">• Ukuran data</span></div>
+<p class="stem">Untuk data 5, 6, 6, 7, 9, 12, pasangkan setiap ukuran dengan nilainya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>modus</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> 6</li><li><b>B</b> 7,5</li><li><b>C</b> 5</li><li><b>D</b> 6,5</li><li><b>E</b> 7</li></ol></td></tr>
+<tr><td class="no">2</td><td>mean</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>kuartil bawah (Q₁)</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>jangkauan</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – A, 2 – B, 3 – C, 4 – E</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) Modus = 6 → A. (2) Jumlah = 45, n = 6 → mean = 45/6 = 7,5 → B. (3) Data terurut 5, 6, 6, 7, 9, 12; median = (6 + 7)/2 = 6,5; kelompok bawah 5, 6, 6 → Q₁ = 5 → C. (4) Jangkauan = 12 − 5 = 7 → E. Pilihan D (6,5) adalah median, bukan Q₁.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 16 <span class="tag">Menjodohkan</span> <span class="topic">• Peluang</span></div>
+<p class="stem">Pasangkan setiap kejadian dengan nilai peluangnya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>dadu muncul angka lebih dari 4</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> 1/2</li><li><b>B</b> 3/10</li><li><b>C</b> 1/3</li><li><b>D</b> 1/6</li><li><b>E</b> 2/3</li></ol></td></tr>
+<tr><td class="no">2</td><td>koin muncul sisi gambar</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>dadu muncul angka 2</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>terambil bola merah dari 3 merah dan 7 bola lain</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – C, 2 – A, 3 – D, 4 – B</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) Angka 5 dan 6 → 2/6 = 1/3 → C. (2) 1 dari 2 sisi → 1/2 → A. (3) 1 dari 6 → 1/6 → D. (4) 3 dari 10 bola → 3/10 → B. Pilihan E (2/3) adalah pengecoh.</p>
+</details>
+</section>
+<h2 class="sec">D. Isian Singkat</h2>
+<p class="secnote">Soal 17–18 · 5 poin per soal · total 10 poin.</p>
+<section class="question">
+<div class="qhead">Soal 17 <span class="tag">Isian</span> <span class="topic">• Median</span></div>
+<p class="stem">Tentukan median dari data 4, 7, 7, 9, 10, 12.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 8</p>
+<p class="explanation"><strong>Pembahasan:</strong> Banyak data 6 (genap). Dua data tengah adalah 7 dan 9, sehingga median = (7 + 9)/2 = <strong>8</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 18 <span class="tag">Isian</span> <span class="topic">• Peluang teoretik</span></div>
+<p class="stem">Dalam sebuah kotak terdapat 4 bola merah dan 6 bola putih. Tentukan peluang terambil bola putih.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 3/5</p>
+<p class="explanation"><strong>Pembahasan:</strong> Banyak bola = 10, bola putih = 6. P(putih) = 6/10 = <strong>3/5</strong>.</p>
+</details>
+</section>
+<h2 class="sec">E. Uraian</h2>
+<p class="secnote">Soal 19–20 · 10 poin per soal · total 20 poin.</p>
+<section class="question">
+<div class="qhead">Soal 19 <span class="tag">Uraian</span> <span class="topic">• Ukuran pemusatan dan penyebaran</span></div>
+<p class="stem">Diketahui data nilai ulangan 8 siswa: 60, 65, 70, 70, 75, 80, 85, 95. Tentukan mean, median, modus, dan jangkauan data tersebut. (Tuliskan langkahnya.)</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: mean 75 ; median 72,5 ; modus 70 ; jangkauan 35</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Mean:</strong> jumlah = 60 + 65 + 70 + 70 + 75 + 80 + 85 + 95 = 600; n = 8 → 600 : 8 = <strong>75</strong>.<br><strong>Median:</strong> data sudah terurut, dua data tengah 70 dan 75 → (70 + 75)/2 = <strong>72,5</strong>.<br><strong>Modus:</strong> nilai 70 muncul dua kali, paling sering → <strong>70</strong>.<br><strong>Jangkauan:</strong> 95 − 60 = <strong>35</strong>.<br><em>Catatan:</em> data 95 adalah pencilan, sehingga mean (75) lebih besar daripada median (72,5).</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Percobaan pelemparan dadu</span></div>
+<p>Sebuah dadu dilempar <strong>50 kali</strong>. Hasilnya dicatat dalam tabel berikut.</p>
+<table><tr><th>Mata dadu</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>Frekuensi</td><td>9</td><td>7</td><td>8</td><td><strong>8</strong></td><td>10</td><td>8</td></tr></table>
+<p class="stim-note">Periksa dahulu apakah jumlah seluruh frekuensi sama dengan banyaknya pelemparan.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 20 <span class="tag">Uraian</span> <span class="topic">• Peluang empirik</span></div>
+<p class="stem">Berdasarkan stimulus, tentukan peluang empirik munculnya mata dadu 4, bandingkan dengan peluang teoretiknya, lalu berikan kesimpulan.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: peluang empirik 8/50 = 0,16 ; teoretik 1/6 ≈ 0,167 ; selisihnya kecil sehingga hasilnya mendekati teoretik</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Langkah 1.</strong> Jumlah frekuensi = 9 + 7 + 8 + 8 + 10 + 8 = 50, sesuai banyak pelemparan.<br><strong>Langkah 2.</strong> Peluang empirik mata dadu 4 = 8/50 = <strong>0,16</strong>.<br><strong>Langkah 3.</strong> Peluang teoretik = 1/6 ≈ <strong>0,167</strong>.<br><strong>Kesimpulan:</strong> selisih 0,16 dan 0,167 sangat kecil. Semakin banyak percobaan dilakukan, peluang empirik cenderung mendekati peluang teoretik.</p>
+</details>
+</section>
+<p class="foot">Asesmen Sumatif Akhir Bab 6 — Statistika dan Peluang<br>Matematika Kelas VIII · SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo<br>Skor: PG 40 + PGK 20 + Menjodohkan 10 + Isian 10 + Uraian 20 = 100</p>
+</main>
+
+<script>
+function toggleAll(btn) {
+  var all = document.querySelectorAll('details.solbox');
+  var anyClosed = Array.prototype.some.call(all, function (d) { return !d.open; });
+  all.forEach(function (d) { d.open = anyClosed; });
+  btn.textContent = anyClosed ? '🔒 Tutup semua pembahasan' : '🔑 Buka semua pembahasan';
+}
+</script>
+</body>
+</html>

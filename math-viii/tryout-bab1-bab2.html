@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Out Matematika Kelas VIII — Bab 1 &amp; Bab 2</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#dbe3ee; --blue:#3730a3; --blue2:#4f46e5; --pale:#eef2ff; --green:#047857; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f6fb; color:var(--ink); font:16px/1.6 Arial, Helvetica, sans-serif; }
+  .page { max-width:900px; margin:24px auto; padding:34px 42px; background:#fff; box-shadow:0 4px 22px #0f172a12; }
+  header { text-align:center; border-bottom:2px solid var(--blue); padding-bottom:18px; margin-bottom:6px; }
+  .school { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  h1 { margin:0; color:var(--blue); font-size:26px; line-height:1.25; }
+  .subtitle { margin:8px 0 0; color:var(--muted); }
+  .meta { margin:6px 0 0; font-size:13px; color:var(--blue2); font-weight:700; }
+  .identity { display:flex; flex-wrap:wrap; gap:10px 24px; margin:18px 0; }
+  .identity span { flex:1 1 180px; border-bottom:1px solid #94a3b8; padding-bottom:5px; }
+  .instructions { background:var(--pale); border-left:4px solid var(--blue); padding:14px 18px; margin:18px 0 26px; break-inside:avoid; }
+  .instructions p { margin:4px 0; }
+  .instructions .note { margin-top:10px; padding-top:8px; border-top:1px dashed #c7d2fe; font-size:14px; }
+  h2.sec { margin:34px 0 4px; padding:10px 14px; background:var(--blue); color:#fff; border-radius:8px; font-size:17px; letter-spacing:.01em; break-after:avoid; }
+  .secnote { margin:0 0 14px; font-size:13.5px; color:var(--muted); font-style:italic; }
+  .question { padding:0 0 18px; margin:0 0 22px; border-bottom:1px solid var(--line); break-inside:avoid; }
+  .qhead { font-weight:700; font-size:17px; margin-bottom:6px; }
+  .tag { display:inline-block; font-size:12px; color:var(--blue); background:var(--pale); padding:3px 8px; border-radius:4px; margin-left:6px; vertical-align:2px; }
+  .topic { color:var(--muted); font-size:13px; font-weight:400; }
+  .stem { margin:6px 0 9px; }
+  .options { list-style:none; padding:0 0 0 12px; margin:0 0 10px; }
+  .options li { margin:3px 0; }
+  .options.chk li { padding-left:2px; }
+  .box { display:inline-block; width:13px; height:13px; border:1.5px solid #94a3b8; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+  table.match { width:100%; border-collapse:collapse; margin:8px 0 10px; font-size:15px; }
+  table.match td, table.match th { border:1px solid var(--line); padding:7px 9px; vertical-align:top; }
+  table.match th { background:#f8fafc; font-size:13px; text-align:left; color:#334155; }
+  table.match td.no { width:34px; text-align:center; color:var(--muted); }
+  table.match td.jwb { width:84px; }
+  table.match ol.lis { margin:0; padding-left:0; list-style:none; }
+  table.match ol.lis li { margin:3px 0; }
+  table.match ol.lis li b { display:inline-block; width:18px; color:var(--blue); }
+  .answerline { margin:8px 0 4px; }
+  .answerline span { display:inline-block; min-width:180px; border-bottom:1px solid #94a3b8; }
+  .lines { margin:6px 0 4px; }
+  .lines div { border-bottom:1px solid #cbd5e1; height:26px; }
+  .answer { margin:10px 0 5px; color:var(--green); font-weight:700; }
+  .explanation { margin:0; padding:10px 12px; background:#f8fafc; border-left:3px solid #94a3b8; }
+  .explanation strong { color:#334155; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:30px; }
+  .toolbar { max-width:900px; margin:18px auto 0; display:flex; justify-content:flex-end; gap:10px; padding:0 8px; }
+  button { font:inherit; border:0; border-radius:8px; background:var(--blue); color:#fff; padding:10px 15px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--blue); border:1.5px solid #c7d2fe; }
+  @media print { button.ghost { display:none; } }
+  details.solbox { border:1px dashed var(--line); border-radius:8px; margin:10px 0 4px; padding:8px 12px; background:#f8fafc; }
+  details.solbox summary { cursor:pointer; font-weight:600; color:var(--blue); }
+  details.solbox[open] { background:#fff; }
+  .stimulus { margin:10px 0 12px; padding:12px 14px; background:#f8fafc; border:1px solid var(--line); border-left:4px solid var(--blue2); border-radius:0 8px 8px 0; break-inside:avoid; }
+  .stim-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:7px; }
+  .stim-label { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#fff; background:var(--blue2); padding:3px 8px; border-radius:4px; }
+  .stim-span { font-size:12px; color:var(--muted); font-weight:700; }
+  .stim-title { font-weight:700; font-size:15.5px; }
+  .stimulus p { margin:5px 0; }
+  .stimulus table { width:100%; border-collapse:collapse; margin:6px 0; font-size:14.5px; }
+  .stimulus table th, .stimulus table td { border:1px solid var(--line); padding:6px 9px; text-align:left; }
+  .stimulus table th { background:#eef2ff; font-size:13.5px; }
+  .stim-note { font-size:13px; color:var(--muted); font-style:italic; }
+  .formula { margin:6px 0; padding:10px 12px; background:#fff; border:1px dashed #c7d2fe; border-radius:6px; text-align:center; font-size:17px; }
+  figure.denah { margin:8px 0 2px; text-align:center; }
+  figure.denah svg { max-width:100%; height:auto; }
+  figure.denah figcaption { font-size:13px; color:var(--muted); margin-top:2px; }
+  @media(max-width:640px) { .page{margin:0;padding:22px 18px;box-shadow:none} h1{font-size:21px}.toolbar{padding:12px;justify-content:center} table.match{font-size:14px} }
+  @media print {
+    body { background:#fff; font-size:11pt; }
+    .toolbar { display:none; }
+    .page { max-width:none; margin:0; padding:0; box-shadow:none; }
+    .question { break-inside:avoid; }
+    h2.sec { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .instructions, .explanation { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    details.solbox summary { display:none; }
+    details.solbox { border:0; padding:0; background:#fff; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><button class="ghost" onclick="toggleAll(this)">🔑 Buka semua pembahasan</button><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>
+<main class="page">
+<header>
+  <div class="school">SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo</div>
+  <h1>TRY OUT MATEMATIKA KELAS VIII</h1>
+  <p class="subtitle">Bab 1 Menyederhanakan Bentuk Aljabar &middot; Bab 2 Sistem Persamaan Linear Dua Variabel</p>
+  <p class="meta">50 soal &middot; 5 bentuk soal &middot; bobot 2 poin per soal &middot; skor maksimal 100</p>
+</header>
+
+<div class="identity">
+  <span>Nama: ______________________________</span>
+  <span>Kelas: __________</span>
+  <span>Tanggal: __________________</span>
+</div>
+
+<section class="instructions">
+  <strong>Petunjuk pengerjaan</strong>
+  <p><strong>A. Pilihan ganda (soal 1–25).</strong> Pilih satu jawaban yang paling tepat.</p>
+  <p><strong>B. Pilihan ganda kompleks (soal 26–35).</strong> Pilih semua jawaban yang benar; jawabannya dapat lebih dari satu. Poin penuh diperoleh jika seluruh pilihan benar terpilih dan tidak ada pilihan salah yang terpilih.</p>
+  <p><strong>C. Menjodohkan (soal 36–40).</strong> Pasangkan setiap pernyataan di kolom kiri dengan satu pilihan huruf di kolom kanan.</p>
+  <p><strong>D. Isian singkat (soal 41–45).</strong> Tulis jawaban akhir secara singkat pada garis yang tersedia.</p>
+  <p><strong>E. Uraian (soal 46–50).</strong> Tuliskan langkah penyelesaian secara lengkap dan rapi.</p>
+  <p><strong>Stimulus.</strong> Sebagian soal menyajikan stimulus berupa teks, tabel, atau gambar sebelum pertanyaan. Bacalah stimulus dengan cermat karena datanya menjadi dasar menjawab — satu stimulus dapat dipakai untuk lebih dari satu soal.</p>
+  <p class="note"><strong>Catatan:</strong> Kunci jawaban dan pembahasan disembunyikan. Klik <strong>“Lihat kunci &amp; pembahasan”</strong> di bawah setiap soal untuk membukanya. Bagian yang masih tertutup tidak ikut tercetak, sehingga menekan <strong>Cetak</strong> langsung menghasilkan lembar soal bersih untuk siswa. Guru dapat menekan tombol <strong>“Buka semua pembahasan”</strong> lebih dahulu bila ingin mencetak versi lengkap beserta kunci.</p>
+</section>
+
+<h2 class="sec">A. Pilihan Ganda</h2>
+<p class="secnote">Soal 1–25 · pilih satu jawaban yang paling tepat · 2 poin per soal.</p>
+<section class="question">
+<div class="qhead">Soal 1 <span class="tag">Pilihan Ganda</span> <span class="topic">• Suku dan variabel</span></div>
+<p class="stem">Banyak suku pada bentuk aljabar 5x² − 3xy + 7y − 9 adalah …</p>
+<ul class="options"><li>A. 2 suku</li><li>B. 3 suku</li><li>C. 4 suku</li><li>D. 5 suku</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Suku-suku dipisahkan oleh tanda + atau −. Bentuk tersebut tersusun dari 5x², −3xy, 7y, dan −9, sehingga banyaknya suku ada <strong>4 suku</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 2 <span class="tag">Pilihan Ganda</span> <span class="topic">• Koefisien dan konstanta</span></div>
+<p class="stem">Koefisien x pada bentuk aljabar 4x² − 7x + 2 adalah …</p>
+<ul class="options"><li>A. 4</li><li>B. −7</li><li>C. 7</li><li>D. 2</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Koefisien adalah bilangan yang mengalikan variabel. Pada suku −7x, bilangan yang mengalikan x adalah <strong>−7</strong> (tanda minus ikut terbawa). Angka 4 adalah koefisien x², sedangkan 2 adalah konstanta.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 3 <span class="tag">Pilihan Ganda</span> <span class="topic">• Suku sejenis</span></div>
+<p class="stem">Suku yang sejenis dengan 6a²b adalah …</p>
+<ul class="options"><li>A. 6ab²</li><li>B. −2a²b</li><li>C. 6ab</li><li>D. 3a²b²</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Dua suku disebut sejenis jika variabelnya sama <em>dan</em> pangkat masing-masing variabel juga sama. 6a²b dan −2a²b sama-sama memuat a² dan b, jadi keduanya sejenis. Pada 6ab² pangkat a dan b tertukar, pada 6ab pangkatnya berbeda, dan pada 3a²b² ada variabel b² yang tidak dimiliki 6a²b.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 4 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penjumlahan bentuk aljabar</span></div>
+<p class="stem">Hasil dari (7p − 4q) + (3p + 9q) adalah …</p>
+<ul class="options"><li>A. 10p + 5q</li><li>B. 10p − 13q</li><li>C. 4p + 5q</li><li>D. 4p − 13q</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Kelompokkan suku sejenis: (7p + 3p) + (−4q + 9q) = <strong>10p + 5q</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 5 <span class="tag">Pilihan Ganda</span> <span class="topic">• Pengurangan bentuk aljabar</span></div>
+<p class="stem">Hasil dari (5m + 3n) − (2m − 7n) adalah …</p>
+<ul class="options"><li>A. 3m − 4n</li><li>B. 3m + 10n</li><li>C. 7m + 10n</li><li>D. 7m − 4n</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Tanda minus di depan kurung mengubah tanda setiap suku di dalamnya: 5m + 3n − 2m + 7n. Selanjutnya (5m − 2m) + (3n + 7n) = <strong>3m + 10n</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 6 <span class="tag">Pilihan Ganda</span> <span class="topic">• Perkalian dengan bilangan</span></div>
+<p class="stem">Hasil dari 4(2x − 5) − 3(x + 2) adalah …</p>
+<ul class="options"><li>A. 5x − 26</li><li>B. 5x − 14</li><li>C. 11x − 26</li><li>D. 11x + 14</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Kalikan dulu setiap kurung: 4(2x − 5) = 8x − 20 dan −3(x + 2) = −3x − 6. Lalu (8x − 3x) + (−20 − 6) = <strong>5x − 26</strong>. Kesalahan tersering: lupa mengalikan −3 dengan +2 sehingga hasilnya 5x − 20.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 7 <span class="tag">Pilihan Ganda</span> <span class="topic">• Perkalian dua binomial</span></div>
+<p class="stem">Hasil dari (x + 5)(x − 3) adalah …</p>
+<ul class="options"><li>A. x² + 2x − 15</li><li>B. x² − 2x − 15</li><li>C. x² + 2x + 15</li><li>D. x² + 8x − 15</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Gunakan perkalian distributif: x(x − 3) + 5(x − 3) = x² − 3x + 5x − 15 = <strong>x² + 2x − 15</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 8 <span class="tag">Pilihan Ganda</span> <span class="topic">• Kuadrat binomial</span></div>
+<p class="stem">Hasil dari (2a − 3b)² adalah …</p>
+<ul class="options"><li>A. 4a² − 9b²</li><li>B. 4a² − 12ab + 9b²</li><li>C. 4a² + 12ab + 9b²</li><li>D. 4a² − 6ab + 9b²</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> (2a − 3b)² = (2a)² − 2 · 2a · 3b + (3b)² = <strong>4a² − 12ab + 9b²</strong>. Pilihan A adalah kesalahan klasik: mengkuadratkan setiap suku tetapi melupakan suku tengah −2ab.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 9 <span class="tag">Pilihan Ganda</span> <span class="topic">• Pembagian bentuk aljabar</span></div>
+<p class="stem">Hasil dari 18x⁴y³ : 6x²y adalah …</p>
+<ul class="options"><li>A. 3x²y²</li><li>B. 3x²y³</li><li>C. 12x²y²</li><li>D. 3x⁶y³</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Bagi koefisien dan kurangkan pangkat variabel yang sama: 18 : 6 = 3, x⁴ : x² = x², y³ : y = y². Hasilnya <strong>3x²y²</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 10 <span class="tag">Pilihan Ganda</span> <span class="topic">• Perkalian monom</span></div>
+<p class="stem">Hasil dari 5xy × 3x²y³ adalah …</p>
+<ul class="options"><li>A. 8x³y⁴</li><li>B. 15x³y⁴</li><li>C. 15x²y³</li><li>D. 15x³y³</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Kalikan koefisien: 5 × 3 = 15. Jumlahkan pangkat variabel yang sama: x¹⁺² = x³ dan y¹⁺³ = y⁴. Hasilnya <strong>15x³y⁴</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 11 <span class="tag">Pilihan Ganda</span> <span class="topic">• Substitusi nilai variabel</span></div>
+<p class="stem">Nilai dari 3x² − 2x + 5 untuk x = −2 adalah …</p>
+<ul class="options"><li>A. 13</li><li>B. 17</li><li>C. 21</li><li>D. 29</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Substitusikan x = −2: 3(−2)² − 2(−2) + 5 = 3(4) + 4 + 5 = 12 + 4 + 5 = <strong>21</strong>. Perhatikan −2x menjadi +4 karena bilangan negatif dikali negatif.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 12 <span class="tag">Pilihan Ganda</span> <span class="topic">• Substitusi dua variabel</span></div>
+<p class="stem">Nilai dari 2a − 3b untuk a = 5 dan b = −2 adalah …</p>
+<ul class="options"><li>A. 4</li><li>B. 16</li><li>C. 19</li><li>D. −16</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> 2(5) − 3(−2) = 10 + 6 = <strong>16</strong>. Tanda −3b berubah menjadi +6 karena b bernilai negatif.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Dua bersaudara</span></div>
+<p>Ari dan Bima bersaudara. Umur Ari saat ini <strong>x</strong> tahun, sedangkan umur Bima <strong>3 tahun lebih dari dua kali</strong> umur Ari.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 13 <span class="tag">Pilihan Ganda</span> <span class="topic">• Pemodelan bentuk aljabar</span></div>
+<p class="stem">Bentuk aljabar yang menyatakan umur Bima adalah …</p>
+<ul class="options"><li>A. 2x + 3</li><li>B. 3x + 2</li><li>C. 2(x + 3)</li><li>D. 3x − 2</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> “Dua kali umur Ari” = 2x, lalu “3 tahun lebih” berarti ditambah 3, sehingga umur Bima = <strong>2x + 3</strong>. Pilihan C salah karena menambahkan 3 lebih dulu baru dikalikan 2.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 14 <span class="tag">Pilihan Ganda</span> <span class="topic">• Konsep SPLDV</span></div>
+<p class="stem">Di antara persamaan berikut, yang merupakan persamaan linear dua variabel adalah …</p>
+<ul class="options"><li>A. x² + y = 5</li><li>B. 3x + 2y = 8</li><li>C. 2/x + y = 4</li><li>D. x · y = 6</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> PLDV memuat dua variabel yang masing-masing berpangkat satu dan tidak saling dikalikan atau dibagi. 3x + 2y = 8 memenuhi syarat itu. x² + y = 5 berpangkat dua, 2/x + y = 4 memuat variabel di penyebut, dan x · y = 6 memuat perkalian dua variabel.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 15 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penyelesaian SPLDV</span></div>
+<p class="stem">Diketahui sistem persamaan x + y = 7 dan x − y = 3. Nilai x adalah …</p>
+<ul class="options"><li>A. 2</li><li>B. 4</li><li>C. 5</li><li>D. 10</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Jumlahkan kedua persamaan: (x + y) + (x − y) = 7 + 3 → 2x = 10 → x = <strong>5</strong>. Substitusi balik: 5 + y = 7 → y = 2.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 16 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penyelesaian SPLDV</span></div>
+<p class="stem">Himpunan penyelesaian dari sistem 2x + y = 8 dan x − y = 1 adalah …</p>
+<ul class="options"><li>A. {(2, 3)}</li><li>B. {(3, 2)}</li><li>C. {(3, 4)}</li><li>D. {(4, 0)}</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Jumlahkan kedua persamaan: 3x = 9 → x = 3. Substitusi ke x − y = 1: 3 − y = 1 → y = 2. Jadi HP = <strong>{(3, 2)}</strong>. Cek: 2(3) + 2 = 8 ✓ dan 3 − 2 = 1 ✓. Pada pilihan D, 4x + 0 = 8 memang benar tetapi 4 − 0 ≠ 1, jadi bukan penyelesaian sistem.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 17 <span class="tag">Pilihan Ganda</span> <span class="topic">• Metode substitusi</span></div>
+<p class="stem">Penyelesaian sistem y = 2x − 1 dan 3x + 2y = 12 dengan metode substitusi adalah …</p>
+<ul class="options"><li>A. (2, 3)</li><li>B. (3, 2)</li><li>C. (2, 5)</li><li>D. (1, 1)</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Substitusikan y = 2x − 1 ke 3x + 2y = 12: 3x + 2(2x − 1) = 12 → 3x + 4x − 2 = 12 → 7x = 14 → x = 2. Lalu y = 2(2) − 1 = 3. Penyelesaiannya <strong>(2, 3)</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 18 <span class="tag">Pilihan Ganda</span> <span class="topic">• Metode eliminasi</span></div>
+<p class="stem">Dengan metode eliminasi, penyelesaian sistem 3x + 2y = 16 dan 2x − 2y = 4 adalah …</p>
+<ul class="options"><li>A. (4, 2)</li><li>B. (2, 4)</li><li>C. (4, −2)</li><li>D. (5, 1)</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Koefisien y sudah berlawanan tanda, jadi jumlahkan kedua persamaan: 5x = 20 → x = 4. Substitusi ke 3x + 2y = 16: 12 + 2y = 16 → y = 2. Penyelesaiannya <strong>(4, 2)</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 19 <span class="tag">Pilihan Ganda</span> <span class="topic">• Nilai bentuk aljabar dari SPLDV</span></div>
+<p class="stem">Jika (x, y) merupakan penyelesaian dari 4x + y = 11 dan x + y = 5, maka nilai 2x + 3y adalah …</p>
+<ul class="options"><li>A. 10</li><li>B. 13</li><li>C. 15</li><li>D. 17</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Kurangkan kedua persamaan: (4x + y) − (x + y) = 11 − 5 → 3x = 6 → x = 2, lalu y = 5 − 2 = 3. Jadi 2x + 3y = 2(2) + 3(3) = 4 + 9 = <strong>13</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-span">· untuk soal 20–21</span> <span class="stim-title">Paket alat tulis di koperasi sekolah</span></div>
+<p>Koperasi sekolah menjual alat tulis dalam dua paket. Harga satuan sebuah buku tulis dan sebuah pensil sama, baik dibeli dalam Paket A maupun Paket B.</p>
+<table><tr><th>Paket</th><th>Isi paket</th><th>Harga paket</th></tr>
+<tr><td>Paket A</td><td>2 buku tulis + 3 pensil</td><td>Rp26.000,00</td></tr>
+<tr><td>Paket B</td><td>3 buku tulis + 2 pensil</td><td>Rp29.000,00</td></tr></table>
+</div>
+<section class="question">
+<div class="qhead">Soal 20 <span class="tag">Pilihan Ganda</span> <span class="topic">• Masalah kontekstual SPLDV</span></div>
+<p class="stem">Berdasarkan stimulus tersebut, harga 1 buku tulis adalah …</p>
+<ul class="options"><li>A. Rp5.000,00</li><li>B. Rp6.000,00</li><li>C. Rp7.000,00</li><li>D. Rp8.000,00</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Misal b = harga buku dan p = harga pensil (dalam ribuan). 2b + 3p = 26 dan 3b + 2p = 29. Jumlahkan: 5b + 5p = 55 → b + p = 11. Kurangkan: b − p = 3. Dari b + p = 11 dan b − p = 3 diperoleh 2b = 14 → b = 7, jadi harga 1 buku <strong>Rp7.000,00</strong> (dan pensil Rp4.000,00).</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 21 <span class="tag">Pilihan Ganda</span> <span class="topic">• Masalah kontekstual SPLDV</span></div>
+<p class="stem">Masih dari stimulus yang sama, Rina membeli 2 buku tulis dan 5 pensil serta membayar dengan uang Rp50.000,00. Uang kembalian yang diterima Rina adalah …</p>
+<ul class="options"><li>A. Rp14.000,00</li><li>B. Rp16.000,00</li><li>C. Rp18.000,00</li><li>D. Rp20.000,00</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Dari stimulus: 2b + 3p = 26 dan 3b + 2p = 29 (dalam ribuan). Jumlahkan → 5b + 5p = 55 → b + p = 11; kurangkan → b − p = 3. Diperoleh b = 7 dan p = 4. Belanja Rina: 2(7) + 5(4) = 14 + 20 = 34 ribu rupiah. Kembalian = 50.000 − 34.000 = <strong>Rp16.000,00</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Tarif dua penginapan</span></div>
+<p>Dua penginapan di Kota Gorontalo memasang tarif sebagai berikut.</p>
+<table><tr><th>Penginapan</th><th>Tarif per malam</th><th>Biaya layanan (sekali bayar)</th></tr>
+<tr><td>Melati</td><td>Rp250.000,00</td><td>Rp150.000,00</td></tr>
+<tr><td>Anggrek</td><td>Rp250.000,00</td><td>Rp100.000,00</td></tr></table>
+<p>Misalkan <strong>x</strong> = lama menginap (malam) dan <strong>y</strong> = total biaya (ribu rupiah), sehingga model biayanya adalah y = 250x + 150 untuk Melati dan y = 250x + 100 untuk Anggrek.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 22 <span class="tag">Pilihan Ganda</span> <span class="topic">• Jenis penyelesaian SPLDV</span></div>
+<p class="stem">Pernyataan yang benar tentang sistem persamaan yang terbentuk dari stimulus tersebut adalah …</p>
+<ul class="options"><li>A. memiliki tepat satu penyelesaian</li><li>B. memiliki dua penyelesaian</li><li>C. tidak memiliki penyelesaian</li><li>D. memiliki tak hingga penyelesaian</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Berdasarkan stimulus: y = 250x + 150 dan y = 250x + 100. Kedua garis bergradien sama (250) tetapi berbeda titik potong sumbu-y, sehingga <strong>sejajar dan tidak berpotongan</strong> — tidak ada lama menginap yang membuat biaya kedua penginapan sama (selalu berselisih Rp50.000,00). Sistem tidak memiliki penyelesaian.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Panen mangga Bu Sari</span></div>
+<p>Bu Sari memanen mangga ke dalam dua keranjang. Berat seluruh mangga <strong>30 kg</strong>, sedangkan selisih berat mangga di kedua keranjang <strong>8 kg</strong>. Misalkan keranjang yang lebih berat adalah keranjang A.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 23 <span class="tag">Pilihan Ganda</span> <span class="topic">• Masalah kontekstual SPLDV</span></div>
+<p class="stem">Berat mangga di keranjang A adalah …</p>
+<ul class="options"><li>A. 11 kg</li><li>B. 15 kg</li><li>C. 19 kg</li><li>D. 22 kg</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Misal berat keranjang A = a dan keranjang B = b dengan a > b: a + b = 30 dan a − b = 8. Jumlahkan: 2a = 38 → a = 19 (dan b = 11). Berat mangga di keranjang A adalah <strong>19 kg</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Umur Pak Rahmat dan Andi</span></div>
+<p>Umur Pak Rahmat saat ini <strong>tiga kali</strong> umur anaknya, Andi. Selisih umur keduanya <strong>30 tahun</strong>.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 24 <span class="tag">Pilihan Ganda</span> <span class="topic">• Masalah kontekstual SPLDV</span></div>
+<p class="stem">Umur Andi adalah …</p>
+<ul class="options"><li>A. 10 tahun</li><li>B. 12 tahun</li><li>C. 15 tahun</li><li>D. 20 tahun</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Misal umur Andi = x tahun, maka umur Pak Rahmat = 3x. Selisih: 3x − x = 30 → 2x = 30 → x = 15. Umur Andi <strong>15 tahun</strong> (Pak Rahmat 45 tahun, selisihnya 30 tahun ✓).</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 25 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penyelesaian SPLDV</span></div>
+<p class="stem">Diketahui sistem 2x + 3y = 12 dan x − y = 1. Nilai y adalah …</p>
+<ul class="options"><li>A. 1</li><li>B. 2</li><li>C. 3</li><li>D. 4</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Dari x − y = 1 diperoleh x = y + 1. Substitusikan: 2(y + 1) + 3y = 12 → 5y + 2 = 12 → 5y = 10 → y = <strong>2</strong> (dan x = 3).</p>
+</details>
+</section>
+<h2 class="sec">B. Pilihan Ganda Kompleks</h2>
+<p class="secnote">Soal 26–35 · pilih semua jawaban yang benar (boleh lebih dari satu) · 2 poin per soal.</p>
+<section class="question">
+<div class="qhead">Soal 26 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Suku sejenis</span></div>
+<p class="stem">Manakah bentuk berikut yang sejenis dengan 4x²y?</p>
+<ul class="options chk"><li><span class="box"></span>A. −7x²y</li><li><span class="box"></span>B. 5xy²</li><li><span class="box"></span>C. 2yx²</li><li><span class="box"></span>D. 6x²y²</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Suku sejenis harus memiliki variabel dan pangkat yang sama persis: a² dan b. Pilihan A (−7x²y) memenuhi. Pilihan C (2yx²) jika ditulis rapi menjadi 2x²y — urutan penulisan variabel tidak mengubah nilainya — sehingga juga sejenis. B salah karena pangkat x dan y tertukar, D salah karena memuat y².</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 27 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Unsur-unsur bentuk aljabar</span></div>
+<p class="stem">Perhatikan bentuk aljabar 3a − 5b + 8. Pernyataan yang benar adalah …</p>
+<ul class="options chk"><li><span class="box"></span>A. Terdiri atas 3 suku</li><li><span class="box"></span>B. Koefisien a adalah 3</li><li><span class="box"></span>C. Koefisien b adalah 5</li><li><span class="box"></span>D. Konstanta bentuk tersebut adalah 8</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> Bentuk itu memuat suku 3a, −5b, dan 8 → 3 suku (A benar). Koefisien a = 3 (B benar). Koefisien b adalah −5, bukan 5, karena tandanya ikut (C salah). Angka 8 tidak mengandung variabel sehingga menjadi konstanta (D benar).</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 28 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Perkalian binomial</span></div>
+<p class="stem">Manakah bentuk yang nilainya sama dengan (2x + 3)(x − 4) untuk setiap nilai x?</p>
+<ul class="options chk"><li><span class="box"></span>A. 2x² − 5x − 12</li><li><span class="box"></span>B. 2x² + 5x − 12</li><li><span class="box"></span>C. 2x² − 8x + 3x − 12</li><li><span class="box"></span>D. 2x² − 11x − 12</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> (2x + 3)(x − 4) = 2x² − 8x + 3x − 12. Bentuk ini (pilihan C) belum disederhanakan, tetapi nilainya sama untuk setiap x. Setelah suku sejenis digabung: 2x² − 5x − 12 (pilihan A). Pilihan B salah tanda, D salah mengurangkan: −8x + 3x = −5x, bukan −11x.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 29 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Substitusi nilai variabel</span></div>
+<p class="stem">Manakah bentuk aljabar yang bernilai 12 ketika x = 3?</p>
+<ul class="options chk"><li><span class="box"></span>A. 2x + 6</li><li><span class="box"></span>B. x² + 3</li><li><span class="box"></span>C. 4x − 1</li><li><span class="box"></span>D. 3(x + 1)</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> Uji satu per satu: 2(3) + 6 = 12 ✓; 3² + 3 = 12 ✓; 4(3) − 1 = 11 ✗; 3(3 + 1) = 12 ✓. Jadi yang bernilai 12 adalah A, B, dan D.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 30 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Operasi bentuk aljabar</span></div>
+<p class="stem">Manakah operasi bentuk aljabar berikut yang benar?</p>
+<ul class="options chk"><li><span class="box"></span>A. 3a × 4a = 12a²</li><li><span class="box"></span>B. (2x)³ = 8x³</li><li><span class="box"></span>C. 5m + 3m = 8m²</li><li><span class="box"></span>D. 12p⁴ : 3p² = 4p²</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> A benar: (3 × 4)(a × a) = 12a². B benar: (2x)³ = 2³x³ = 8x³. D benar: 12 : 3 = 4 dan p⁴ : p² = p². C salah: pada penjumlahan suku sejenis yang dijumlahkan hanya koefisiennya, variabelnya tetap, jadi 5m + 3m = 8m.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 31 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Konsep SPLDV</span></div>
+<p class="stem">Manakah pasangan persamaan berikut yang merupakan sistem persamaan linear dua variabel?</p>
+<ul class="options chk"><li><span class="box"></span>A. x + y = 5 dan 2x − y = 3</li><li><span class="box"></span>B. x² + y = 4 dan x − y = 1</li><li><span class="box"></span>C. 2p + 3q = 12 dan p − q = 2</li><li><span class="box"></span>D. 3/x + y = 4 dan 2x − y = 1</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> SPLDV tersusun dari dua PLDV dengan dua variabel yang sama. A dan C memenuhinya. B memuat x² (bukan linear) dan D memuat variabel di penyebut, sehingga keduanya bukan SPLDV.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 32 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Penyelesaian SPLDV</span></div>
+<p class="stem">Diketahui sistem 2x + y = 7 dan x − y = 2. Pernyataan yang benar adalah …</p>
+<ul class="options chk"><li><span class="box"></span>A. (3, 1) adalah penyelesaian sistem</li><li><span class="box"></span>B. Nilai x = 3</li><li><span class="box"></span>C. Nilai y = 1</li><li><span class="box"></span>D. (1, 3) adalah penyelesaian sistem</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Jumlahkan: 3x = 9 → x = 3; lalu 3 − y = 2 → y = 1. Cek pada persamaan pertama: 2(3) + 1 = 7 ✓. Jadi (3, 1) penyelesaian, x = 3, y = 1 (A, B, C benar). Pilihan D salah karena (1, 3) tertukar: 2(1) + 3 = 5 ≠ 7.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 33 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Uji pasangan penyelesaian</span></div>
+<p class="stem">Manakah pasangan berurutan yang memenuhi persamaan 3x − y = 5?</p>
+<ul class="options chk"><li><span class="box"></span>A. (2, 1)</li><li><span class="box"></span>B. (0, −5)</li><li><span class="box"></span>C. (1, 2)</li><li><span class="box"></span>D. (3, 4)</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> (2, 1): 6 − 1 = 5 ✓. (0, −5): 0 − (−5) = 5 ✓. (1, 2): 3 − 2 = 1 ✗. (3, 4): 9 − 4 = 5 ✓. Jadi A, B, dan D memenuhi.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 34 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Metode eliminasi</span></div>
+<p class="stem">Perhatikan sistem 2x + 3y = 13 dan 4x − 3y = 17. Pernyataan yang benar tentang penyelesaiannya adalah …</p>
+<ul class="options chk"><li><span class="box"></span>A. Menjumlahkan kedua persamaan menghasilkan 6x = 30</li><li><span class="box"></span>B. Nilai x = 5</li><li><span class="box"></span>C. Nilai y = 1</li><li><span class="box"></span>D. Himpunan penyelesaiannya {(1, 5)}</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Jumlahkan: (2x + 4x) + (3y − 3y) = 13 + 17 → 6x = 30 (A benar) → x = 5 (B benar). Substitusi: 2(5) + 3y = 13 → 3y = 3 → y = 1 (C benar). Pasangan penyelesaiannya (5, 1), bukan (1, 5), jadi D salah.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Nota belanja Bu Ani di pasar</span></div>
+<table><tr><th>Belanja</th><th>Buah yang dibeli</th><th>Jumlah dibayar</th></tr>
+<tr><td>Hari pertama</td><td>2 kg jeruk + 1 kg apel</td><td>Rp50.000,00</td></tr>
+<tr><td>Hari kedua</td><td>1 kg jeruk + 1 kg apel</td><td>Rp35.000,00</td></tr></table>
+<p class="stim-note">Harga per kg jeruk dan per kg apel tidak berubah pada kedua hari itu.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 35 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Masalah kontekstual SPLDV</span></div>
+<p class="stem">Berdasarkan kedua nota tersebut, pernyataan yang benar adalah …</p>
+<ul class="options chk"><li><span class="box"></span>A. Harga 1 kg jeruk Rp15.000,00</li><li><span class="box"></span>B. Harga 1 kg apel Rp20.000,00</li><li><span class="box"></span>C. Selisih harga 1 kg apel dan 1 kg jeruk Rp5.000,00</li><li><span class="box"></span>D. Harga 2 kg apel Rp30.000,00</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Misal j = harga jeruk, a = harga apel. 2j + a = 50 dan j + a = 35. Kurangkan: j = 15 (A benar), lalu a = 35 − 15 = 20 (B benar). Selisih 20 − 15 = 5 (C benar). Harga 2 kg apel = 2 × 20 = 40 ribu, bukan 30 ribu (D salah).</p>
+</details>
+</section>
+<h2 class="sec">C. Menjodohkan</h2>
+<p class="secnote">Soal 36–40 · tulis huruf jawaban yang sesuai pada kolom “Jawaban” · 2 poin per soal.</p>
+<section class="question">
+<div class="qhead">Soal 36 <span class="tag">Menjodohkan · Bab 1</span> <span class="topic">• Penyederhanaan bentuk aljabar</span></div>
+<p class="stem">Pasangkan setiap bentuk aljabar pada kolom kiri dengan hasil penyederhanaannya pada kolom kanan.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>3a + 5a − 2a</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> 8x − 12</li><li><b>B</b> 6a</li><li><b>C</b> 3m²</li><li><b>D</b> x² + 2x − 8</li><li><b>E</b> 3a − 2</li></ol></td></tr>
+<tr><td class="no">2</td><td>4(2x − 3)</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>(x + 4)(x − 2)</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>9m³ : 3m</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – B, 2 – A, 3 – D, 4 – C</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) 3a + 5a − 2a = 6a → B. (2) 4(2x − 3) = 8x − 12 → A. (3) (x + 4)(x − 2) = x² − 2x + 4x − 8 = x² + 2x − 8 → D. (4) 9m³ : 3m = 3m² → C. Pilihan E (3a − 2) sengaja disediakan sebagai pengecoh dan tidak dipakai.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 37 <span class="tag">Menjodohkan · Bab 1</span> <span class="topic">• Substitusi dua variabel</span></div>
+<p class="stem">Pasangkan setiap bentuk aljabar dengan nilainya jika a = 2 dan b = −1.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>3a + 2b</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> −4</li><li><b>B</b> 1</li><li><b>C</b> 4</li><li><b>D</b> 5</li><li><b>E</b> 7</li></ol></td></tr>
+<tr><td class="no">2</td><td>a² − b</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>2ab</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>a − b²</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – C, 2 – D, 3 – A, 4 – B</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) 3(2) + 2(−1) = 6 − 2 = 4 → C. (2) 2² − (−1) = 4 + 1 = 5 → D. (3) 2(2)(−1) = −4 → A. (4) 2 − (−1)² = 2 − 1 = 1 → B. Pilihan E (7) adalah pengecoh yang muncul jika tanda pada b diabaikan.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 38 <span class="tag">Menjodohkan · Bab 2</span> <span class="topic">• Himpunan penyelesaian SPLDV</span></div>
+<p class="stem">Pasangkan setiap sistem persamaan dengan himpunan penyelesaiannya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>x + y = 6 ; x − y = 2</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> (4, 2)</li><li><b>B</b> (3, 1)</li><li><b>C</b> (2, 4)</li><li><b>D</b> (4, 1)</li><li><b>E</b> (3, 2)</li></ol></td></tr>
+<tr><td class="no">2</td><td>2x + y = 9 ; x − y = 3</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>3x + y = 10 ; x + y = 6</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>2x + 3y = 12 ; x − y = 1</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – A, 2 – D, 3 – C, 4 – E</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) Jumlahkan: 2x = 8 → x = 4, y = 2 → A. (2) Jumlahkan: 3x = 12 → x = 4, y = 1 → D. (3) Kurangkan: 2x = 4 → x = 2, y = 4 → C. (4) x = y + 1 → 2(y + 1) + 3y = 12 → y = 2, x = 3 → E. Pilihan B (3, 1) adalah pengecoh.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 39 <span class="tag">Menjodohkan · Bab 2</span> <span class="topic">• Pemodelan SPLDV</span></div>
+<p class="stem">Pasangkan setiap pernyataan pada kolom kiri dengan model persamaannya pada kolom kanan.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>Harga 2 buku dan 3 pensil Rp26.000,00</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> x + y = 25</li><li><b>B</b> 2b + 3p = 26.000</li><li><b>C</b> 2x + y = 40</li><li><b>D</b> 3b + 2p = 29.000</li><li><b>E</b> 3x + 2y = 40</li></ol></td></tr>
+<tr><td class="no">2</td><td>Harga 3 buku dan 2 pensil Rp29.000,00</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>Jumlah dua bilangan adalah 25</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>Dua kali bilangan pertama ditambah bilangan kedua adalah 40</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – B, 2 – D, 3 – A, 4 – C</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) 2 buku + 3 pensil = 26.000 → 2b + 3p = 26.000 (B). (2) 3 buku + 2 pensil = 29.000 → 3b + 2p = 29.000 (D). (3) jumlah dua bilangan 25 → x + y = 25 (A). (4) dua kali bilangan pertama ditambah bilangan kedua 40 → 2x + y = 40 (C). Pilihan E (3x + 2y = 40) adalah pengecoh karena koefisiennya tertukar.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 40 <span class="tag">Menjodohkan · Bab 2</span> <span class="topic">• Nilai variabel dari SPLDV</span></div>
+<p class="stem">Pasangkan setiap sistem persamaan dengan nilai y dari penyelesaiannya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>x + y = 8 ; x − y = 2</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> 2</li><li><b>B</b> 3</li><li><b>C</b> 4</li><li><b>D</b> 6</li><li><b>E</b> 5</li></ol></td></tr>
+<tr><td class="no">2</td><td>2x + y = 10 ; x + y = 6</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>3x + y = 12 ; x + y = 8</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>2x + y = 14 ; x − y = 1</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – B, 2 – A, 3 – D, 4 – C</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) 2x = 10 → x = 5, y = 3 → B. (2) Kurangkan: x = 4, y = 2 → A. (3) Kurangkan: 2x = 4 → x = 2, y = 6 → D. (4) Jumlahkan: 3x = 15 → x = 5, y = 4 → C. Pilihan E (5) adalah pengecoh.</p>
+</details>
+</section>
+<h2 class="sec">D. Isian Singkat</h2>
+<p class="secnote">Soal 41–45 · tulis jawaban akhir saja · 2 poin per soal.</p>
+<section class="question">
+<div class="qhead">Soal 41 <span class="tag">Isian · Bab 1</span> <span class="topic">• Menyederhanakan bentuk aljabar</span></div>
+<p class="stem">Sederhanakan bentuk aljabar 6x + 4y − 2x + 7y.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 4x + 11y</p>
+<p class="explanation"><strong>Pembahasan:</strong> Kelompokkan suku sejenis: (6x − 2x) + (4y + 7y) = <strong>4x + 11y</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 42 <span class="tag">Isian · Bab 1</span> <span class="topic">• Substitusi nilai variabel</span></div>
+<p class="stem">Tentukan nilai dari 2a² − 3ab + b² untuk a = −1 dan b = 2.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 12</p>
+<p class="explanation"><strong>Pembahasan:</strong> 2(−1)² − 3(−1)(2) + (2)² = 2(1) + 6 + 4 = <strong>12</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 43 <span class="tag">Isian · Bab 2</span> <span class="topic">• Penyelesaian SPLDV</span></div>
+<p class="stem">Tentukan himpunan penyelesaian dari 3x + y = 10 dan x − y = 2.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: {(3, 1)}</p>
+<p class="explanation"><strong>Pembahasan:</strong> Jumlahkan kedua persamaan: 4x = 12 → x = 3. Substitusi: 3 − y = 2 → y = 1. HP = <strong>{(3, 1)}</strong>. Cek: 3(3) + 1 = 10 ✓.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Buku untuk perpustakaan kelas</span></div>
+<p>Panitia kelas mengumpulkan <strong>42 buku</strong> dan menaruhnya ke dalam dua kotak. Kotak pertama berisi <strong>10 buku lebih banyak</strong> daripada kotak kedua.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 44 <span class="tag">Isian · Bab 2</span> <span class="topic">• Masalah kontekstual SPLDV</span></div>
+<p class="stem">Tentukan banyak buku di setiap kotak (tulis dari jumlah terbanyak).</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 26 dan 16</p>
+<p class="explanation"><strong>Pembahasan:</strong> Misal kotak pertama = x dan kotak kedua = y: x + y = 42 dan x − y = 10. Jumlahkan: 2x = 52 → x = 26, lalu y = 16. Isi kotak pertama <strong>26 buku</strong> dan kotak kedua <strong>16 buku</strong>. Cek: 26 + 16 = 42 ✓ dan 26 − 16 = 10 ✓.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Daftar harga toko alat tulis</span></div>
+<table><tr><th>Pembelian</th><th>Total dibayar</th></tr>
+<tr><td>3 buku + 2 pensil</td><td>Rp32.000,00</td></tr>
+<tr><td>1 buku + 1 pensil</td><td>Rp13.000,00</td></tr></table>
+</div>
+<section class="question">
+<div class="qhead">Soal 45 <span class="tag">Isian · Bab 2</span> <span class="topic">• Masalah kontekstual SPLDV</span></div>
+<p class="stem">Berdasarkan daftar harga tersebut, tentukan harga 1 pensil.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: Rp7.000,00</p>
+<p class="explanation"><strong>Pembahasan:</strong> Misal b + p = 13.000 dan 3b + 2p = 32.000. Dari b = 13.000 − p → 3(13.000 − p) + 2p = 32.000 → 39.000 − p = 32.000 → p = 7.000. Jadi harga 1 pensil <strong>Rp7.000,00</strong> (buku Rp6.000,00). Cek: 3(6.000) + 2(7.000) = 32.000 ✓.</p>
+</details>
+</section>
+<h2 class="sec">E. Uraian</h2>
+<p class="secnote">Soal 46–50 · tulis langkah penyelesaian lengkap · 2 poin per soal.</p>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Bentuk aljabar di papan tulis</span></div>
+<p>Pak guru menuliskan sebuah bentuk aljabar di papan tulis:</p><p class="formula">4(2x − 3y) − 2(5x − 4y) + 3xy</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 46 <span class="tag">Uraian · Bab 1</span> <span class="topic">• Operasi dan substitusi bentuk aljabar</span></div>
+<p class="stem">Sederhanakan bentuk aljabar pada stimulus tersebut, kemudian tentukan nilainya untuk x = 2 dan y = −1.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: −2x − 4y + 3xy ; nilainya −6</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Langkah 1.</strong> Kalikan: 4(2x − 3y) = 8x − 12y dan −2(5x − 4y) = −10x + 8y.<br><strong>Langkah 2.</strong> Susun: 8x − 12y − 10x + 8y + 3xy = (8x − 10x) + (−12y + 8y) + 3xy = −2x − 4y + 3xy.<br><strong>Langkah 3.</strong> Substitusi x = 2, y = −1: −2(2) − 4(−1) + 3(2)(−1) = −4 + 4 − 6 = <strong>−6</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Persegi panjang</span></div>
+<figure class="denah">
+<svg viewBox="0 0 440 200" role="img" aria-label="Persegi panjang dengan panjang 3x+5 cm dan lebar 2x-1 cm">
+  <rect x="70" y="50" width="300" height="110" fill="#eef2ff" stroke="#3730a3" stroke-width="2"/>
+  <text x="220" y="38" text-anchor="middle" font-size="16" fill="#1f2937">panjang = (3x + 5) cm</text>
+  <text x="46" y="112" text-anchor="middle" font-size="16" fill="#1f2937" transform="rotate(-90 46 112)">lebar = (2x − 1) cm</text>
+</svg>
+<figcaption>Ukuran persegi panjang dinyatakan dalam x</figcaption></figure>
+</div>
+<section class="question">
+<div class="qhead">Soal 47 <span class="tag">Uraian · Bab 1</span> <span class="topic">• Penerapan bentuk aljabar pada geometri</span></div>
+<p class="stem">Berdasarkan gambar pada stimulus, nyatakan luas dan keliling persegi panjang dalam x, lalu hitung luas dan kelilingnya saat x = 4.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: L = 6x² + 7x − 5 ; K = 10x + 8 ; saat x = 4: L = 119 cm², K = 48 cm</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Luas</strong> = panjang × lebar = (3x + 5)(2x − 1) = 6x² − 3x + 10x − 5 = <strong>6x² + 7x − 5</strong>.<br><strong>Keliling</strong> = 2(panjang + lebar) = 2((3x + 5) + (2x − 1)) = 2(5x + 4) = <strong>10x + 8</strong>.<br><strong>Saat x = 4:</strong> L = 6(16) + 7(4) − 5 = 96 + 28 − 5 = <strong>119 cm²</strong>; K = 10(4) + 8 = <strong>48 cm</strong>. Cek: panjang 17 cm, lebar 7 cm → 17 × 7 = 119 ✓ dan 2(17 + 7) = 48 ✓.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 48 <span class="tag">Uraian · Bab 2</span> <span class="topic">• Metode substitusi</span></div>
+<p class="stem">Selesaikan sistem persamaan 2x + 3y = 16 dan x = y + 3 dengan metode substitusi. Tuliskan langkahnya.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: x = 5, y = 2 → HP {(5, 2)}</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Langkah 1.</strong> Persamaan x = y + 3 sudah berbentuk x = …, jadi substitusikan ke persamaan lain: 2(y + 3) + 3y = 16.<br><strong>Langkah 2.</strong> 2y + 6 + 3y = 16 → 5y = 10 → y = 2.<br><strong>Langkah 3.</strong> x = 2 + 3 = 5.<br><strong>Langkah 4.</strong> Cek: 2(5) + 3(2) = 10 + 6 = 16 ✓. Jadi HP = <strong>{(5, 2)}</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 49 <span class="tag">Uraian · Bab 2</span> <span class="topic">• Metode eliminasi</span></div>
+<p class="stem">Selesaikan sistem 2x + 3y = 24 dan 4x − 3y = 12 dengan metode eliminasi, lalu tuliskan himpunan penyelesaiannya.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: x = 6, y = 4 → HP {(6, 4)}</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Langkah 1.</strong> Koefisien y pada kedua persamaan adalah +3 dan −3, sehingga cukup dijumlahkan untuk mengeliminasi y: (2x + 3y) + (4x − 3y) = 24 + 12 → 6x = 36 → x = 6.<br><strong>Langkah 2.</strong> Substitusi x = 6 ke 2x + 3y = 24: 12 + 3y = 24 → 3y = 12 → y = 4.<br><strong>Langkah 3.</strong> Cek pada persamaan kedua: 4(6) − 3(4) = 24 − 12 = 12 ✓. HP = <strong>{(6, 4)}</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Kandang Pak Idrus</span></div>
+<p>Pak Idrus memelihara ayam dan kambing dalam satu kandang. Saat dihitung, seluruh hewan ada <strong>25 ekor</strong> dan seluruh kakinya <strong>70 buah</strong>. Ayam berkaki 2 dan kambing berkaki 4.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 50 <span class="tag">Uraian · Bab 2</span> <span class="topic">• Pemodelan masalah SPLDV</span></div>
+<p class="stem">Berdasarkan stimulus tersebut, tentukan banyak ayam dan banyak kambing di kandang Pak Idrus. (Tulis pemisalan, model SPLDV, dan langkah penyelesaiannya.)</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 15 ayam dan 10 kambing</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Pemisalan:</strong> a = banyak ayam, k = banyak kambing.<br><strong>Model:</strong> a + k = 25 (jumlah hewan) dan 2a + 4k = 70 (jumlah kaki).<br><strong>Penyelesaian:</strong> dari a = 25 − k → 2(25 − k) + 4k = 70 → 50 − 2k + 4k = 70 → 2k = 20 → k = 10, sehingga a = 15.<br><strong>Cek:</strong> 15 + 10 = 25 ekor ✓ dan 2(15) + 4(10) = 30 + 40 = 70 kaki ✓. Jadi ada <strong>15 ayam dan 10 kambing</strong>.</p>
+</details>
+</section>
+<p class="foot">Try Out Matematika Kelas VIII — Bab 1 &amp; Bab 2 · SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo<br>Total 50 soal · bobot 2 poin per soal · skor maksimal 100</p>
+</main>
+<script>
+function toggleAll(btn) {
+  var all = document.querySelectorAll('details.solbox');
+  var anyClosed = Array.prototype.some.call(all, function (d) { return !d.open; });
+  all.forEach(function (d) { d.open = anyClosed; });
+  btn.textContent = anyClosed ? '🔒 Tutup semua pembahasan' : '🔑 Buka semua pembahasan';
+}
+</script>
+</body>
+</html>

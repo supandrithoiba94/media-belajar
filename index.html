@@ -1,174 +1,463 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rekap Kehadiran & Aktivitas Tahfiz</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Media Belajar Matematika — SMP-IT Al-Faruq</title>
+<meta name="description" content="Kumpulan media pembelajaran matematika interaktif: Kelas VII, VIII, IX A, IX B, asesmen mandiri, dan aplikasi pendukung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#0F172A; --muted:#64748B; --hair:#E2E8F0; --bg:#F8FAFC; --card:#FFFFFF;
+    --emerald:#003820; --emerald2:#0F5132;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+    -webkit-font-smoothing:antialiased;padding-bottom:40px}
+  h1,h2,.count{font-family:'Manrope',system-ui,sans-serif;letter-spacing:-.02em}
+
+  header{background:linear-gradient(135deg,var(--emerald) 0%,var(--emerald2) 100%);
+    color:#fff;padding:28px 16px 26px;border-radius:0 0 1.25rem 1.25rem;
+    box-shadow:0 6px 20px rgba(0,56,32,.18)}
+  .wrap{max-width:1024px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .logo{width:44px;height:44px;border-radius:0.9rem;background:rgba(255,255,255,.14);
+    display:grid;place-items:center;font-family:'Manrope';font-weight:800;font-size:18px;
+    border:1px solid rgba(255,255,255,.18)}
+  .brand small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:rgba(255,255,255,.75)}
+  .brand b{font-size:15px;font-weight:600}
+  header h1{margin:0 0 8px;font-size:clamp(24px,6vw,36px);line-height:1.15;font-weight:800}
+  header p{margin:0;color:rgba(255,255,255,.8);font-size:14.5px;max-width:52ch;line-height:1.55}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);
+    border-radius:9999px;padding:7px 14px;font-size:12.5px;font-weight:600;
+    color:rgba(255,255,255,.92)}
+
+  .search{margin:-16px auto 0;position:relative;z-index:2}
+  .search input{width:100%;padding:15px 16px 15px 46px;border-radius:0.75rem;
+    border:1px solid var(--hair);background:#fff;font-size:15px;font-family:inherit;
+    box-shadow:0 1px 3px rgba(15,23,42,.06);outline:none}
+  .search input:focus{border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.12)}
+  .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.45}
+
+  main{padding:26px 16px 0}
+  .grp{margin-bottom:30px}
+  .grp-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:12px;
+    padding-left:12px;border-left:4px solid var(--accent)}
+  .grp-head h2{margin:0;font-size:18px;font-weight:800}
+  .grp-head p{margin:0;color:var(--muted);font-size:13px;flex:1 1 auto}
+  .count{background:var(--tint);color:var(--accent);font-size:11.5px;font-weight:700;
+    padding:4px 10px;border-radius:9999px;white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .card{display:flex;flex-direction:column;gap:6px;background:var(--card);
+    border:1px solid var(--hair);border-radius:1rem;padding:14px 16px;text-decoration:none;
+    color:inherit;min-height:48px;box-shadow:0 1px 3px rgba(15,23,42,.04);
+    transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+  .card:hover,.card:active{transform:translateY(-1px);border-color:#CBD5E1;
+    box-shadow:0 6px 16px rgba(15,23,42,.08)}
+  .chip{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--c);background:#F1F5F9;
+    background:color-mix(in srgb,var(--c) 10%,#fff);
+    border:1px solid color-mix(in srgb,var(--c) 22%,#fff);padding:3px 9px;border-radius:9999px}
+  .ttl{font-size:15px;font-weight:600;line-height:1.35}
+  .path{font-size:11.5px;color:#94A3B8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    word-break:break-all}
+
+  .empty{display:none;text-align:center;color:var(--muted);padding:30px 10px;font-size:14px}
+  footer{max-width:1024px;margin:32px auto 0;padding:18px 16px 0;border-top:1px solid var(--hair);
+    color:var(--muted);font-size:12.5px;text-align:center;line-height:1.6}
+
+  @media (min-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} header{padding:36px 24px 32px} main{padding:30px 24px 0} }
+  @media (min-width:960px){ .grid{grid-template-columns:repeat(3,1fr)} }
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased p-4 md:p-8">
-
-    <div class="max-w-3xl mx-auto space-y-6">
-
-        <!-- HEADER KELAS -->
-        <div class="bg-emerald-700 text-white rounded-2xl p-6 shadow-lg relative overflow-hidden">
-            <div class="absolute -right-10 -bottom-10 opacity-10 text-white">
-                <i class="fa-solid fa-quran text-9xl"></i>
-            </div>
-            <div class="relative z-10">
-                <span class="bg-emerald-800 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
-                    Jurnal Harian Tahfiz
-                </span>
-                <h1 class="text-2xl font-bold mt-2">Rekap Pembelajaran Al-Qur'an</h1>
-                <p class="text-emerald-100 text-sm mt-1">Kelas VII | Kamis, 24 September 2026</p>
-            </div>
-        </div>
-
-        <!-- PESAN EDUKATIF UNTUK ORANG TUA (MINDSET SHIFT) -->
-        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-xl shadow-sm text-sm text-amber-900 flex items-start gap-3">
-            <i class="fa-solid fa-lightbulb text-amber-500 text-lg mt-0.5"></i>
-            <div>
-                <strong class="font-semibold block mb-0.5">Pesan untuk Ayah & Bunda:</strong>
-                <p class="text-xs leading-relaxed text-amber-800">
-                    Menghafal Al-Qur'an adalah perjalanan panjang yang unik bagi setiap anak. Mari fokus pada <strong>konsistensi dan adab bersamai Al-Qur'an</strong>, bukan pada kecepatan atau banyaknya ayat. Rayakan setiap proses dan usaha ananda hari ini!
-                </p>
-            </div>
-        </div>
-
-        <!-- RINGKASAN AGENDA HARI INI -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-                <div>
-                    <span class="text-xs text-slate-500 uppercase font-semibold">Murojaah Kolosal</span>
-                    <p class="text-sm font-semibold text-slate-700">Surah Al-Mulk (Ayat 1 - 15)</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
-                    <i class="fa-solid fa-star"></i>
-                </div>
-                <div>
-                    <span class="text-xs text-slate-500 uppercase font-semibold">Fokus Pembelajaran</span>
-                    <p class="text-sm font-semibold text-slate-700">Ketepatan Makhraj & Kelancaran</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- DAFTAR SISWA (FOKUS KONSISTENSI & KEHADIRAN) -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-                <h2 class="font-bold text-slate-800 text-base">Presensi & Keaktifan Setoran</h2>
-                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">24 Siswa</span>
-            </div>
-
-            <div class="divide-y divide-slate-100 text-sm">
-                
-                <!-- ROW SISWA 1 -->
-                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-semibold text-xs">
-                            01
-                        </div>
-                        <div>
-                            <p class="font-semibold text-slate-800">Abdurrahman</p>
-                            <span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium">
-                                <i class="fa-solid fa-circle-check"></i> Setor Murojaah & Ziyadah
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-md font-medium border border-emerald-100">
-                            <i class="fa-solid fa-award mr-1 text-amber-500"></i> Sangat Tekun
-                        </span>
-                    </div>
-                </div>
-
-                <!-- ROW SISWA 2 -->
-                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-semibold text-xs">
-                            02
-                        </div>
-                        <div>
-                            <p class="font-semibold text-slate-800">Aisyah</p>
-                            <span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium">
-                                <i class="fa-solid fa-circle-check"></i> Setor Murojaah
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-md font-medium border border-blue-100">
-                            <i class="fa-solid fa-check mr-1"></i> Konsisten
-                        </span>
-                    </div>
-                </div>
-
-                <!-- ROW SISWA 3 -->
-                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-semibold text-xs">
-                            03
-                        </div>
-                        <div>
-                            <p class="font-semibold text-slate-800">Daffa</p>
-                            <span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium">
-                                <i class="fa-solid fa-circle-check"></i> Setor Ziyadah
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="px-2.5 py-1 bg-purple-50 text-purple-700 rounded-md font-medium border border-purple-100">
-                            <i class="fa-solid fa-sparkles mr-1 text-purple-500"></i> Tajwid Rapi
-                        </span>
-                    </div>
-                </div>
-
-                <!-- ROW SISWA 4 (BELUM SETOR / IZIN) -->
-                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-semibold text-xs">
-                            04
-                        </div>
-                        <div>
-                            <p class="font-semibold text-slate-800">Khadijah</p>
-                            <span class="inline-flex items-center gap-1 text-[11px] text-rose-500 font-medium">
-                                <i class="fa-solid fa-circle-xmark"></i> Belum Setor Hari Ini
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md font-medium">
-                            Perlu Pendampingan
-                        </span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- FOOTER & CATATAN BUKU KONTROL PRIVAT -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-100 text-center space-y-3">
-            <p class="text-xs text-slate-500">
-                <i class="fa-solid fa-lock mr-1"></i> Rincian jumlah ayat, halaman, dan catatan tajwid spesifik telah dicatat secara privat di <strong>Buku Kontrol Tahfiz / Aplikasi Pribadi Siswa</strong>.
-            </p>
-            <div class="pt-2 border-t border-slate-100 text-xs text-slate-400">
-                Pengampu Tahfiz: <strong>Ustadz / Guru Pembimbing</strong>
-            </div>
-        </div>
-
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">MB</div>
+      <div>
+        <small>SMP-IT Al-Faruq · Wahdah Islamiyah Gorontalo</small>
+        <b>Media Belajar Matematika</b>
+      </div>
     </div>
+    <h1>Kumpulan media pembelajaran matematika</h1>
+    <p>Materi, LKPD interaktif, asesmen, try out, game, dan laboratorium maya — dipakai langsung di kelas maupun belajar mandiri dari HP.</p>
+    <div class="stats">
+      <span class="stat">55 halaman</span>
+      <span class="stat">4 tingkat kelas</span>
+      <span class="stat">Tanpa login</span>
+    </div>
+  </div>
+</header>
 
+<div class="wrap search">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Cari materi, LKPD, asesmen…" aria-label="Cari halaman">
+</div>
+
+<main class="wrap" id="main">
+  <section class="grp" style="--accent:#059669;--tint:#ECFDF5">
+    <div class="grp-head">
+      <h2>Kelas VII</h2>
+      <p>Bilangan Bulat &amp; Aljabar</p>
+      <span class="count">17 halaman</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="math-vii/index.html" data-t="beranda kelas vii — bilangan bulat materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">Beranda Kelas VII — Bilangan Bulat</span>
+        <span class="path">math-vii/index.html</span>
+      </a>
+      <a class="card" href="math-vii/lkpd_bilangan_bulat_tp1.html" data-t="lkpd interaktif — bilangan bulat lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD Interaktif — Bilangan Bulat</span>
+        <span class="path">math-vii/lkpd_bilangan_bulat_tp1.html</span>
+      </a>
+      <a class="card" href="math-vii/tp2_bil_bulat.html" data-t="tp 2 — membandingkan bilangan bulat materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 2 — Membandingkan Bilangan Bulat</span>
+        <span class="path">math-vii/tp2_bil_bulat.html</span>
+      </a>
+      <a class="card" href="math-vii/TP3_Bilangan_Bulat_Penjumlahan_VII.html" data-t="tp 3 — penjumlahan bilangan bulat (vii-b) materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 3 — Penjumlahan Bilangan Bulat (VII-B)</span>
+        <span class="path">math-vii/TP3_Bilangan_Bulat_Penjumlahan_VII.html</span>
+      </a>
+      <a class="card" href="math-vii/tp4-bil-bulat.html" data-t="tp 4 — operasi hitung bilangan bulat materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 4 — Operasi Hitung Bilangan Bulat</span>
+        <span class="path">math-vii/tp4-bil-bulat.html</span>
+      </a>
+      <a class="card" href="math-vii/perkalian-bilangan-bulat-ifp.html" data-t="petualangan lembah bilangan bulat game">
+        <span class="chip" style="--c:#E11D48">Game</span>
+        <span class="ttl">Petualangan Lembah Bilangan Bulat</span>
+        <span class="path">math-vii/perkalian-bilangan-bulat-ifp.html</span>
+      </a>
+      <a class="card" href="math-vii/visualisasi-perkalian.html" data-t="visualisasi garis bilangan interaktif interaktif">
+        <span class="chip" style="--c:#0891B2">Interaktif</span>
+        <span class="ttl">Visualisasi Garis Bilangan Interaktif</span>
+        <span class="path">math-vii/visualisasi-perkalian.html</span>
+      </a>
+      <a class="card" href="math-vii/tryout-bil-bulat.html" data-t="try out — bilangan bulat try out">
+        <span class="chip" style="--c:#7C3AED">Try Out</span>
+        <span class="ttl">Try Out — Bilangan Bulat</span>
+        <span class="path">math-vii/tryout-bil-bulat.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/index.html" data-t="bab 2 — aljabar (beranda bab) bab">
+        <span class="chip" style="--c:#0F5132">Bab</span>
+        <span class="ttl">Bab 2 — Aljabar (beranda bab)</span>
+        <span class="path">math-vii/bab-2-aljabar/index.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/tp1-mengenal-bentuk-aljabar.html" data-t="tp 1 — mengenal bentuk aljabar materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 1 — Mengenal Bentuk Aljabar</span>
+        <span class="path">math-vii/bab-2-aljabar/tp1-mengenal-bentuk-aljabar.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/tp2-suku-sejenis-dan-tidak-sejenis.html" data-t="tp 2 — suku sejenis &amp; tidak sejenis materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 2 — Suku Sejenis &amp; Tidak Sejenis</span>
+        <span class="path">math-vii/bab-2-aljabar/tp2-suku-sejenis-dan-tidak-sejenis.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/tp3-penjumlahan-dan-pengurangan-aljabar.html" data-t="tp 3 — penjumlahan &amp; pengurangan aljabar materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 3 — Penjumlahan &amp; Pengurangan Aljabar</span>
+        <span class="path">math-vii/bab-2-aljabar/tp3-penjumlahan-dan-pengurangan-aljabar.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/tp4-perkalian-bentuk-aljabar.html" data-t="tp 4 — perkalian bentuk aljabar materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 4 — Perkalian Bentuk Aljabar</span>
+        <span class="path">math-vii/bab-2-aljabar/tp4-perkalian-bentuk-aljabar.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/tp5-pembagian-bentuk-aljabar.html" data-t="tp 5 — pembagian bentuk aljabar materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 5 — Pembagian Bentuk Aljabar</span>
+        <span class="path">math-vii/bab-2-aljabar/tp5-pembagian-bentuk-aljabar.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/tp6-substitusi-bentuk-aljabar.html" data-t="tp 6 — substitusi bentuk aljabar materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 6 — Substitusi Bentuk Aljabar</span>
+        <span class="path">math-vii/bab-2-aljabar/tp6-substitusi-bentuk-aljabar.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/tp7-penerapan-aljabar.html" data-t="tp 7 — penerapan aljabar materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">TP 7 — Penerapan Aljabar</span>
+        <span class="path">math-vii/bab-2-aljabar/tp7-penerapan-aljabar.html</span>
+      </a>
+      <a class="card" href="math-vii/bab-2-aljabar/tp8-asesmen-bab-2.html" data-t="tp 8 — asesmen bab 2 aljabar asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">TP 8 — Asesmen Bab 2 Aljabar</span>
+        <span class="path">math-vii/bab-2-aljabar/tp8-asesmen-bab-2.html</span>
+      </a>
+    </div>
+  </section>
+  <section class="grp" style="--accent:#2563EB;--tint:#EFF6FF">
+    <div class="grp-head">
+      <h2>Kelas VIII</h2>
+      <p>ATP Kurikulum Merdeka &amp; LKPD</p>
+      <span class="count">10 halaman</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="math-viii/index.html" data-t="atp matematika kelas 8 — kurikulum merdeka atp">
+        <span class="chip" style="--c:#2563EB">ATP</span>
+        <span class="ttl">ATP Matematika Kelas 8 — Kurikulum Merdeka</span>
+        <span class="path">math-viii/index.html</span>
+      </a>
+      <a class="card" href="math-viii/lkpd-menyederhanakan-bentuk-aljabar.html" data-t="lkpd bab 1 — menyederhanakan bentuk aljabar lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD Bab 1 — Menyederhanakan Bentuk Aljabar</span>
+        <span class="path">math-viii/lkpd-menyederhanakan-bentuk-aljabar.html</span>
+      </a>
+      <a class="card" href="math-viii/lkpd-spldv.html" data-t="lkpd bab 2 — sistem persamaan linear dua variabel lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD Bab 2 — Sistem Persamaan Linear Dua Variabel</span>
+        <span class="path">math-viii/lkpd-spldv.html</span>
+      </a>
+      <a class="card" href="math-viii/tryout-bab1-bab2.html" data-t="try out bab 1 &amp; 2 — aljabar &amp; spldv (50 soal) try out">
+        <span class="chip" style="--c:#7C3AED">Try Out</span>
+        <span class="ttl">Try Out Bab 1 &amp; 2 — Aljabar &amp; SPLDV (50 soal)</span>
+        <span class="path">math-viii/tryout-bab1-bab2.html</span>
+      </a>
+      <a class="card" href="math-viii/asesmen-bab1.html" data-t="asesmen sumatif bab 1 — menyederhanakan bentuk aljabar asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen Sumatif Bab 1 — Menyederhanakan Bentuk Aljabar</span>
+        <span class="path">math-viii/asesmen-bab1.html</span>
+      </a>
+      <a class="card" href="math-viii/asesmen-bab2.html" data-t="asesmen sumatif bab 2 — spldv asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen Sumatif Bab 2 — SPLDV</span>
+        <span class="path">math-viii/asesmen-bab2.html</span>
+      </a>
+      <a class="card" href="math-viii/asesmen-bab3.html" data-t="asesmen sumatif bab 3 — fungsi linear &amp; relasi asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen Sumatif Bab 3 — Fungsi Linear &amp; Relasi</span>
+        <span class="path">math-viii/asesmen-bab3.html</span>
+      </a>
+      <a class="card" href="math-viii/asesmen-bab4.html" data-t="asesmen sumatif bab 4 — teorema pythagoras asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen Sumatif Bab 4 — Teorema Pythagoras</span>
+        <span class="path">math-viii/asesmen-bab4.html</span>
+      </a>
+      <a class="card" href="math-viii/asesmen-bab5.html" data-t="asesmen sumatif bab 5 — bangun geometri &amp; kekongruenan asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen Sumatif Bab 5 — Bangun Geometri &amp; Kekongruenan</span>
+        <span class="path">math-viii/asesmen-bab5.html</span>
+      </a>
+      <a class="card" href="math-viii/asesmen-bab6.html" data-t="asesmen sumatif bab 6 — statistika &amp; peluang asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen Sumatif Bab 6 — Statistika &amp; Peluang</span>
+        <span class="path">math-viii/asesmen-bab6.html</span>
+      </a>
+    </div>
+  </section>
+  <section class="grp" style="--accent:#7C3AED;--tint:#F5F3FF">
+    <div class="grp-head">
+      <h2>Kelas IX A</h2>
+      <p>Himpunan, Bentuk Akar &amp; Pangkat</p>
+      <span class="count">11 halaman</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="math-ix-a/Index.html" data-t="beranda kelas ix a materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">Beranda Kelas IX A</span>
+        <span class="path">math-ix-a/Index.html</span>
+      </a>
+      <a class="card" href="math-ix-a/himpunan/index.html" data-t="bab himpunan — beranda bab bab">
+        <span class="chip" style="--c:#0F5132">Bab</span>
+        <span class="ttl">Bab Himpunan — beranda bab</span>
+        <span class="path">math-ix-a/himpunan/index.html</span>
+      </a>
+      <a class="card" href="math-ix-a/himpunan/pertemuan-1-konsep-dasar-himpunan.html" data-t="pertemuan 1 — konsep dasar himpunan materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">Pertemuan 1 — Konsep Dasar Himpunan</span>
+        <span class="path">math-ix-a/himpunan/pertemuan-1-konsep-dasar-himpunan.html</span>
+      </a>
+      <a class="card" href="math-ix-a/himpunan/pertemuan-2-cara-menyatakan-himpunan.html" data-t="pertemuan 2 — cara menyatakan himpunan materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">Pertemuan 2 — Cara Menyatakan Himpunan</span>
+        <span class="path">math-ix-a/himpunan/pertemuan-2-cara-menyatakan-himpunan.html</span>
+      </a>
+      <a class="card" href="math-ix-a/himpunan/pertemuan-6-irisan-dan-gabungan.html" data-t="pertemuan 6 — irisan &amp; gabungan materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">Pertemuan 6 — Irisan &amp; Gabungan</span>
+        <span class="path">math-ix-a/himpunan/pertemuan-6-irisan-dan-gabungan.html</span>
+      </a>
+      <a class="card" href="math-ix-a/himpunan/pertemuan-8-penerapan-dan-asesmen.html" data-t="pertemuan 8 — penerapan &amp; asesmen asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Pertemuan 8 — Penerapan &amp; Asesmen</span>
+        <span class="path">math-ix-a/himpunan/pertemuan-8-penerapan-dan-asesmen.html</span>
+      </a>
+      <a class="card" href="math-ix-a/Bentuk-akar.html" data-t="petualangan bentuk akar game">
+        <span class="chip" style="--c:#E11D48">Game</span>
+        <span class="ttl">Petualangan Bentuk Akar</span>
+        <span class="path">math-ix-a/Bentuk-akar.html</span>
+      </a>
+      <a class="card" href="math-ix-a/merasionalkan-penyebut.html" data-t="lkpd — merasionalkan penyebut lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD — Merasionalkan Penyebut</span>
+        <span class="path">math-ix-a/merasionalkan-penyebut.html</span>
+      </a>
+      <a class="card" href="math-ix-a/pangkat-dari-pangkat.html" data-t="lkpd — pangkat dari pangkat lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD — Pangkat dari Pangkat</span>
+        <span class="path">math-ix-a/pangkat-dari-pangkat.html</span>
+      </a>
+      <a class="card" href="math-ix-a/pangkat-pecahan.html" data-t="lkpd — pangkat pecahan lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD — Pangkat Pecahan</span>
+        <span class="path">math-ix-a/pangkat-pecahan.html</span>
+      </a>
+      <a class="card" href="math-ix-a/perkalian-pangkat.html" data-t="lkpd — perkalian pangkat lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD — Perkalian Pangkat</span>
+        <span class="path">math-ix-a/perkalian-pangkat.html</span>
+      </a>
+    </div>
+  </section>
+  <section class="grp" style="--accent:#B45309;--tint:#FFFBEB">
+    <div class="grp-head">
+      <h2>Kelas IX B</h2>
+      <p>Himpunan &amp; Transformasi Geometri</p>
+      <span class="count">12 halaman</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="math-ix-b/index.html" data-t="beranda kelas ix b — lkpd himpunan materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">Beranda Kelas IX B — LKPD Himpunan</span>
+        <span class="path">math-ix-b/index.html</span>
+      </a>
+      <a class="card" href="math-ix-b/diagram-venn.html" data-t="pertemuan 4 — diagram venn materi">
+        <span class="chip" style="--c:#059669">Materi</span>
+        <span class="ttl">Pertemuan 4 — Diagram Venn</span>
+        <span class="path">math-ix-b/diagram-venn.html</span>
+      </a>
+      <a class="card" href="math-ix-b/irisan-gabungan.html" data-t="lkpd — irisan &amp; gabungan lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD — Irisan &amp; Gabungan</span>
+        <span class="path">math-ix-b/irisan-gabungan.html</span>
+      </a>
+      <a class="card" href="math-ix-b/tryout_himpunan_kelas_ix.html" data-t="try out — himpunan kelas ix try out">
+        <span class="chip" style="--c:#7C3AED">Try Out</span>
+        <span class="ttl">Try Out — Himpunan Kelas IX</span>
+        <span class="path">math-ix-b/tryout_himpunan_kelas_ix.html</span>
+      </a>
+      <a class="card" href="math-ix-b/Transformasi-geometri/index.html" data-t="transformasi geometri — beranda bab bab">
+        <span class="chip" style="--c:#0F5132">Bab</span>
+        <span class="ttl">Transformasi Geometri — beranda bab</span>
+        <span class="path">math-ix-b/Transformasi-geometri/index.html</span>
+      </a>
+      <a class="card" href="math-ix-b/Transformasi-geometri/lkpd_refleksi_kelas_ix_b.html" data-t="lkpd — refleksi (pencerminan) lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD — Refleksi (Pencerminan)</span>
+        <span class="path">math-ix-b/Transformasi-geometri/lkpd_refleksi_kelas_ix_b.html</span>
+      </a>
+      <a class="card" href="math-ix-b/Transformasi-geometri/lkpd_translasi_kelas_ix_b.html" data-t="lkpd — translasi lkpd">
+        <span class="chip" style="--c:#2563EB">LKPD</span>
+        <span class="ttl">LKPD — Translasi</span>
+        <span class="path">math-ix-b/Transformasi-geometri/lkpd_translasi_kelas_ix_b.html</span>
+      </a>
+      <a class="card" href="math-ix-b/Transformasi-geometri/asesmen_refleksi_kelas_ix_b.html" data-t="asesmen — refleksi (20 soal) asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen — Refleksi (20 soal)</span>
+        <span class="path">math-ix-b/Transformasi-geometri/asesmen_refleksi_kelas_ix_b.html</span>
+      </a>
+      <a class="card" href="math-ix-b/Transformasi-geometri/asesmen_translasi_kelas_ix_b.html" data-t="asesmen — translasi (20 soal) asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen — Translasi (20 soal)</span>
+        <span class="path">math-ix-b/Transformasi-geometri/asesmen_translasi_kelas_ix_b.html</span>
+      </a>
+      <a class="card" href="math-ix-b/Transformasi-geometri/asesmen_rotasi_kelas_ix_b.html" data-t="asesmen — rotasi (20 soal) asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen — Rotasi (20 soal)</span>
+        <span class="path">math-ix-b/Transformasi-geometri/asesmen_rotasi_kelas_ix_b.html</span>
+      </a>
+      <a class="card" href="math-ix-b/Transformasi-geometri/asesmen_dilatasi_kelas_ix_b.html" data-t="asesmen — dilatasi (20 soal) asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen — Dilatasi (20 soal)</span>
+        <span class="path">math-ix-b/Transformasi-geometri/asesmen_dilatasi_kelas_ix_b.html</span>
+      </a>
+      <a class="card" href="math-ix-b/Transformasi-geometri/simulasi_transformasi_geometri_ix.html" data-t="laboratorium transformasi geometri interaktif">
+        <span class="chip" style="--c:#0891B2">Interaktif</span>
+        <span class="ttl">Laboratorium Transformasi Geometri</span>
+        <span class="path">math-ix-b/Transformasi-geometri/simulasi_transformasi_geometri_ix.html</span>
+      </a>
+    </div>
+  </section>
+  <section class="grp" style="--accent:#059669;--tint:#ECFDF5">
+    <div class="grp-head">
+      <h2>Asesmen Mandiri</h2>
+      <p>Latihan mandiri peserta didik</p>
+      <span class="count">1 halaman</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="assesmen-mandiri/index.html" data-t="asesmen mandiri — himpunan pertemuan 3 asesmen">
+        <span class="chip" style="--c:#B45309">Asesmen</span>
+        <span class="ttl">Asesmen Mandiri — Himpunan Pertemuan 3</span>
+        <span class="path">assesmen-mandiri/index.html</span>
+      </a>
+    </div>
+  </section>
+  <section class="grp" style="--accent:#374151;--tint:#F9FAFB">
+    <div class="grp-head">
+      <h2>Aplikasi Pendukung</h2>
+      <p>Alat bantu pembelajaran &amp; administrasi</p>
+      <span class="count">4 halaman</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="rangkaian-listrik.html" data-t="lab maya instalasi listrik lab">
+        <span class="chip" style="--c:#E11D48">Lab</span>
+        <span class="ttl">Lab Maya Instalasi Listrik</span>
+        <span class="path">rangkaian-listrik.html</span>
+      </a>
+      <a class="card" href="story-to-image.html" data-t="vertical story generator (9:16) alat">
+        <span class="chip" style="--c:#0891B2">Alat</span>
+        <span class="ttl">Vertical Story Generator (9:16)</span>
+        <span class="path">story-to-image.html</span>
+      </a>
+      <a class="card" href="waktu-kita.html" data-t="waktu kita — countdown offline alat">
+        <span class="chip" style="--c:#0891B2">Alat</span>
+        <span class="ttl">Waktu Kita — Countdown Offline</span>
+        <span class="path">waktu-kita.html</span>
+      </a>
+      <a class="card" href="rekap-tahfiz.html" data-t="rekap kehadiran &amp; aktivitas tahfiz admin">
+        <span class="chip" style="--c:#374151">Admin</span>
+        <span class="ttl">Rekap Kehadiran &amp; Aktivitas Tahfiz</span>
+        <span class="path">rekap-tahfiz.html</span>
+      </a>
+    </div>
+  </section>
+  <p class="empty" id="empty">Tidak ada halaman yang cocok. Coba kata kunci lain.</p>
+</main>
+
+<footer>
+  <p>Media Belajar Matematika · Supandri Y. Thoiba, S.Pd., M.Pd.<br>
+  SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo</p>
+</footer>
+
+<script>
+  const q = document.getElementById('q');
+  const cards = [...document.querySelectorAll('.card')];
+  const groups = [...document.querySelectorAll('.grp')];
+  const empty = document.getElementById('empty');
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const hit = !v || c.dataset.t.includes(v);
+      c.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    groups.forEach(g => {
+      const any = [...g.querySelectorAll('.card')].some(c => c.style.display !== 'none');
+      g.style.display = any ? '' : 'none';
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  });
+</script>
 </body>
 </html>

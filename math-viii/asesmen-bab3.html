@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asesmen Sumatif Bab 3 — Fungsi Linear dan Relasi | Matematika Kelas VIII</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#dbe3ee; --blue:#3730a3; --blue2:#4f46e5; --pale:#eef2ff; --green:#047857; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f6fb; color:var(--ink); font:16px/1.6 Arial, Helvetica, sans-serif; }
+  .page { max-width:900px; margin:24px auto; padding:34px 42px; background:#fff; box-shadow:0 4px 22px #0f172a12; }
+  header { text-align:center; border-bottom:2px solid var(--blue); padding-bottom:18px; margin-bottom:6px; }
+  .school { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  h1 { margin:0; color:var(--blue); font-size:26px; line-height:1.25; }
+  .subtitle { margin:8px 0 0; color:var(--muted); }
+  .meta { margin:6px 0 0; font-size:13px; color:var(--blue2); font-weight:700; }
+  .identity { display:flex; flex-wrap:wrap; gap:10px 24px; margin:18px 0; }
+  .identity span { flex:1 1 180px; border-bottom:1px solid #94a3b8; padding-bottom:5px; }
+  .kisi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:16px 0 8px; font-size:14.5px; }
+  .kisi strong { display:block; margin-bottom:4px; color:var(--blue); font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+  .kisi ul { margin:4px 0 0; padding-left:20px; }
+  .instructions { background:var(--pale); border-left:4px solid var(--blue); padding:14px 18px; margin:16px 0 26px; break-inside:avoid; }
+  .instructions p { margin:4px 0; }
+  .instructions .note { margin-top:10px; padding-top:8px; border-top:1px dashed #c7d2fe; font-size:14px; }
+  h2.sec { margin:34px 0 4px; padding:10px 14px; background:var(--blue); color:#fff; border-radius:8px; font-size:17px; break-after:avoid; }
+  .secnote { margin:0 0 14px; font-size:13.5px; color:var(--muted); font-style:italic; }
+  .question { padding:0 0 18px; margin:0 0 22px; border-bottom:1px solid var(--line); break-inside:avoid; }
+  .qhead { font-weight:700; font-size:17px; margin-bottom:6px; }
+  .tag { display:inline-block; font-size:12px; color:var(--blue); background:var(--pale); padding:3px 8px; border-radius:4px; margin-left:6px; vertical-align:2px; }
+  .topic { color:var(--muted); font-size:13px; font-weight:400; }
+  .stem { margin:6px 0 9px; }
+  .options { list-style:none; padding:0 0 0 12px; margin:0 0 10px; }
+  .options li { margin:3px 0; }
+  .box { display:inline-block; width:13px; height:13px; border:1.5px solid #94a3b8; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+  table.match { width:100%; border-collapse:collapse; margin:8px 0 10px; font-size:15px; }
+  table.match td, table.match th { border:1px solid var(--line); padding:7px 9px; vertical-align:top; }
+  table.match th { background:#f8fafc; font-size:13px; text-align:left; color:#334155; }
+  table.match td.no { width:34px; text-align:center; color:var(--muted); }
+  table.match td.jwb { width:84px; }
+  table.match ol.lis { margin:0; padding-left:0; list-style:none; }
+  table.match ol.lis li { margin:3px 0; }
+  table.match ol.lis li b { display:inline-block; width:18px; color:var(--blue); }
+  .answerline { margin:8px 0 4px; }
+  .answerline span { display:inline-block; min-width:180px; border-bottom:1px solid #94a3b8; }
+  .lines { margin:6px 0 4px; }
+  .lines div { border-bottom:1px solid #cbd5e1; height:26px; }
+  .answer { margin:10px 0 5px; color:var(--green); font-weight:700; }
+  .explanation { margin:0; padding:10px 12px; background:#f8fafc; border-left:3px solid #94a3b8; }
+  .explanation strong { color:#334155; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:30px; }
+  .toolbar { max-width:900px; margin:18px auto 0; display:flex; justify-content:flex-end; gap:10px; padding:0 8px; }
+  button { font:inherit; border:0; border-radius:8px; background:var(--blue); color:#fff; padding:10px 15px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--blue); border:1.5px solid #c7d2fe; }
+  .toolbar .back { display:inline-flex; align-items:center; text-decoration:none; color:var(--blue);
+    background:#fff; border:1.5px solid #c7d2fe; border-radius:8px; padding:10px 15px; font-weight:600;
+    margin-right:auto; }
+  @media print { .toolbar .back { display:none; } }
+  details.solbox { border:1px dashed var(--line); border-radius:8px; margin:10px 0 4px; padding:8px 12px; background:#f8fafc; }
+  details.solbox summary { cursor:pointer; font-weight:600; color:var(--blue); }
+  details.solbox[open] { background:#fff; }
+  .stimulus { margin:10px 0 12px; padding:12px 14px; background:#f8fafc; border:1px solid var(--line); border-left:4px solid var(--blue2); border-radius:0 8px 8px 0; break-inside:avoid; }
+  .stim-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:7px; }
+  .stim-label { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#fff; background:var(--blue2); padding:3px 8px; border-radius:4px; }
+  .stim-span { font-size:12px; color:var(--muted); font-weight:700; }
+  .stim-title { font-weight:700; font-size:15.5px; }
+  .stimulus p { margin:5px 0; }
+  .stimulus table { width:100%; border-collapse:collapse; margin:6px 0; font-size:14.5px; }
+  .stimulus table th, .stimulus table td { border:1px solid var(--line); padding:6px 9px; text-align:left; }
+  .stimulus table th { background:#eef2ff; font-size:13.5px; }
+  .stim-note { font-size:13px; color:var(--muted); font-style:italic; }
+  .formula { margin:6px 0; padding:10px 12px; background:#fff; border:1px dashed #c7d2fe; border-radius:6px; text-align:center; font-size:17px; }
+  figure.denah { margin:8px 0 2px; text-align:center; }
+  figure.denah svg { max-width:100%; height:auto; }
+  figure.denah figcaption { font-size:13px; color:var(--muted); margin-top:2px; }
+  @media(max-width:640px) { .page{margin:0;padding:22px 18px;box-shadow:none} h1{font-size:21px}.toolbar{padding:12px;justify-content:center} table.match{font-size:14px} }
+  @media print {
+    body { background:#fff; font-size:11pt; }
+    .toolbar { display:none; }
+    .page { max-width:none; margin:0; padding:0; box-shadow:none; }
+    .question { break-inside:avoid; }
+    h2.sec { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .instructions, .explanation { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    details.solbox summary { display:none; }
+    details.solbox { border:0; padding:0; background:#fff; }
+    button.ghost { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a class="back" href="index.html">← ATP Kelas VIII</a><button class="ghost" onclick="toggleAll(this)">🔑 Buka semua pembahasan</button><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>
+<main class="page">
+<header>
+  <div class="school">SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo</div>
+  <h1>ASESMEN SUMATIF AKHIR BAB 3</h1>
+  <p class="subtitle">Fungsi Linear dan Relasi</p>
+  <p class="meta">20 soal · 5 bentuk soal · skor maksimal 100</p>
+</header>
+
+<div class="identity">
+  <span>Nama: ______________________________</span>
+  <span>Kelas: __________</span>
+  <span>Tanggal: __________________</span>
+</div>
+
+<section class="kisi"><strong>Tujuan pembelajaran yang diukur</strong><ul><li>Mendefinisikan relasi dan fungsi serta menentukan domain, kodomain, dan range.</li><li>Menyajikan fungsi dalam diagram panah, tabel, himpunan pasangan berurutan, dan grafik Kartesius.</li><li>Menganalisis tingkat perubahan nilai fungsi linear dan menentukan gradien garis.</li><li>Menggambar grafik fungsi linear serta menentukan persamaan garis dari grafik atau titik yang diketahui.</li></ul></section>
+
+<section class="instructions">
+  <strong>Petunjuk pengerjaan</strong>
+  <p><strong>A. Pilihan ganda (soal 1–10)</strong> — 4 poin. Pilih satu jawaban yang paling tepat.</p>
+  <p><strong>B. Pilihan ganda kompleks (soal 11–14)</strong> — 5 poin. Pilih semua jawaban benar; poin penuh bila seluruh pilihan benar terpilih dan tidak ada pilihan salah.</p>
+  <p><strong>C. Menjodohkan (soal 15–16)</strong> — 5 poin. Tulis huruf jawaban pada kolom “Jawaban”.</p>
+  <p><strong>D. Isian singkat (soal 17–18)</strong> — 5 poin. Tulis jawaban akhir pada garis yang tersedia.</p>
+  <p><strong>E. Uraian (soal 19–20)</strong> — 10 poin. Tuliskan langkah penyelesaian secara lengkap.</p>
+  <p><strong>Stimulus.</strong> Sebagian soal menyajikan stimulus (teks, tabel, atau gambar). Bacalah dengan cermat karena datanya menjadi dasar menjawab.</p>
+  <p class="note"><strong>Catatan:</strong> kunci dan pembahasan tertutup. Klik <strong>“Lihat kunci &amp; pembahasan”</strong> pada tiap soal untuk membukanya; bagian yang tertutup tidak ikut tercetak, sehingga hasil cetak merupakan lembar soal bersih.</p>
+</section>
+
+<h2 class="sec">A. Pilihan Ganda</h2>
+<p class="secnote">Soal 1–10 · 4 poin per soal · total 40 poin.</p>
+<section class="question">
+<div class="qhead">Soal 1 <span class="tag">Pilihan Ganda</span> <span class="topic">• Konsep fungsi</span></div>
+<p class="stem">Diketahui A = {1, 2, 3} dan B = {a, b, c}. Himpunan pasangan berurutan berikut yang merupakan fungsi dari A ke B adalah …</p>
+<ul class="options"><li>A. {(1, a), (1, b), (2, c), (3, a)}</li><li>B. {(1, a), (2, b), (3, c)}</li><li>C. {(1, a), (2, a), (2, b)}</li><li>D. {(1, b), (3, c)}</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Fungsi memasangkan <em>setiap</em> anggota domain tepat satu anggota kodomain. Pilihan B memenuhi. A dan C memasangkan 1 (atau 2) dua kali, sedangkan D tidak memuat pasangan untuk 2.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 2 <span class="tag">Pilihan Ganda</span> <span class="topic">• Nilai fungsi</span></div>
+<p class="stem">Diketahui f(x) = 3x + 4. Nilai f(−2) adalah …</p>
+<ul class="options"><li>A. −2</li><li>B. −10</li><li>C. 2</li><li>D. 10</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> f(−2) = 3(−2) + 4 = −6 + 4 = <strong>−2</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 3 <span class="tag">Pilihan Ganda</span> <span class="topic">• Range fungsi</span></div>
+<p class="stem">Diketahui f(x) = 2x − 1 dengan domain {−1, 0, 1, 2}. Range fungsi tersebut adalah …</p>
+<ul class="options"><li>A. {−3, −1, 1, 3}</li><li>B. {−1, 1, 3, 5}</li><li>C. {−3, −2, −1, 0}</li><li>D. {1, 3, 5, 7}</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Hitung setiap nilai: f(−1) = −3, f(0) = −1, f(1) = 1, f(2) = 3. Range = <strong>{−3, −1, 1, 3}</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 4 <span class="tag">Pilihan Ganda</span> <span class="topic">• Gradien</span></div>
+<p class="stem">Gradien garis yang melalui titik (2, 3) dan (5, 9) adalah …</p>
+<ul class="options"><li>A. 1/2</li><li>B. 2</li><li>C. 3</li><li>D. 6</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> m = (y₂ − y₁)/(x₂ − x₁) = (9 − 3)/(5 − 2) = 6/3 = <strong>2</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 5 <span class="tag">Pilihan Ganda</span> <span class="topic">• Gradien</span></div>
+<p class="stem">Gradien garis 4x + 2y = 6 adalah …</p>
+<ul class="options"><li>A. 1/2</li><li>B. 2</li><li>C. −2</li><li>D. −1/2</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Ubah ke bentuk y = mx + c: 2y = −4x + 6 → y = −2x + 3, sehingga gradiennya <strong>−2</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 6 <span class="tag">Pilihan Ganda</span> <span class="topic">• Persamaan garis</span></div>
+<p class="stem">Persamaan garis dengan gradien 3 dan melalui titik (0, 5) adalah …</p>
+<ul class="options"><li>A. y = 3x + 5</li><li>B. y = 3x − 5</li><li>C. y = 5x + 3</li><li>D. y = −3x + 5</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Titik (0, 5) adalah titik potong sumbu-y, jadi c = 5. Dengan m = 3 diperoleh <strong>y = 3x + 5</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 7 <span class="tag">Pilihan Ganda</span> <span class="topic">• Titik potong</span></div>
+<p class="stem">Grafik y = −2x + 4 memotong sumbu-x di titik …</p>
+<ul class="options"><li>A. (0, 4)</li><li>B. (2, 0)</li><li>C. (−2, 0)</li><li>D. (4, 0)</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Sumbu-x dipotong saat y = 0: 0 = −2x + 4 → 2x = 4 → x = 2. Titiknya <strong>(2, 0)</strong>. Titik (0, 4) adalah titik potong sumbu-y.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 8 <span class="tag">Pilihan Ganda</span> <span class="topic">• Rumus fungsi</span></div>
+<p class="stem">Fungsi f(x) = ax + b dengan f(1) = 5 dan f(3) = 11. Nilai f(5) adalah …</p>
+<ul class="options"><li>A. 13</li><li>B. 15</li><li>C. 17</li><li>D. 19</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> a + b = 5 dan 3a + b = 11. Kurangkan: 2a = 6 → a = 3, lalu b = 2. Jadi f(x) = 3x + 2 dan f(5) = 15 + 2 = <strong>17</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-span">· untuk soal 9–10</span> <span class="stim-title">Tarif taksi</span></div>
+<p>Sebuah perusahaan taksi menetapkan tarif buka pintu (biaya tetap) <strong>Rp8.000,00</strong>, lalu menambah <strong>Rp4.500,00 untuk setiap kilometer</strong> yang ditempuh. Biaya tambahan lain diabaikan.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 9 <span class="tag">Pilihan Ganda</span> <span class="topic">• Pemodelan fungsi</span></div>
+<p class="stem">Berdasarkan stimulus tarif taksi, model biaya perjalanan sejauh x km adalah …</p>
+<ul class="options"><li>A. f(x) = 4.500x + 8.000</li><li>B. f(x) = 8.000x + 4.500</li><li>C. f(x) = 4.500x − 8.000</li><li>D. f(x) = 12.500x</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Biaya tetap (tarif buka pintu) Rp8.000,00 dan biaya per km Rp4.500,00 yang berubah sesuai x. Modelnya <strong>f(x) = 4.500x + 8.000</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 10 <span class="tag">Pilihan Ganda</span> <span class="topic">• Pemodelan fungsi</span></div>
+<p class="stem">Masih dari stimulus yang sama, biaya yang harus dibayar untuk perjalanan 8 km adalah …</p>
+<ul class="options"><li>A. Rp36.000,00</li><li>B. Rp40.000,00</li><li>C. Rp44.000,00</li><li>D. Rp48.000,00</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> f(8) = 4.500(8) + 8.000 = 36.000 + 8.000 = <strong>Rp44.000,00</strong>.</p>
+</details>
+</section>
+<h2 class="sec">B. Pilihan Ganda Kompleks</h2>
+<p class="secnote">Soal 11–14 · 5 poin per soal · total 20 poin.</p>
+<section class="question">
+<div class="qhead">Soal 11 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Konsep fungsi</span></div>
+<p class="stem">Diketahui A = {1, 2} dan B = {a, b}. Manakah yang merupakan fungsi dari A ke B?</p>
+<ul class="options"><li><span class="box"></span>A. {(1, a), (2, b)}</li><li><span class="box"></span>B. {(1, a), (1, b)}</li><li><span class="box"></span>C. {(1, a), (2, a)}</li><li><span class="box"></span>D. {(2, b)}</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> A dan C memasangkan setiap anggota domain tepat satu kali. B salah karena 1 muncul dua kali, D salah karena 1 tidak memiliki pasangan.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 12 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Grafik garis</span></div>
+<p class="stem">Perhatikan garis y = −3x + 6. Pernyataan yang benar adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Gradiennya −3</li><li><span class="box"></span>B. Memotong sumbu-y di (0, 6)</li><li><span class="box"></span>C. Memotong sumbu-x di (2, 0)</li><li><span class="box"></span>D. Melalui titik (1, 4)</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Bentuk y = −3x + 6 memberi gradien −3 (A) dan titik potong sumbu-y (0, 6) (B). Saat y = 0: 3x = 6 → x = 2, jadi (2, 0) (C). Untuk x = 1 diperoleh y = 3, bukan 4 — D salah.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 13 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Nilai fungsi</span></div>
+<p class="stem">Diketahui f(x) = 2x − 5. Pernyataan yang benar adalah …</p>
+<ul class="options"><li><span class="box"></span>A. f(0) = −5</li><li><span class="box"></span>B. f(3) = 1</li><li><span class="box"></span>C. f(−1) = −7</li><li><span class="box"></span>D. f(2) = 1</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> f(0) = −5 ✓; f(3) = 6 − 5 = 1 ✓; f(−1) = −2 − 5 = −7 ✓; f(2) = 4 − 5 = −1 ✗. Jadi A, B, dan C benar.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 14 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Gradien</span></div>
+<p class="stem">Pernyataan berikut yang benar tentang gradien garis adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Garis y = 4x − 1 bergradien 4</li><li><span class="box"></span>B. Garis 2x + y = 3 bergradien −2</li><li><span class="box"></span>C. Garis sejajar sumbu-x bergradien 0</li><li><span class="box"></span>D. Garis x = 5 bergradien 5</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> A benar (bentuk y = mx + c). B benar: y = −2x + 3. C benar: garis mendatar tidak naik/turun, m = 0. D salah: garis x = 5 tegak, gradiennya <em>tidak terdefinisi</em>, bukan 5.</p>
+</details>
+</section>
+<h2 class="sec">C. Menjodohkan</h2>
+<p class="secnote">Soal 15–16 · 5 poin per soal · total 10 poin.</p>
+<section class="question">
+<div class="qhead">Soal 15 <span class="tag">Menjodohkan</span> <span class="topic">• Nilai fungsi</span></div>
+<p class="stem">Pasangkan setiap fungsi dengan nilainya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>f(x) = x² + 1, f(3)</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> 9</li><li><b>B</b> 1</li><li><b>C</b> 8</li><li><b>D</b> 10</li><li><b>E</b> 7</li></ol></td></tr>
+<tr><td class="no">2</td><td>g(x) = 5 − 2x, g(2)</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>h(x) = 3x − 4, h(4)</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>k(x) = (x − 1)², k(4)</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – D, 2 – B, 3 – C, 4 – A</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) 3² + 1 = 10 → D. (2) 5 − 2(2) = 1 → B. (3) 3(4) − 4 = 8 → C. (4) (4 − 1)² = 9 → A. Pilihan E (7) adalah pengecoh.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 16 <span class="tag">Menjodohkan</span> <span class="topic">• Gradien garis</span></div>
+<p class="stem">Pasangkan setiap persamaan garis dengan gradiennya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>y = 5x + 2</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> 0</li><li><b>B</b> 5</li><li><b>C</b> −3</li><li><b>D</b> 3</li><li><b>E</b> 1/2</li></ol></td></tr>
+<tr><td class="no">2</td><td>3x + y = 7</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>2x − 4y = 8</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>y = −7</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – B, 2 – C, 3 – E, 4 – A</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) y = 5x + 2 → m = 5 (B). (2) y = −3x + 7 → m = −3 (C). (3) −4y = −2x + 8 → y = ½x − 2 → m = ½ (E). (4) y = −7 adalah garis mendatar → m = 0 (A). Pilihan D (3) adalah pengecoh dari tanda yang tertukar.</p>
+</details>
+</section>
+<h2 class="sec">D. Isian Singkat</h2>
+<p class="secnote">Soal 17–18 · 5 poin per soal · total 10 poin.</p>
+<section class="question">
+<div class="qhead">Soal 17 <span class="tag">Isian</span> <span class="topic">• Gradien</span></div>
+<p class="stem">Tentukan gradien garis yang melalui titik (−1, 2) dan (3, 10).</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 2</p>
+<p class="explanation"><strong>Pembahasan:</strong> m = (10 − 2)/(3 − (−1)) = 8/4 = <strong>2</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 18 <span class="tag">Isian</span> <span class="topic">• Rumus fungsi</span></div>
+<p class="stem">Diketahui f(x) = 2x + 7. Jika f(a) = 19, tentukan nilai a.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 6</p>
+<p class="explanation"><strong>Pembahasan:</strong> 2a + 7 = 19 → 2a = 12 → a = <strong>6</strong>.</p>
+</details>
+</section>
+<h2 class="sec">E. Uraian</h2>
+<p class="secnote">Soal 19–20 · 10 poin per soal · total 20 poin.</p>
+<section class="question">
+<div class="qhead">Soal 19 <span class="tag">Uraian</span> <span class="topic">• Tabel, range, dan grafik</span></div>
+<p class="stem">Diketahui f(x) = 2x − 3 dengan domain {−2, −1, 0, 1, 2}. Buatlah tabel fungsinya, tentukan range, lalu gambarkan grafiknya pada koordinat Kartesius (tuliskan pasangan titik yang dilalui).</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: Range {−7, −5, −3, −1, 1} ; titik (−2, −7), (−1, −5), (0, −3), (1, −1), (2, 1) ; grafik berupa garis lurus</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Tabel:</strong> x = −2 → −7; −1 → −5; 0 → −3; 1 → −1; 2 → 1.<br><strong>Range</strong> = {−7, −5, −3, −1, 1}.<br><strong>Grafik:</strong> titik-titik (−2, −7), (−1, −5), (0, −3), (1, −1), (2, 1) dihubungkan membentuk <strong>garis lurus</strong> yang memotong sumbu-y di (0, −3) dan sumbu-x di (1,5 ; 0), dengan gradien 2.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Sewa tenda</span></div>
+<p>Sebuah penyewaan tenda mematok biaya tetap Rp150.000,00 (biaya administrasi dan pengangkutan) ditambah Rp25.000,00 untuk setiap hari pemakaian.</p>
+</div>
+<section class="question">
+<div class="qhead">Soal 20 <span class="tag">Uraian</span> <span class="topic">• Penerapan fungsi linear</span></div>
+<p class="stem">Berdasarkan stimulus penyewaan tenda, nyatakan biaya sewa dalam x (lama sewa, hari), hitung biaya untuk 6 hari, dan jelaskan arti gradiennya.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B(x) = 25.000x + 150.000 ; 6 hari = Rp300.000,00 ; gradien 25.000 = tambahan biaya tiap hari</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Model:</strong> biaya tetap 150.000 menjadi konstanta dan 25.000 per hari menjadi koefisien x, sehingga <strong>B(x) = 25.000x + 150.000</strong>.<br><strong>Enam hari:</strong> B(6) = 25.000(6) + 150.000 = 150.000 + 150.000 = <strong>Rp300.000,00</strong>.<br><strong>Arti gradien:</strong> gradien 25.000 berarti setiap penambahan 1 hari menambah biaya <strong>Rp25.000,00</strong>; biaya tetap tidak berubah.</p>
+</details>
+</section>
+<p class="foot">Asesmen Sumatif Akhir Bab 3 — Fungsi Linear dan Relasi<br>Matematika Kelas VIII · SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo<br>Skor: PG 40 + PGK 20 + Menjodohkan 10 + Isian 10 + Uraian 20 = 100</p>
+</main>
+
+<script>
+function toggleAll(btn) {
+  var all = document.querySelectorAll('details.solbox');
+  var anyClosed = Array.prototype.some.call(all, function (d) { return !d.open; });
+  all.forEach(function (d) { d.open = anyClosed; });
+  btn.textContent = anyClosed ? '🔒 Tutup semua pembahasan' : '🔑 Buka semua pembahasan';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asesmen Sumatif Bab 1 — Menyederhanakan Bentuk Aljabar | Matematika Kelas VIII</title>
+<style>
+  :root { --ink:#1f2937; --muted:#64748b; --line:#dbe3ee; --blue:#3730a3; --blue2:#4f46e5; --pale:#eef2ff; --green:#047857; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f6fb; color:var(--ink); font:16px/1.6 Arial, Helvetica, sans-serif; }
+  .page { max-width:900px; margin:24px auto; padding:34px 42px; background:#fff; box-shadow:0 4px 22px #0f172a12; }
+  header { text-align:center; border-bottom:2px solid var(--blue); padding-bottom:18px; margin-bottom:6px; }
+  .school { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  h1 { margin:0; color:var(--blue); font-size:26px; line-height:1.25; }
+  .subtitle { margin:8px 0 0; color:var(--muted); }
+  .meta { margin:6px 0 0; font-size:13px; color:var(--blue2); font-weight:700; }
+  .identity { display:flex; flex-wrap:wrap; gap:10px 24px; margin:18px 0; }
+  .identity span { flex:1 1 180px; border-bottom:1px solid #94a3b8; padding-bottom:5px; }
+  .kisi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:16px 0 8px; font-size:14.5px; }
+  .kisi strong { display:block; margin-bottom:4px; color:var(--blue); font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+  .kisi ul { margin:4px 0 0; padding-left:20px; }
+  .instructions { background:var(--pale); border-left:4px solid var(--blue); padding:14px 18px; margin:16px 0 26px; break-inside:avoid; }
+  .instructions p { margin:4px 0; }
+  .instructions .note { margin-top:10px; padding-top:8px; border-top:1px dashed #c7d2fe; font-size:14px; }
+  h2.sec { margin:34px 0 4px; padding:10px 14px; background:var(--blue); color:#fff; border-radius:8px; font-size:17px; break-after:avoid; }
+  .secnote { margin:0 0 14px; font-size:13.5px; color:var(--muted); font-style:italic; }
+  .question { padding:0 0 18px; margin:0 0 22px; border-bottom:1px solid var(--line); break-inside:avoid; }
+  .qhead { font-weight:700; font-size:17px; margin-bottom:6px; }
+  .tag { display:inline-block; font-size:12px; color:var(--blue); background:var(--pale); padding:3px 8px; border-radius:4px; margin-left:6px; vertical-align:2px; }
+  .topic { color:var(--muted); font-size:13px; font-weight:400; }
+  .stem { margin:6px 0 9px; }
+  .options { list-style:none; padding:0 0 0 12px; margin:0 0 10px; }
+  .options li { margin:3px 0; }
+  .box { display:inline-block; width:13px; height:13px; border:1.5px solid #94a3b8; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+  table.match { width:100%; border-collapse:collapse; margin:8px 0 10px; font-size:15px; }
+  table.match td, table.match th { border:1px solid var(--line); padding:7px 9px; vertical-align:top; }
+  table.match th { background:#f8fafc; font-size:13px; text-align:left; color:#334155; }
+  table.match td.no { width:34px; text-align:center; color:var(--muted); }
+  table.match td.jwb { width:84px; }
+  table.match ol.lis { margin:0; padding-left:0; list-style:none; }
+  table.match ol.lis li { margin:3px 0; }
+  table.match ol.lis li b { display:inline-block; width:18px; color:var(--blue); }
+  .answerline { margin:8px 0 4px; }
+  .answerline span { display:inline-block; min-width:180px; border-bottom:1px solid #94a3b8; }
+  .lines { margin:6px 0 4px; }
+  .lines div { border-bottom:1px solid #cbd5e1; height:26px; }
+  .answer { margin:10px 0 5px; color:var(--green); font-weight:700; }
+  .explanation { margin:0; padding:10px 12px; background:#f8fafc; border-left:3px solid #94a3b8; }
+  .explanation strong { color:#334155; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:30px; }
+  .toolbar { max-width:900px; margin:18px auto 0; display:flex; justify-content:flex-end; gap:10px; padding:0 8px; }
+  button { font:inherit; border:0; border-radius:8px; background:var(--blue); color:#fff; padding:10px 15px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--blue); border:1.5px solid #c7d2fe; }
+  .toolbar .back { display:inline-flex; align-items:center; text-decoration:none; color:var(--blue);
+    background:#fff; border:1.5px solid #c7d2fe; border-radius:8px; padding:10px 15px; font-weight:600;
+    margin-right:auto; }
+  @media print { .toolbar .back { display:none; } }
+  details.solbox { border:1px dashed var(--line); border-radius:8px; margin:10px 0 4px; padding:8px 12px; background:#f8fafc; }
+  details.solbox summary { cursor:pointer; font-weight:600; color:var(--blue); }
+  details.solbox[open] { background:#fff; }
+  .stimulus { margin:10px 0 12px; padding:12px 14px; background:#f8fafc; border:1px solid var(--line); border-left:4px solid var(--blue2); border-radius:0 8px 8px 0; break-inside:avoid; }
+  .stim-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:7px; }
+  .stim-label { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#fff; background:var(--blue2); padding:3px 8px; border-radius:4px; }
+  .stim-span { font-size:12px; color:var(--muted); font-weight:700; }
+  .stim-title { font-weight:700; font-size:15.5px; }
+  .stimulus p { margin:5px 0; }
+  .stimulus table { width:100%; border-collapse:collapse; margin:6px 0; font-size:14.5px; }
+  .stimulus table th, .stimulus table td { border:1px solid var(--line); padding:6px 9px; text-align:left; }
+  .stimulus table th { background:#eef2ff; font-size:13.5px; }
+  .stim-note { font-size:13px; color:var(--muted); font-style:italic; }
+  .formula { margin:6px 0; padding:10px 12px; background:#fff; border:1px dashed #c7d2fe; border-radius:6px; text-align:center; font-size:17px; }
+  figure.denah { margin:8px 0 2px; text-align:center; }
+  figure.denah svg { max-width:100%; height:auto; }
+  figure.denah figcaption { font-size:13px; color:var(--muted); margin-top:2px; }
+  @media(max-width:640px) { .page{margin:0;padding:22px 18px;box-shadow:none} h1{font-size:21px}.toolbar{padding:12px;justify-content:center} table.match{font-size:14px} }
+  @media print {
+    body { background:#fff; font-size:11pt; }
+    .toolbar { display:none; }
+    .page { max-width:none; margin:0; padding:0; box-shadow:none; }
+    .question { break-inside:avoid; }
+    h2.sec { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .instructions, .explanation { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    details.solbox summary { display:none; }
+    details.solbox { border:0; padding:0; background:#fff; }
+    button.ghost { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a class="back" href="index.html">← ATP Kelas VIII</a><button class="ghost" onclick="toggleAll(this)">🔑 Buka semua pembahasan</button><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>
+<main class="page">
+<header>
+  <div class="school">SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo</div>
+  <h1>ASESMEN SUMATIF AKHIR BAB 1</h1>
+  <p class="subtitle">Menyederhanakan Bentuk Aljabar</p>
+  <p class="meta">20 soal · 5 bentuk soal · skor maksimal 100</p>
+</header>
+
+<div class="identity">
+  <span>Nama: ______________________________</span>
+  <span>Kelas: __________</span>
+  <span>Tanggal: __________________</span>
+</div>
+
+<section class="kisi"><strong>Tujuan pembelajaran yang diukur</strong><ul><li>Membedakan suku tunggal (monom) dan suku banyak (polinom) serta mengenali suku sejenis.</li><li>Melakukan operasi penjumlahan, pengurangan, perkalian, dan pembagian bentuk aljabar.</li><li>Menyederhanakan bentuk aljabar yang memuat dua variabel atau lebih.</li><li>Menentukan nilai bentuk aljabar jika nilai variabelnya diketahui.</li></ul></section>
+
+<section class="instructions">
+  <strong>Petunjuk pengerjaan</strong>
+  <p><strong>A. Pilihan ganda (soal 1–10)</strong> — 4 poin. Pilih satu jawaban yang paling tepat.</p>
+  <p><strong>B. Pilihan ganda kompleks (soal 11–14)</strong> — 5 poin. Pilih semua jawaban benar; poin penuh bila seluruh pilihan benar terpilih dan tidak ada pilihan salah.</p>
+  <p><strong>C. Menjodohkan (soal 15–16)</strong> — 5 poin. Tulis huruf jawaban pada kolom “Jawaban”.</p>
+  <p><strong>D. Isian singkat (soal 17–18)</strong> — 5 poin. Tulis jawaban akhir pada garis yang tersedia.</p>
+  <p><strong>E. Uraian (soal 19–20)</strong> — 10 poin. Tuliskan langkah penyelesaian secara lengkap.</p>
+  <p><strong>Stimulus.</strong> Sebagian soal menyajikan stimulus (teks, tabel, atau gambar). Bacalah dengan cermat karena datanya menjadi dasar menjawab.</p>
+  <p class="note"><strong>Catatan:</strong> kunci dan pembahasan tertutup. Klik <strong>“Lihat kunci &amp; pembahasan”</strong> pada tiap soal untuk membukanya; bagian yang tertutup tidak ikut tercetak, sehingga hasil cetak merupakan lembar soal bersih.</p>
+</section>
+
+<h2 class="sec">A. Pilihan Ganda</h2>
+<p class="secnote">Soal 1–10 · 4 poin per soal · total 40 poin.</p>
+<section class="question">
+<div class="qhead">Soal 1 <span class="tag">Pilihan Ganda</span> <span class="topic">• Banyak suku</span></div>
+<p class="stem">Banyak suku pada bentuk aljabar 4x³ − 2x²y + 5xy − 7 adalah …</p>
+<ul class="options"><li>A. 2 suku</li><li>B. 3 suku</li><li>C. 4 suku</li><li>D. 5 suku</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Suku dipisahkan tanda + atau −: 4x³, −2x²y, 5xy, dan −7, sehingga ada <strong>4 suku</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 2 <span class="tag">Pilihan Ganda</span> <span class="topic">• Koefisien</span></div>
+<p class="stem">Koefisien y pada bentuk aljabar 6x² − 9y + 4 adalah …</p>
+<ul class="options"><li>A. 6</li><li>B. −9</li><li>C. 9</li><li>D. 4</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> Koefisien adalah bilangan pengali variabel beserta tandanya. Pada suku −9y, koefisien y adalah <strong>−9</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 3 <span class="tag">Pilihan Ganda</span> <span class="topic">• Penjumlahan suku sejenis</span></div>
+<p class="stem">Hasil dari 8p − 3q + 2p + 7q adalah …</p>
+<ul class="options"><li>A. 10p + 4q</li><li>B. 10p − 10q</li><li>C. 6p + 4q</li><li>D. 6p − 10q</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> Kelompokkan suku sejenis: (8p + 2p) + (−3q + 7q) = <strong>10p + 4q</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 4 <span class="tag">Pilihan Ganda</span> <span class="topic">• Operasi campuran</span></div>
+<p class="stem">Hasil dari 3(2a − 5) − 4(a − 2) adalah …</p>
+<ul class="options"><li>A. 2a − 7</li><li>B. 2a − 23</li><li>C. 10a − 7</li><li>D. 10a − 23</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> 3(2a − 5) = 6a − 15 dan −4(a − 2) = −4a + 8. Lalu (6a − 4a) + (−15 + 8) = <strong>2a − 7</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 5 <span class="tag">Pilihan Ganda</span> <span class="topic">• Perkalian binomial</span></div>
+<p class="stem">Hasil dari (x − 6)(x + 2) adalah …</p>
+<ul class="options"><li>A. x² − 4x − 12</li><li>B. x² + 4x − 12</li><li>C. x² − 4x + 12</li><li>D. x² − 8x − 12</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> x(x + 2) − 6(x + 2) = x² + 2x − 6x − 12 = <strong>x² − 4x − 12</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 6 <span class="tag">Pilihan Ganda</span> <span class="topic">• Kuadrat binomial</span></div>
+<p class="stem">Hasil dari (3p + 2)² adalah …</p>
+<ul class="options"><li>A. 9p² + 4</li><li>B. 9p² + 12p + 4</li><li>C. 9p² + 6p + 4</li><li>D. 9p² + 12p + 2</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> (3p)² + 2 · 3p · 2 + 2² = <strong>9p² + 12p + 4</strong>. Pilihan A salah karena suku tengah 12p terlewat.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 7 <span class="tag">Pilihan Ganda</span> <span class="topic">• Pembagian</span></div>
+<p class="stem">Hasil dari 24a⁵b³ : 8a²b adalah …</p>
+<ul class="options"><li>A. 3a³b²</li><li>B. 3a³b³</li><li>C. 16a³b²</li><li>D. 3a⁷b⁴</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> 24 : 8 = 3, a⁵ : a² = a³, b³ : b = b². Hasilnya <strong>3a³b²</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 8 <span class="tag">Pilihan Ganda</span> <span class="topic">• Perkalian monom</span></div>
+<p class="stem">Hasil dari 4xy² × 6x³y adalah …</p>
+<ul class="options"><li>A. 10x⁴y³</li><li>B. 24x⁴y³</li><li>C. 24x³y²</li><li>D. 24x⁴y²</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: B</p>
+<p class="explanation"><strong>Pembahasan:</strong> 4 × 6 = 24, x¹⁺³ = x⁴, y²⁺¹ = y³. Hasilnya <strong>24x⁴y³</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 9 <span class="tag">Pilihan Ganda</span> <span class="topic">• Substitusi</span></div>
+<p class="stem">Nilai dari 4x² − 3x + 2 untuk x = 3 adalah …</p>
+<ul class="options"><li>A. 29</li><li>B. 31</li><li>C. 38</li><li>D. 47</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> 4(3)² − 3(3) + 2 = 36 − 9 + 2 = <strong>29</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 10 <span class="tag">Pilihan Ganda</span> <span class="topic">• Substitusi dua variabel</span></div>
+<p class="stem">Nilai dari 3a − 2b² untuk a = −2 dan b = 3 adalah …</p>
+<ul class="options"><li>A. −24</li><li>B. −12</li><li>C. 0</li><li>D. 12</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A</p>
+<p class="explanation"><strong>Pembahasan:</strong> 3(−2) − 2(3)² = −6 − 18 = <strong>−24</strong>. Perhatikan b² dihitung lebih dulu: 3² = 9.</p>
+</details>
+</section>
+<h2 class="sec">B. Pilihan Ganda Kompleks</h2>
+<p class="secnote">Soal 11–14 · 5 poin per soal · total 20 poin.</p>
+<section class="question">
+<div class="qhead">Soal 11 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Suku sejenis</span></div>
+<p class="stem">Manakah bentuk berikut yang sejenis dengan −5xy²?</p>
+<ul class="options"><li><span class="box"></span>A. 3xy²</li><li><span class="box"></span>B. −2x²y</li><li><span class="box"></span>C. 7y²x</li><li><span class="box"></span>D. 4xy</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Sejenis berarti variabel dan pangkatnya sama: x¹y². Pilihan A (3xy²) memenuhi. Pilihan C (7y²x) bila ditulis rapi menjadi 7xy² — urutan variabel tidak mengubah nilai — sehingga juga sejenis. B tertukar pangkatnya, D berpangkat y¹.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 12 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Unsur bentuk aljabar</span></div>
+<p class="stem">Perhatikan bentuk aljabar 7 − 4x + x². Pernyataan yang benar adalah …</p>
+<ul class="options"><li><span class="box"></span>A. Terdiri atas 3 suku</li><li><span class="box"></span>B. Koefisien x adalah −4</li><li><span class="box"></span>C. Konstantanya 7</li><li><span class="box"></span>D. Derajatnya 1</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, C</p>
+<p class="explanation"><strong>Pembahasan:</strong> Sukunya 7, −4x, dan x² → 3 suku (A). Koefisien x beserta tandanya −4 (B). Angka 7 tanpa variabel adalah konstanta (C). Derajat bentuk ini 2 karena pangkat tertinggi x adalah 2, jadi D salah.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 13 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Substitusi</span></div>
+<p class="stem">Manakah bentuk aljabar yang bernilai −4 ketika p = −2?</p>
+<ul class="options"><li><span class="box"></span>A. 2p</li><li><span class="box"></span>B. p²</li><li><span class="box"></span>C. p − 2</li><li><span class="box"></span>D. 3p + 2</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, C, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> 2(−2) = −4 ✓; (−2)² = 4 ✗; −2 − 2 = −4 ✓; 3(−2) + 2 = −4 ✓. Jadi A, C, dan D bernilai −4, sedangkan B bernilai 4.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 14 <span class="tag">Pilihan Ganda Kompleks</span> <span class="topic">• Sifat operasi</span></div>
+<p class="stem">Manakah operasi bentuk aljabar berikut yang benar?</p>
+<ul class="options"><li><span class="box"></span>A. (3x)² = 9x²</li><li><span class="box"></span>B. 2x + 5x = 7x</li><li><span class="box"></span>C. x³ · x⁴ = x¹²</li><li><span class="box"></span>D. (a²b)³ = a⁶b³</li></ul>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: A, B, D</p>
+<p class="explanation"><strong>Pembahasan:</strong> A benar: (3x)² = 3²x² = 9x². B benar: suku sejenis dijumlahkan koefisiennya, 2 + 5 = 7. D benar: pangkat dikalikan, (a²)³ = a⁶ dan b³. C salah: pada perkalian pangkat dijumlahkan, x³ · x⁴ = x⁷, bukan x¹².</p>
+</details>
+</section>
+<h2 class="sec">C. Menjodohkan</h2>
+<p class="secnote">Soal 15–16 · 5 poin per soal · total 10 poin.</p>
+<section class="question">
+<div class="qhead">Soal 15 <span class="tag">Menjodohkan</span> <span class="topic">• Penyederhanaan</span></div>
+<p class="stem">Pasangkan setiap bentuk pada kolom kiri dengan hasil penyederhanaannya.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>5(2x − 3)</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> 3m³</li><li><b>B</b> 10x − 15</li><li><b>C</b> 9a + 5b</li><li><b>D</b> x² + 6x + 9</li><li><b>E</b> x² + 9</li></ol></td></tr>
+<tr><td class="no">2</td><td>(x + 3)(x + 3)</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>12m⁴ : 4m</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>7a − 4b + 2a + 9b</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – B, 2 – D, 3 – A, 4 – C</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) 5(2x − 3) = 10x − 15 → B. (2) (x + 3)² = x² + 6x + 9 → D. (3) 12m⁴ : 4m = 3m³ → A. (4) (7a + 2a) + (−4b + 9b) = 9a + 5b → C. Pilihan E (x² + 9) adalah kesalahan klasik karena melupakan suku tengah 6x.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 16 <span class="tag">Menjodohkan</span> <span class="topic">• Substitusi</span></div>
+<p class="stem">Pasangkan setiap bentuk dengan nilainya untuk x = 2 dan y = −3.</p>
+<table class="match">
+<tr><th style="width:34px">No</th><th>Pernyataan</th><th style="width:84px">Jawaban</th><th style="width:37%">Pilihan</th></tr>
+<tr><td class="no">1</td><td>2x + 3y</td><td class="jwb">&nbsp;</td><td rowspan="4"><ol class="lis"><li><b>A</b> −7</li><li><b>B</b> −5</li><li><b>C</b> 12</li><li><b>D</b> 7</li><li><b>E</b> 5</li></ol></td></tr>
+<tr><td class="no">2</td><td>xy − 1</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">3</td><td>x² − y</td><td class="jwb">&nbsp;</td></tr>
+<tr><td class="no">4</td><td>3x − 2y</td><td class="jwb">&nbsp;</td></tr>
+</table>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 1 – B, 2 – A, 3 – D, 4 – C</p>
+<p class="explanation"><strong>Pembahasan:</strong> (1) 2(2) + 3(−3) = 4 − 9 = −5 → B. (2) (2)(−3) − 1 = −6 − 1 = −7 → A. (3) 2² − (−3) = 4 + 3 = 7 → D. (4) 3(2) − 2(−3) = 6 + 6 = 12 → C. Pilihan E (5) muncul bila tanda negatif pada y diabaikan.</p>
+</details>
+</section>
+<h2 class="sec">D. Isian Singkat</h2>
+<p class="secnote">Soal 17–18 · 5 poin per soal · total 10 poin.</p>
+<section class="question">
+<div class="qhead">Soal 17 <span class="tag">Isian</span> <span class="topic">• Menyederhanakan</span></div>
+<p class="stem">Sederhanakan bentuk 9x + 5y − 4x + 2y.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 5x + 7y</p>
+<p class="explanation"><strong>Pembahasan:</strong> (9x − 4x) + (5y + 2y) = <strong>5x + 7y</strong>.</p>
+</details>
+</section>
+<section class="question">
+<div class="qhead">Soal 18 <span class="tag">Isian</span> <span class="topic">• Substitusi</span></div>
+<p class="stem">Tentukan nilai 2a² + 3ab − b untuk a = 3 dan b = −2.</p>
+<p class="answerline">Jawaban: <span>&nbsp;</span></p>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 2</p>
+<p class="explanation"><strong>Pembahasan:</strong> 2(3)² + 3(3)(−2) − (−2) = 18 − 18 + 2 = <strong>2</strong>.</p>
+</details>
+</section>
+<h2 class="sec">E. Uraian</h2>
+<p class="secnote">Soal 19–20 · 10 poin per soal · total 20 poin.</p>
+<section class="question">
+<div class="qhead">Soal 19 <span class="tag">Uraian</span> <span class="topic">• Operasi dan substitusi</span></div>
+<p class="stem">Sederhanakan 5(2p − 3q) − 3(p + 4q) + 2pq, kemudian tentukan nilainya untuk p = 3 dan q = −2.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: 7p − 27q + 2pq ; nilainya 63</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Langkah 1.</strong> 5(2p − 3q) = 10p − 15q dan −3(p + 4q) = −3p − 12q.<br><strong>Langkah 2.</strong> (10p − 3p) + (−15q − 12q) + 2pq = 7p − 27q + 2pq.<br><strong>Langkah 3.</strong> Substitusi p = 3, q = −2: 7(3) − 27(−2) + 2(3)(−2) = 21 + 54 − 12 = <strong>63</strong>.</p>
+</details>
+</section>
+<div class="stimulus">
+<div class="stim-head"><span class="stim-label">Stimulus</span> <span class="stim-title">Persegi panjang</span></div>
+<figure class="denah">
+<svg viewBox="0 0 440 200" role="img" aria-label="Persegi panjang panjang 4x-3 cm dan lebar x+6 cm">
+  <rect x="70" y="50" width="300" height="110" fill="#eef2ff" stroke="#3730a3" stroke-width="2"/>
+  <text x="220" y="38" text-anchor="middle" font-size="16" fill="#1f2937">panjang = (4x − 3) cm</text>
+  <text x="46" y="112" text-anchor="middle" font-size="16" fill="#1f2937" transform="rotate(-90 46 112)">lebar = (x + 6) cm</text>
+</svg>
+<figcaption>Ukuran persegi panjang dinyatakan dalam x</figcaption></figure>
+</div>
+<section class="question">
+<div class="qhead">Soal 20 <span class="tag">Uraian</span> <span class="topic">• Penerapan pada geometri</span></div>
+<p class="stem">Persegi panjang pada stimulus berukuran panjang (4x − 3) cm dan lebar (x + 6) cm. Nyatakan luas dan kelilingnya dalam x, lalu hitung luas dan keliling saat x = 5.</p>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<details class="solbox"><summary>Lihat kunci &amp; pembahasan</summary>
+<p class="answer">Kunci jawaban: L = 4x² + 21x − 18 ; K = 10x + 6 ; saat x = 5: L = 187 cm², K = 56 cm</p>
+<p class="explanation"><strong>Pembahasan:</strong> <strong>Luas</strong> = (4x − 3)(x + 6) = 4x² + 24x − 3x − 18 = <strong>4x² + 21x − 18</strong>.<br><strong>Keliling</strong> = 2((4x − 3) + (x + 6)) = 2(5x + 3) = <strong>10x + 6</strong>.<br><strong>Saat x = 5:</strong> L = 4(25) + 21(5) − 18 = 100 + 105 − 18 = <strong>187 cm²</strong>; K = 10(5) + 6 = <strong>56 cm</strong>. Cek: panjang 17 cm, lebar 11 cm → 17 × 11 = 187 ✓ dan 2(17 + 11) = 56 ✓.</p>
+</details>
+</section>
+<p class="foot">Asesmen Sumatif Akhir Bab 1 — Menyederhanakan Bentuk Aljabar<br>Matematika Kelas VIII · SMP-IT Al-Faruq Wahdah Islamiyah Kota Gorontalo<br>Skor: PG 40 + PGK 20 + Menjodohkan 10 + Isian 10 + Uraian 20 = 100</p>
+</main>
+
+<script>
+function toggleAll(btn) {
+  var all = document.querySelectorAll('details.solbox');
+  var anyClosed = Array.prototype.some.call(all, function (d) { return !d.open; });
+  all.forEach(function (d) { d.open = anyClosed; });
+  btn.textContent = anyClosed ? '🔒 Tutup semua pembahasan' : '🔑 Buka semua pembahasan';
+}
+</script>
+</body>
+</html>
