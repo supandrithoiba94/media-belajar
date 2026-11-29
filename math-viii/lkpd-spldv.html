@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD — Sistem Persamaan Linear Dua Variabel | Kelas VIII</title>
+<style>
+:root{
+  --accent:#6d28d9;
+  --accent-dark:#4c1d95;
+  --bg:#f1eefb;
+  --ink:#1f2937;
+  --muted:#5b6472;
+  --line:#e2dcf5;
+  --ok:#16a34a;
+  --bad:#dc2626;
+  --warn:#f59e0b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:18px 14px 40px}
+a{color:var(--accent)}
+.top{background:linear-gradient(135deg,var(--accent-dark),var(--accent));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+.top .back{display:inline-block;background:#ffffff2e;color:#fff;text-decoration:none;padding:6px 13px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:12px}
+.top .back:hover{background:#ffffff4d}
+.crumb{margin:0 0 6px;font-size:13px;opacity:.9;letter-spacing:.4px}
+.top h1{margin:0 0 6px;font-size:26px;line-height:1.25}
+.lead{margin:0;opacity:.95}
+.target{background:#fff;border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin-bottom:16px;box-shadow:0 3px 12px #0f172a0f}
+.target p{margin:6px 0 0}
+.target ol{margin:8px 0 0;padding-left:22px}
+.section{background:#fff;border-radius:18px;padding:20px 22px;margin-bottom:16px;box-shadow:0 3px 14px #0f172a12}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:bold;color:var(--accent-dark);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sec-desc{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.pemantik{background:#fff8e6;border:1px solid #fde68a;border-radius:14px;padding:16px 18px}
+.pemantik h3{margin:0 0 8px;color:#92400e}
+.tanya{background:#f8fafc;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:15.5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent);color:#fff;font-size:14px}
+tr:nth-child(even) td{background:#faf8ff}
+.example{background:#f6f3ff;border-radius:12px;padding:12px 14px;margin:12px 0;border:1px dashed #c4b5fd}
+.example .lbl{display:block;color:var(--accent-dark);font-weight:bold;margin-bottom:6px}
+.note{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+details{background:#faf8ff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0}
+summary{cursor:pointer;font-weight:bold;color:var(--accent-dark)}
+details[open]{background:#fff}
+details p,details li{font-size:15px}
+.level-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.level-btn{border:2px solid var(--line);background:#faf8ff;padding:12px 8px;border-radius:12px;cursor:pointer;font-weight:bold;color:var(--muted);font-size:14px;font-family:inherit}
+.level-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.level-btn.locked{opacity:.5;cursor:not-allowed}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.q.correct{border:2px solid var(--ok);background:#f0fdf4}
+.q.wrong{border:2px solid var(--bad);background:#fef2f2}
+.qt{font-weight:bold;font-size:16.5px;margin-bottom:10px}
+.choices{display:flex;gap:9px;flex-wrap:wrap}
+.choice{flex:1;min-width:120px;border:2px solid var(--line);background:#fff;padding:11px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit;color:inherit}
+.choice:hover{border-color:var(--accent)}
+.choice.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice.ok{background:#dcfce7;border-color:var(--ok);color:#166534}
+.choice.no{background:#fee2e2;border-color:var(--bad);color:#991b1b}
+.inp{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+.inp:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:10px;font-size:14.5px;display:none}
+.fb.show{display:block}
+.fb.ok-fb{color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:9px 12px}
+.fb.no-fb{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:9px 12px}
+.btn{border:none;padding:12px 18px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;margin:6px 6px 0 0}
+.btn-success{background:var(--ok);color:#fff}
+.btn-light{background:#e5e1f5;color:#1f2937}
+.btn-print{background:var(--accent);color:#fff}
+#hasil{margin-top:14px;font-size:15.5px}
+.score-card{background:#f6f3ff;border-radius:12px;padding:14px;margin-top:12px}
+.score-card b{font-size:20px;color:var(--accent-dark)}
+.misi{background:#faf8ff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.misi h4{margin:0 0 8px;color:var(--accent-dark)}
+.ident{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:6px}
+.ident label{font-size:13.5px;font-weight:bold;color:var(--muted);display:block;margin-bottom:4px}
+.ident input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;width:100%;background:#faf8ff}
+.refl{display:grid;gap:10px}
+.refl label{display:flex;gap:10px;align-items:flex-start;background:#faf8ff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;cursor:pointer}
+.refl input{margin-top:4px;width:18px;height:18px;flex:0 0 auto}
+.lines{border:1px dashed #cbd5e1;border-radius:12px;padding:12px;background:#fcfdff;min-height:110px}
+.lines .ln{border-bottom:1px solid #e2e8f0;height:26px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 0 0}
+@media(min-width:640px){.ident{grid-template-columns:2fr 1fr 1.2fr}}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .top{background:#fff!important;color:#000;border:2px solid #000;border-radius:0}
+  .top .back,.btn,.level-btns{display:none!important}
+  .section{box-shadow:none;border:1px solid #999;page-break-inside:avoid}
+  .choice.ok,.choice.no{background:#fff!important;color:#000!important}
+  details{display:block}
+  details>summary{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="back" href="../index.html">← Beranda Media Belajar</a>
+  <p class="crumb">MATEMATIKA KELAS VIII • BAB 2 — SISTEM PERSAMAAN LINEAR DUA VARIABEL</p>
+  <h1>LKPD — Sistem Persamaan Linear Dua Variabel (SPLDV)</h1>
+  <p class="lead">Menyelesaikan SPLDV dengan grafik, substitusi, dan eliminasi, serta menerapkannya pada masalah nyata.</p>
+</header>
+
+<section class="section">
+  <div class="ident">
+    <div><label for="nm">Nama Peserta Didik</label><input id="nm" placeholder="Tulis nama lengkap"></div>
+    <div><label for="kl">Kelas</label><input id="kl" placeholder="VIII …" value="VIII"></div>
+    <div><label for="tg">Tanggal</label><input id="tg" type="date"></div>
+  </div>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+</section>
+
+<div class="target">
+  <strong>🎯 Tujuan Pembelajaran</strong>
+  <ol>
+    <li>Mengenali bentuk SPLDV dan menentukan penyelesaiannya.</li>
+    <li>Menyelesaikan SPLDV dengan metode grafik, substitusi, dan eliminasi.</li>
+    <li>Membedakan sistem yang memiliki satu solusi, tak hingga solusi, dan tanpa solusi.</li>
+    <li>Menyelesaikan masalah kontekstual (harga, transportasi, usia) menggunakan SPLDV.</li>
+  </ol>
+</div>
+
+<section class="section">
+  <h2 class="sec-title">A. Pertanyaan Pemantik</h2>
+  <div class="pemantik">
+    <h3>💡 Koperasi sekolah</h3>
+    <p>Di koperasi, <strong>2 buku dan 3 pensil</strong> harganya <strong>Rp19.000</strong>. Sementara itu, <strong>2 buku dan 1 pensil</strong> harganya <strong>Rp13.000</strong>.</p>
+    <div class="tanya">
+      Dari informasi pertama saja, bisakah kamu menentukan harga 1 buku dan 1 pensil secara pasti? Mengapa?<br>
+      Informasi tambahan apa yang membuat harga keduanya bisa dipastikan?
+    </div>
+    <p>Tulis dugaanmu, lalu diskusikan dengan teman sebangku sebelum masuk ke bagian B.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">B. Ringkasan Materi</h2>
+
+  <p><strong>1) Apa itu SPLDV?</strong> Dua persamaan linear yang memuat dua variabel berbeda (misalnya x dan y), dan penyelesaiannya adalah pasangan nilai (x, y) yang memenuhi <em>kedua</em> persamaan sekaligus.</p>
+
+  <div class="example">
+    <span class="lbl">Bentuk umum</span>
+    a₁x + b₁y = c₁<br>
+    a₂x + b₂y = c₂<br>
+    <small>dengan a, b, c bilangan real dan a, b tidak keduanya nol.</small>
+  </div>
+
+  <p><strong>2) Tiga metode penyelesaian</strong></p>
+  <table>
+    <tr><th style="width:22%">Metode</th><th>Cara kerja</th><th>Cocok dipakai bila …</th></tr>
+    <tr><td>Grafik</td><td>Gambar kedua garis; titik potongnya adalah penyelesaian.</td><td>Koefisien kecil dan titik potongnya bulat.</td></tr>
+    <tr><td>Substitusi</td><td>Nyatakan satu variabel dari satu persamaan, lalu masukkan ke persamaan lain.</td><td>Salah satu variabel berkoefisien 1 atau −1.</td></tr>
+    <tr><td>Eliminasi</td><td>Samakan koefisien satu variabel, lalu jumlahkan atau kurangkan kedua persamaan.</td><td>Koefisien sudah mirip atau berupa bilangan besar.</td></tr>
+  </table>
+
+  <div class="example">
+    <span class="lbl">Contoh eliminasi: 2x + y = 8 dan x − y = 1</span>
+    Jumlahkan kedua persamaan (y dan −y saling menghilangkan):<br>
+    (2x + y) + (x − y) = 8 + 1 → 3x = 9 → <strong>x = 3</strong><br>
+    Substitusi x = 3 ke x − y = 1 → 3 − y = 1 → <strong>y = 2</strong><br>
+    Penyelesaian: <strong>(3, 2)</strong>. Periksa: 2(3) + 2 = 8 ✓ dan 3 − 2 = 1 ✓
+  </div>
+
+  <div class="note">
+    💡 <strong>Periksa selalu:</strong> masukkan nilai x dan y yang kamu peroleh ke <em>kedua</em> persamaan. Jika satu saja tidak terpenuhi, penyelesaianmu belum benar.
+  </div>
+
+  <p><strong>3) Banyaknya penyelesaian</strong></p>
+  <table>
+    <tr><th>Kondisi</th><th>Grafik</th><th>Penyelesaian</th></tr>
+    <tr><td>Kemiringan berbeda</td><td>Dua garis berpotongan</td><td>Tepat satu (x, y)</td></tr>
+    <tr><td>Kemiringan sama, konstanta berbeda</td><td>Dua garis sejajar</td><td>Tidak ada</td></tr>
+    <tr><td>Persamaan kelipatan satu sama lain</td><td>Dua garis berimpit</td><td>Tak hingga</td></tr>
+  </table>
+
+  <div class="warn">
+    ⚠️ <strong>Sering keliru:</strong> menjumlahkan dua persamaan lalu menganggap hasilnya sudah penyelesaian. Contoh: x + 2y = 9 dan 2x + y = 9 dijumlahkan menjadi 3x + 3y = 18 → x + y = 6. Bentuk x + y = 6 itu <em>bukan</em> solusi; ia hanya hubungan baru. Penyelesaian tetap harus memenuhi kedua persamaan awal.
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">C. Latihan Bertingkat</h2>
+  <p class="sec-desc">Kerjakan berurutan: <strong>Mudah → Menengah → Sulit (HOTS)</strong>. Skor minimal <strong>80</strong> membuka level berikutnya. Soal diacak setiap kali dimuat.</p>
+
+  <div class="level-btns">
+    <button class="level-btn active" id="btnLevel1" onclick="pilihLevel(1)">🟢 Level 1<br>Mudah</button>
+    <button class="level-btn locked" id="btnLevel2" onclick="pilihLevel(2)">🟡 Level 2<br>Menengah</button>
+    <button class="level-btn locked" id="btnLevel3" onclick="pilihLevel(3)">🔴 Level 3<br>Sulit (HOTS)</button>
+  </div>
+
+  <div style="border:1px solid var(--line);border-radius:14px;padding:16px">
+    <div class="sec-title" style="font-size:17px" id="judulLevel">🟢 Level 1 — Mudah</div>
+    <div id="petunjuk"></div>
+    <div id="soalContainer"></div>
+    <div>
+      <button class="btn btn-success" onclick="periksa()">✓ Periksa Jawaban</button>
+      <button class="btn btn-light" onclick="tampil()">🔄 Soal Baru</button>
+    </div>
+    <div id="hasil"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">D. Misi Tantangan</h2>
+  <p class="sec-desc">Kerjakan dulu di buku catatan, baru buka kunci pembahasan.</p>
+
+  <div class="misi">
+    <h4>🕵️ Misi 1 — Menganalisis kesalahan</h4>
+    <p>Diberikan sistem: <strong>x + 2y = 9</strong> dan <strong>2x + y = 9</strong>. Seorang siswa mengerjakan:</p>
+    <div class="tanya">“Saya jumlahkan kedua persamaan: 3x + 3y = 18, jadi x + y = 6. Saya ambil x = 4 dan y = 2.”</div>
+    <p>a) Periksa apakah (4, 2) memenuhi kedua persamaan. b) Tentukan penyelesaian yang benar. c) Jelaskan mengapa langkah siswa tersebut keliru.</p>
+    <details>
+      <summary>Kunci jawaban dan pembahasan</summary>
+      <p><strong>a)</strong> Persamaan pertama: 4 + 2(2) = 8 ≠ 9. Jadi (4, 2) <strong>tidak</strong> memenuhi, dan penyelesaian itu salah.</p>
+      <p><strong>b)</strong> Kurangkan persamaan kedua dengan pertama: (2x + y) − (x + 2y) = 9 − 9 → x − y = 0 → x = y. Substitusi ke x + 2y = 9 → 3y = 9 → y = 3, x = 3. Penyelesaian: <strong>(3, 3)</strong>. Periksa: 3 + 6 = 9 ✓ dan 6 + 3 = 9 ✓</p>
+      <p><strong>c)</strong> Menjumlahkan dua persamaan hanya sah sebagai langkah <em>eliminasi</em> jika satu variabel hilang. Di sini keduanya bertanda sama sehingga tidak ada yang tereliminasi; hasil x + y = 6 hanyalah persamaan baru, bukan penyelesaian sistem.</p>
+    </details>
+  </div>
+
+  <div class="misi">
+    <h4>🧭 Misi 2 — Tiga jalan, satu jawaban</h4>
+    <p>Selesaikan sistem <strong>2x + y = 8</strong> dan <strong>x − y = 1</strong> dengan tiga metode: grafik, substitusi, dan eliminasi.</p>
+    <p>Kemudian jawab: metode mana yang paling cepat menurutmu, dan mengapa?</p>
+    <details>
+      <summary>Kunci jawaban dan pembahasan</summary>
+      <p><strong>Substitusi:</strong> dari x − y = 1 → x = y + 1. Masukkan ke 2x + y = 8 → 2(y + 1) + y = 8 → 3y = 6 → y = 2, x = 3.</p>
+      <p><strong>Eliminasi:</strong> jumlahkan kedua persamaan → 3x = 9 → x = 3; lalu 3 − y = 1 → y = 2.</p>
+      <p><strong>Grafik:</strong> garis 2x + y = 8 melalui (0, 8) dan (4, 0); garis x − y = 1 melalui (1, 0) dan (0, −1). Keduanya berpotongan di titik (3, 2).</p>
+      <p><strong>Kesimpulan:</strong> ketiga metode memberi penyelesaian sama, yaitu (3, 2). Eliminasi paling cepat di sini karena koefisien y sudah berlawanan tanda (1 dan −1).</p>
+    </details>
+  </div>
+
+  <div class="misi">
+    <h4>🎟️ Misi 3 — Tiket pentas seni</h4>
+    <p>Panitia pentas seni menjual dua jenis tiket: tiket dewasa Rp15.000 dan tiket anak Rp10.000. Terjual <strong>120 tiket</strong> dengan total uang <strong>Rp1.500.000</strong>.</p>
+    <ol>
+      <li>Susun SPLDV dari situasi tersebut.</li>
+      <li>Tentukan banyak tiket dewasa dan tiket anak.</li>
+      <li>Jika panitia ingin pendapatan Rp1.800.000 dengan jumlah tiket tetap 120, apa yang harus dilakukan? Jelaskan dengan perhitungan.</li>
+    </ol>
+    <details>
+      <summary>Kunci jawaban dan pembahasan</summary>
+      <p><strong>1)</strong> Misal d = tiket dewasa, a = tiket anak: <strong>d + a = 120</strong> dan <strong>15.000d + 10.000a = 1.500.000</strong>.</p>
+      <p><strong>2)</strong> a = 120 − d → 15.000d + 10.000(120 − d) = 1.500.000 → 15.000d + 1.200.000 − 10.000d = 1.500.000 → 5.000d = 300.000 → <strong>d = 60</strong>, <strong>a = 60</strong>.</p>
+      <p><strong>3)</strong> Pendapatan = 15.000d + 10.000(120 − d) = 1.200.000 + 5.000d. Agar 1.800.000, maka 5.000d = 600.000 → d = 120 tiket dewasa (dan 0 tiket anak). Artinya seluruh 120 tiket harus tiket dewasa — tidak realistis, sehingga target itu perlu ditinjau kembali atau harga tiket dinaikkan.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">E. Lembar Kerja — Selesaikan Sistem Berikut</h2>
+  <p class="sec-desc">Tuliskan langkah pengerjaan pada kolom yang tersedia, lalu tulis pasangan penyelesaiannya.</p>
+  <table>
+    <tr><th style="width:42%">Sistem persamaan</th><th>Langkah &amp; penyelesaian</th></tr>
+    <tr><td>2x + y = 8<br>x − y = 1</td><td>&nbsp;</td></tr>
+    <tr><td>3x + 2y = 16<br>x − 2y = 0</td><td>&nbsp;</td></tr>
+    <tr><td>x + 3y = 11<br>2x − y = 1</td><td>&nbsp;</td></tr>
+    <tr><td>4x + y = 14<br>x − y = 1</td><td>&nbsp;</td></tr>
+    <tr><td>2x + 3y = 12<br>x + y = 5</td><td>&nbsp;</td></tr>
+  </table>
+  <details>
+    <summary>Kunci lembar kerja</summary>
+    <ol>
+      <li>Jumlahkan → 3x = 9 → x = 3, y = 2 → <strong>(3, 2)</strong></li>
+      <li>Jumlahkan → 4x = 16 → x = 4, 4 − 2y = 0 → y = 2 → <strong>(4, 2)</strong></li>
+      <li>Dari 2x − y = 1 → y = 2x − 1. Substitusi: x + 3(2x − 1) = 11 → 7x = 14 → x = 2, y = 3 → <strong>(2, 3)</strong></li>
+      <li>Jumlahkan → 5x = 15 → x = 3, 3 − y = 1 → y = 2 → <strong>(3, 2)</strong></li>
+      <li>Dari x + y = 5 → x = 5 − y. Substitusi: 2(5 − y) + 3y = 12 → 10 + y = 12 → y = 2, x = 3 → <strong>(3, 2)</strong></li>
+    </ol>
+  </details>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">F. Refleksi</h2>
+  <div class="refl">
+    <label><input type="checkbox"> Saya dapat membedakan SPLDV dengan persamaan linear biasa.</label>
+    <label><input type="checkbox"> Saya dapat menyelesaikan SPLDV dengan metode substitusi.</label>
+    <label><input type="checkbox"> Saya dapat menyelesaikan SPLDV dengan metode eliminasi.</label>
+    <label><input type="checkbox"> Saya dapat menyusun SPLDV dari masalah cerita.</label>
+    <label><input type="checkbox"> Saya masih perlu bantuan pada bagian …</label>
+  </div>
+  <p class="sec-desc" style="margin-top:14px">Tulis satu kesulitan dan satu strategi yang akan kamu coba berikutnya:</p>
+  <div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+
+<footer>LKPD Matematika Kelas VIII · SMP-IT Al-Faruq Wahdah Islamiyah Gorontalo</footer>
+</div>
+
+<script>
+/* =========================================================
+   BANK SOAL — 3 LEVEL
+   tipe "pilihan" : p = pilihan, k = index kunci
+   tipe "isian"   : a = daftar jawaban yang diterima
+========================================================= */
+const bank = {
+
+1:{
+  judul:"🟢 Level 1 — Mudah",
+  petunjuk:"Pilih satu jawaban yang paling tepat.",
+  soal:[
+    {tipe:"pilihan", q:"Manakah yang merupakan Sistem Persamaan Linear Dua Variabel?",
+     p:["2x + 3 = 10","2x + y = 7 dan x − y = 1","x² + y = 5","3x + 2y + z = 9"], k:1,
+     e:"SPLDV terdiri atas dua persamaan linear dengan dua variabel (x dan y)."},
+    {tipe:"pilihan", q:"Penyelesaian dari x + y = 7 dan x − y = 1 adalah …",
+     p:["(3, 4)","(4, 3)","(5, 2)","(7, 1)"], k:1,
+     e:"Jumlahkan: 2x = 8 → x = 4; lalu 4 + y = 7 → y = 3. Periksa: 4 − 3 = 1 ✓"},
+    {tipe:"pilihan", q:"Diketahui y = 2x dan x + y = 9. Nilai x adalah …",
+     p:["2","3","4","6"], k:1,
+     e:"Substitusi: x + 2x = 9 → 3x = 9 → x = 3 (dan y = 6)."},
+    {tipe:"pilihan", q:"Penyelesaian dari 2x + y = 8 dan x − y = 1 adalah …",
+     p:["(2, 4)","(3, 2)","(4, 0)","(1, 6)"], k:1,
+     e:"Jumlahkan: 3x = 9 → x = 3; dari x − y = 1 → y = 2. Periksa 2(3) + 2 = 8 ✓"},
+    {tipe:"pilihan", q:"Untuk menyelesaikan x = 3y dan 2x + y = 7, metode paling langsung adalah …",
+     p:["Grafik","Substitusi","Eliminasi","Coba-coba"], k:1,
+     e:"Karena x sudah dinyatakan dalam y, nilai x langsung dapat disubstitusikan."},
+    {tipe:"pilihan", q:"Pasangan (x, y) yang memenuhi x + y = 5 dan x − y = 1 adalah …",
+     p:["(3, 2)","(2, 3)","(5, 0)","(4, 1)"], k:0,
+     e:"Jumlahkan: 2x = 6 → x = 3; 3 + y = 5 → y = 2."}
+  ]
+},
+
+2:{
+  judul:"🟡 Level 2 — Menengah",
+  petunjuk:"Tulis jawaban berupa angka saja. Contoh: 12 atau 16.000.",
+  soal:[
+    {tipe:"isian", q:"Dari sistem 2x + y = 8 dan x − y = 1, berapa nilai x?", a:["3"],
+     e:"Jumlahkan kedua persamaan: 3x = 9 → x = 3."},
+    {tipe:"isian", q:"Dari sistem 3x + 2y = 16 dan x − 2y = 0, berapa nilai x?", a:["4"],
+     e:"Jumlahkan: 4x = 16 → x = 4 (lalu 4 − 2y = 0 → y = 2)."},
+    {tipe:"isian", q:"Harga 2 buku + 1 pensil = Rp11.000, sedangkan 1 buku + 2 pensil = Rp10.000. Berapa harga 1 buku (dalam rupiah)?", a:["4000","4.000"],
+     e:"Jumlahkan kedua persamaan: 3b + 3p = 21.000 → b + p = 7.000. Dari b + 2p = 10.000 → p = 3.000 dan b = 4.000."},
+    {tipe:"isian", q:"Diketahui y = x + 3 dan 2x + y = 12. Berapa nilai y?", a:["6"],
+     e:"2x + (x + 3) = 12 → 3x = 9 → x = 3, sehingga y = 6."},
+    {tipe:"isian", q:"Dari sistem 2x + y = 7 dan x − y = 2, berapa nilai x?", a:["3"],
+     e:"Jumlahkan: 3x = 9 → x = 3 (lalu y = 1)."},
+    {tipe:"isian", q:"Jumlah dua bilangan 20 dan selisihnya 6. Berapa bilangan yang lebih besar?", a:["13"],
+     e:"x + y = 20 dan x − y = 6 → 2x = 26 → x = 13 (bilangan lainnya 7)."},
+    {tipe:"isian", q:"Dari sistem x + 3y = 11 dan 2x − y = 1, berapa nilai y?", a:["3"],
+     e:"y = 2x − 1 → x + 3(2x − 1) = 11 → 7x = 14 → x = 2, y = 3."}
+  ]
+},
+
+3:{
+  judul:"🔴 Level 3 — Sulit (HOTS)",
+  petunjuk:"Baca dengan teliti, susun SPLDV-nya, lalu hitung. Tulis jawaban berupa angka saja.",
+  soal:[
+    {tipe:"isian", q:"Tiket dewasa Rp15.000 dan tiket anak Rp10.000. Terjual 3 tiket dewasa dan 2 tiket anak. Berapa total uang yang diterima (dalam rupiah)?", a:["65000","65.000"],
+     e:"3(15.000) + 2(10.000) = 45.000 + 20.000 = Rp65.000."},
+    {tipe:"isian", q:"Parkir motor Rp2.000 dan mobil Rp5.000. Ada 20 kendaraan dengan pendapatan Rp55.000. Berapa banyak mobil?", a:["5"],
+     e:"m + c = 20 dan 2.000m + 5.000c = 55.000 → 2.000(20 − c) + 5.000c = 55.000 → 3.000c = 15.000 → c = 5 mobil (15 motor)."},
+    {tipe:"pilihan", q:"Sistem 2x + 3y = 6 dan 4x + 6y = 20 memiliki …",
+     p:["Tepat satu penyelesaian","Tak hingga penyelesaian","Tidak memiliki penyelesaian","Dua penyelesaian"], k:2,
+     e:"Persamaan kedua setara 2x + 3y = 10, sedangkan persamaan pertama 2x + 3y = 6. Ruas kiri sama namun konstanta berbeda, jadi garisnya sejajar — tidak ada titik potong."},
+    {tipe:"pilihan", q:"Sistem 2x + 3y = 6 dan 4x + 6y = 12 memiliki …",
+     p:["Tidak memiliki penyelesaian","Tepat satu penyelesaian","Tak hingga penyelesaian","Tidak dapat ditentukan"], k:2,
+     e:"Persamaan kedua adalah 2 kali persamaan pertama, sehingga kedua garis berimpit. Semua titik pada garis itu memenuhi keduanya."},
+    {tipe:"isian", q:"Umur ayah tiga kali umur anaknya. Jumlah umur mereka 48 tahun. Berapa umur ayah?", a:["36"],
+     e:"a = 3b dan a + b = 48 → 4b = 48 → b = 12, a = 36 tahun."},
+    {tipe:"isian", q:"2 kg apel + 3 kg jeruk = Rp78.000, sedangkan 3 kg apel + 1 kg jeruk = Rp61.000. Berapa harga 1 kg jeruk (dalam rupiah)?", a:["16000","16.000"],
+     e:"j = 61.000 − 3a → 2a + 3(61.000 − 3a) = 78.000 → −7a = −105.000 → a = 15.000, j = 16.000."}
+  ]
+}
+
+};
+
+/* =========================================================
+   MESIN KUIS
+========================================================= */
+let lvl = 1;
+let soalAktif = [];
+let dipilih = [];
+let lulus = {1:false, 2:false, 3:false};
+
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/rp/g, "")
+    .replace(/[\s.,]/g, "")
+    .replace(/[−–—]/g, "-")
+    .replace(/[×·∙]/g, "*")
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, d => "0123456789"["⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(d)])
+    .replace(/\^/g, "");
+}
+
+function acak(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pilihLevel(n){
+  if(n > 1 && !lulus[n - 1]){
+    alert("Selesaikan Level " + (n - 1) + " terlebih dahulu (skor minimal 80).");
+    return;
+  }
+  lvl = n;
+  document.querySelectorAll(".level-btn")
+    .forEach((b, i) => b.classList.toggle("active", i === n - 1));
+  tampil();
+}
+
+function tampil(){
+  const b = bank[lvl];
+  document.getElementById("judulLevel").textContent = b.judul;
+  document.getElementById("petunjuk").innerHTML = "<p>📌 " + b.petunjuk + "</p>";
+
+  soalAktif = acak(b.soal).slice(0, Math.min(5, b.soal.length));
+  dipilih = new Array(soalAktif.length).fill(null);
+
+  let html = "";
+  soalAktif.forEach((s, i) => {
+    let isi;
+    if(s.tipe === "pilihan"){
+      isi = '<div class="choices">' +
+        s.p.map((c, j) =>
+          '<button class="choice" id="c-' + i + '-' + j + '" onclick="pilih(' + i + ',' + j + ')">' + c + '</button>'
+        ).join("") + '</div>';
+    } else {
+      isi = '<input class="inp" id="in-' + i + '" placeholder="Tulis jawabanmu di sini...">';
+    }
+    html += '<div class="q" id="q-' + i + '">' +
+      '<div class="qt">' + (i + 1) + '. ' + s.q + '</div>' + isi +
+      '<div class="fb" id="fb-' + i + '"></div></div>';
+  });
+
+  document.getElementById("soalContainer").innerHTML = html;
+  document.getElementById("hasil").innerHTML = "";
+}
+
+function pilih(i, j){
+  dipilih[i] = j;
+  soalAktif.forEach((s, idx) => {
+    if(s.tipe !== "pilihan") return;
+    s.p.forEach((c, k) => {
+      const el = document.getElementById("c-" + idx + "-" + k);
+      if(el) el.classList.toggle("sel", idx === i && k === j);
+    });
+  });
+}
+
+function periksa(){
+  let kosong = false;
+  soalAktif.forEach((s, i) => {
+    if(s.tipe === "pilihan" && dipilih[i] === null) kosong = true;
+    if(s.tipe === "isian"){
+      const el = document.getElementById("in-" + i);
+      if(!el || !el.value.trim()) kosong = true;
+    }
+  });
+  if(kosong){ alert("Jawab semua soal terlebih dahulu."); return; }
+
+  let benar = 0;
+  soalAktif.forEach((s, i) => {
+    const box = document.getElementById("q-" + i);
+    const fb = document.getElementById("fb-" + i);
+    let ok = false, tampilJawab = "";
+
+    if(s.tipe === "pilihan"){
+      ok = dipilih[i] === s.k;
+      tampilJawab = s.p[s.k];
+      s.p.forEach((c, j) => {
+        const btn = document.getElementById("c-" + i + "-" + j);
+        btn.classList.remove("sel", "ok", "no");
+        if(j === s.k) btn.classList.add("ok");
+        else if(j === dipilih[i]) btn.classList.add("no");
+      });
+    } else {
+      const el = document.getElementById("in-" + i);
+      ok = s.a.some(a => norm(a) === norm(el.value));
+      tampilJawab = s.a[0];
+    }
+
+    if(ok) benar++;
+    box.classList.remove("correct", "wrong");
+    box.classList.add(ok ? "correct" : "wrong");
+    fb.className = "fb show " + (ok ? "ok-fb" : "no-fb");
+    fb.innerHTML = ok
+      ? "✅ Tepat. " + s.e
+      : "❌ Belum tepat. Jawaban benar: <strong>" + tampilJawab + "</strong>.<br>" + s.e;
+  });
+
+  const skor = Math.round(benar / soalAktif.length * 100);
+  const lulusLvl = skor >= 80;
+  if(lulusLvl) lulus[lvl] = true;
+
+  let pesan = "Benar " + benar + " dari " + soalAktif.length + " soal.";
+  if(lulusLvl && lvl < 3){
+    document.getElementById("btnLevel" + (lvl + 1)).classList.remove("locked");
+    pesan += " Level berikutnya terbuka. 🎉";
+  } else if(lulusLvl){
+    pesan += " Semua level selesai — luar biasa! 🏆";
+  } else {
+    pesan += " Coba lagi agar mencapai skor 80.";
+  }
+
+  const nama = document.getElementById("nm").value.trim();
+  document.getElementById("hasil").innerHTML =
+    '<div class="score-card"><b>Skor: ' + skor + '</b> / 100 — ' + pesan +
+    (nama ? '<br><small>Nama: ' + nama.replace(/</g, "&lt;") + '</small>' : '') + '</div>';
+}
+
+document.getElementById("tg").valueAsDate = new Date();
+tampil();
+</script>
+</body>
+</html>

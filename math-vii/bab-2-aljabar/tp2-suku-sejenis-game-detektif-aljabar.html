@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071827">
+<title>Detektif Aljabar — Suku Sejenis dan Tidak Sejenis</title>
+<style>
+:root{
+  --bg:#071827;--panel:#10283a;--panel2:#16364a;--cyan:#37d6c0;
+  --yellow:#ffd166;--white:#f5f8fc;--muted:#b6c7d6;--red:#ff6b6b;
+  --green:#6ee7a8;--line:rgba(255,255,255,.13);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--white)}
+body{overflow:hidden;background:radial-gradient(circle at 80% 10%,#17435a 0,transparent 35%),linear-gradient(135deg,#061522,#0a2031 60%,#071827)}
+button{font:inherit;cursor:pointer;border:0}
+.app{height:100dvh;display:flex;flex-direction:column}
+.topbar{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(4,17,28,.72)}
+.brand{font-weight:900;letter-spacing:1.5px;color:var(--cyan);font-size:14px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.small-btn{background:#18384d;color:white;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-weight:700}
+.small-btn:hover,.nav-btn:hover{filter:brightness(1.2)}
+.progress-wrap{height:5px;background:#173144;flex:none}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));transition:width .25s}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px}
+.slide{display:none;width:min(1100px,100%);max-height:100%;overflow:auto;animation:appear .25s ease}
+.slide.active{display:block}
+@keyframes appear{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+h1{font-size:clamp(42px,7vw,82px);line-height:.98;margin:0 0 18px;font-weight:1000;letter-spacing:-2px}
+h2{font-size:clamp(30px,4.5vw,52px);line-height:1.08;margin:0 0 20px;letter-spacing:-1px}
+h3{font-size:clamp(21px,3vw,30px);margin:0 0 12px}
+p{font-size:clamp(17px,2vw,23px);line-height:1.5;color:var(--muted);margin:10px 0}
+.highlight{color:var(--yellow)}
+.cyan{color:var(--cyan)}
+.center{text-align:center}
+.hero{max-width:900px;margin:auto;text-align:center}
+.hero .symbol{font-size:clamp(70px,12vw,130px);margin-bottom:10px;filter:drop-shadow(0 8px 20px #0008)}
+.hero p{max-width:720px;margin:0 auto 28px}
+.pill{display:inline-block;padding:8px 14px;border:1px solid #2b5c70;border-radius:999px;color:var(--cyan);font-weight:800;margin:5px;font-size:14px}
+.card{background:linear-gradient(145deg,rgba(22,54,74,.96),rgba(12,35,52,.96));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 50px #0003}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big-equation{font-size:clamp(36px,6vw,68px);font-weight:1000;text-align:center;color:var(--yellow);padding:20px 8px}
+.explain{font-size:clamp(18px,2.4vw,26px);color:var(--white);line-height:1.5}
+.token{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:12px 17px;border-radius:14px;background:#21475b;color:var(--yellow);font-weight:1000;font-size:clamp(24px,4vw,42px);margin:5px}
+.answer-list{display:grid;gap:12px;margin-top:22px}
+.choice{width:100%;text-align:left;background:#18384d;color:white;border:2px solid transparent;border-radius:15px;padding:16px 19px;font-size:clamp(18px,2.2vw,25px);font-weight:800}
+.choice:hover{border-color:var(--cyan);background:#20465a}
+.choice.correct{border-color:var(--green);background:#124c43}
+.choice.wrong{border-color:var(--red);background:#572d39}
+.feedback{min-height:34px;margin-top:14px;font-size:19px;font-weight:800}
+.rule{display:flex;gap:16px;align-items:flex-start;margin:14px 0;padding:16px;background:#102d40;border-radius:15px}
+.rule b{color:var(--yellow);font-size:25px}
+.rule span{font-size:clamp(17px,2vw,22px);line-height:1.4}
+.action{background:var(--yellow);color:#17202a;padding:14px 22px;border-radius:13px;font-weight:1000;font-size:17px}
+.action.secondary{background:#1d5261;color:white;border:1px solid #3a7784}
+.action:disabled{opacity:.45;cursor:not-allowed}
+.footer{height:68px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(4,17,28,.72)}
+.nav-btn{background:#18384d;color:white;padding:11px 18px;border-radius:12px;font-weight:800}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+.slide-count{color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
+.scoreboard{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.team{background:#102d40;border:1px solid var(--line);border-radius:17px;padding:18px;text-align:center}
+.team strong{display:block;font-size:21px;margin-bottom:8px}
+.score{font-size:40px;font-weight:1000;color:var(--yellow)}
+.score-controls{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.score-controls button{background:#24536a;color:white;border-radius:9px;padding:7px 12px;font-weight:900}
+.timer{font-size:clamp(45px,8vw,80px);font-weight:1000;color:var(--yellow);font-variant-numeric:tabular-nums;text-align:center}
+.timer-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.note{font-size:15px;color:#9eb5c7}
+input[type=text]{width:100%;padding:15px;border-radius:12px;border:1px solid #3c6578;background:#0b2232;color:white;font-size:19px}
+.reveal{display:none;margin-top:15px;padding:16px;border:1px dashed var(--yellow);border-radius:14px;color:var(--yellow);font-size:20px;font-weight:800}
+.reveal.show{display:block}
+/* ===== Layout dua panel: main + papan skor ===== */
+.layout{height:100dvh;display:flex}
+.app{flex:1;min-width:0}
+.score-panel{width:300px;flex:none;border-left:1px solid var(--line);background:rgba(4,17,28,.88);padding:18px 16px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.panel-title{text-align:center;color:var(--cyan);font-weight:900;letter-spacing:2px;font-size:14px}
+.side-team{background:#102d40;border:1px solid var(--line);border-radius:15px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.side-team.leader{border-color:var(--yellow);box-shadow:0 0 14px #ffd16633}
+.side-team .tname{font-weight:900;display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.side-team .crown{opacity:0;font-size:20px;transition:opacity .2s}
+.side-team.leader .crown{opacity:1}
+.side-score{font-size:34px;font-weight:1000;color:var(--yellow);text-align:center;margin:4px 0;font-variant-numeric:tabular-nums}
+.judge-row{display:flex;gap:6px;justify-content:center}
+.judge-row button,.judge-group button{background:#24536a;color:white;border-radius:9px;padding:7px 12px;font-weight:900}
+.judge-row button:hover,.judge-group button:hover{filter:brightness(1.25)}
+.judge-row button.neg,.judge-group button.neg{background:#5b3040}
+.reset-btn{background:#5b3040;color:white;border-radius:11px;padding:10px;font-weight:900;margin-top:auto}
+.judge-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.judge-bar .jlabel{font-size:15px;color:var(--muted);font-weight:800}
+.judge-group{display:flex;align-items:center;gap:6px;background:#102d40;border-radius:11px;padding:6px 9px}
+.judge-group b{color:var(--cyan);font-size:14px;margin-right:2px}
+.judge-group button{padding:6px 10px;font-size:15px;border-radius:8px}
+@media(max-width:700px){
+ .layout{flex-direction:column}
+ .score-panel{width:100%;flex:none;flex-direction:row;flex-wrap:wrap;align-items:stretch;border-left:0;border-top:1px solid var(--line);padding:10px 12px;gap:10px}
+ .panel-title{width:100%}
+ .side-team{flex:1;min-width:140px}
+ .reset-btn{margin:0;width:100%}
+}
+@media(max-width:700px){
+ .topbar{padding:0 12px}.brand{font-size:11px}.small-btn{padding:8px;font-size:12px}
+ main{padding:13px}.grid,.grid.three{grid-template-columns:1fr}
+ .footer{padding:0 12px;height:60px}.nav-btn{padding:10px 13px}
+ .scoreboard{grid-template-columns:1fr}
+ .slide{max-height:100%}
+}
+@media(max-height:600px){
+ .topbar{height:44px}.footer{height:52px}main{padding:10px}
+ .card{padding:18px}p{margin:6px 0}
+}
+:fullscreen{background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="app">
+  <header class="topbar">
+    <div class="brand">✦ LAB ALJABAR / MISI 01</div>
+    <div class="top-actions">
+      <button class="small-btn" id="soundBtn" onclick="toggleSound()">🔊 Suara: Mati</button>
+      <button class="small-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    </div>
+  </header>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+
+  <main id="presentation">
+    <section class="slide active">
+      <div class="hero">
+        <div class="hero symbol">🕵️‍♂️</div>
+        <div class="eyebrow">Misi Matematika Kelas VII</div>
+        <h1>DETEKTIF<br><span class="highlight">ALJABAR</span></h1>
+        <p>Ungkap rahasia <b class="cyan">suku sejenis</b> dan <b class="highlight">suku tidak sejenis</b>. Amati petunjuk, pecahkan kasus, dan buktikan kemampuan timmu!</p>
+        <span class="pill">BERPIKIR</span><span class="pill">BEKERJA SAMA</span><span class="pill">BERANI MENJELASKAN</span>
+        <div style="margin-top:28px"><button class="action" onclick="nextSlide()">MULAI MISI →</button></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">01 / Briefing</div>
+      <h2>Target misi hari ini</h2>
+      <div class="grid">
+        <div class="card"><div class="token">1</div><h3>Mengenali</h3><p>Membedakan suku sejenis dan tidak sejenis.</p></div>
+        <div class="card"><div class="token">2</div><h3>Mengelompokkan</h3><p>Menemukan pasangan suku yang dapat digabungkan.</p></div>
+        <div class="card"><div class="token">3</div><h3>Menyederhanakan</h3><p>Menggabungkan suku sejenis dengan benar.</p></div>
+        <div class="card"><div class="token">4</div><h3>Menjelaskan</h3><p>Menyampaikan alasan, bukan sekadar menebak.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">02 / Pemanasan</div>
+      <h2>Kasus buah di keranjang</h2>
+      <div class="card center">
+        <div style="font-size:clamp(55px,9vw,95px)">🍎 🍎 🍎 &nbsp; + &nbsp; 🍎 🍎</div>
+        <div class="big-equation">3 apel + 2 apel = ?</div>
+        <button class="action" onclick="reveal('fruitAnswer')">BUKA PETUNJUK</button>
+        <div class="reveal" id="fruitAnswer">5 apel. Jenis buahnya sama, jadi jumlahnya dapat digabungkan.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">03 / Tantangan</div>
+      <h2>Bagaimana jika buahnya berbeda?</h2>
+      <div class="card center">
+        <div style="font-size:clamp(55px,9vw,95px)">🍎 🍎 🍎 &nbsp; + &nbsp; 🍊 🍊</div>
+        <div class="big-equation">3 apel + 2 jeruk</div>
+        <p class="explain">Apakah bisa ditulis menjadi <b class="highlight">5 buah</b>?</p>
+        <button class="action" onclick="reveal('fruitDifferent')">LIHAT JAWABAN</button>
+        <div class="reveal" id="fruitDifferent">Tidak jika jenis buahnya perlu dibedakan. Hasilnya tetap 3 apel + 2 jeruk.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">04 / Temukan Pola</div>
+      <h2>Buah berubah menjadi variabel</h2>
+      <div class="grid">
+        <div class="card center"><div style="font-size:50px">🍎 + 🍎</div><div class="big-equation">3x + 5x</div><p>Variabel sama: x</p></div>
+        <div class="card center"><div style="font-size:50px">🍎 + 🍊</div><div class="big-equation">3x + 5y</div><p>Variabel berbeda: x dan y</p></div>
+      </div>
+      <p class="center explain">Huruf mewakili jenis yang sama atau berbeda, seperti simbol buah.</p>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">05 / Bukti pertama</div>
+      <h2>Suku sejenis</h2>
+      <div class="card center">
+        <div class="big-equation">3x + 5x = 8x</div>
+        <p class="explain">Keduanya memiliki variabel <b class="highlight">x</b> dengan pangkat yang sama. Koefisiennya dijumlahkan: 3 + 5 = 8.</p>
+        <div class="pill">3 dan 5 = koefisien</div><div class="pill">x = variabel</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">06 / Bukti kedua</div>
+      <h2>Suku tidak sejenis</h2>
+      <div class="card center">
+        <div class="big-equation">3x + 5y</div>
+        <p class="explain">Tidak dapat digabungkan karena variabelnya berbeda. Bentuk paling sederhana tetap <b class="highlight">3x + 5y</b>.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">07 / Rumus detektif</div>
+      <h2>Periksa dua petunjuk</h2>
+      <div class="card">
+        <div class="rule"><b>01</b><span>Variabel harus <strong>sama</strong>.</span></div>
+        <div class="rule"><b>02</b><span>Pangkat setiap variabel harus <strong>sama</strong>.</span></div>
+        <div class="rule"><b>03</b><span>Koefisien boleh berbeda. Konstanta juga termasuk suku sejenis dengan konstanta lainnya.</span></div>
+      </div>
+      <p class="center"><b class="highlight">Contoh:</b> 4x dan 7x sejenis. 4x dan 4x² tidak sejenis.</p>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">08 / Permainan tim</div>
+      <h2>Detektif Pasangan</h2>
+      <p>Pilih pasangan yang merupakan suku sejenis. Diskusikan alasan sebelum menjawab.</p>
+      <div class="card">
+        <h3>Pasangan A</h3><div class="big-equation">6a dan 9a</div>
+        <div class="answer-list">
+          <button class="choice" onclick="checkChoice(this,true,'Pasangan A benar. Variabel dan pangkatnya sama.')">A. Sejenis</button>
+          <button class="choice" onclick="checkChoice(this,false,'Periksa kembali variabel dan pangkatnya.')">B. Tidak sejenis</button>
+        </div><div class="feedback"></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">09 / Permainan tim</div>
+      <h2>Detektif Pasangan — Babak 2</h2>
+      <div class="card">
+        <h3>Pasangan B</h3><div class="big-equation">5m dan 5n</div>
+        <div class="answer-list">
+          <button class="choice" onclick="checkChoice(this,false,'Variabelnya berbeda: m dan n.')">A. Sejenis</button>
+          <button class="choice" onclick="checkChoice(this,true,'Benar. Variabelnya berbeda sehingga tidak sejenis.')">B. Tidak sejenis</button>
+        </div><div class="feedback"></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">10 / Benar atau salah</div>
+      <h2>Uji ketelitianmu</h2>
+      <div class="card">
+        <div id="tfQuestion" class="explain">Pernyataan 1: 2x dan 8x adalah suku sejenis.</div>
+        <div class="answer-list">
+          <button class="choice" onclick="answerTF(true)">BENAR</button>
+          <button class="choice" onclick="answerTF(false)">SALAH</button>
+        </div>
+        <div class="feedback" id="tfFeedback"></div>
+        <div class="note" id="tfProgress">Pernyataan 1 dari 4</div>
+        <button class="action secondary" id="tfNext" style="display:none;margin-top:14px" onclick="nextTF()">LANJUT →</button>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">11 / Duel Aljabar</div>
+      <h2>Sederhanakan dengan tepat</h2>
+      <div class="grid three">
+        <div class="card center"><div class="pill">MUDAH</div><div class="big-equation">2x + 4x</div><button class="action" onclick="reveal('duel1')">JAWABAN</button><div class="reveal" id="duel1">6x</div></div>
+        <div class="card center"><div class="pill">MENENGAH</div><div class="big-equation">7a + 2b + 3a</div><button class="action" onclick="reveal('duel2')">JAWABAN</button><div class="reveal" id="duel2">10a + 2b</div></div>
+        <div class="card center"><div class="pill">SULIT</div><div class="big-equation">4x² + 3x + 2x²</div><button class="action" onclick="reveal('duel3')">JAWABAN</button><div class="reveal" id="duel3">6x² + 3x</div></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">12 / Pecahkan kasus</div>
+      <h2>Kesalahan Budi</h2>
+      <div class="card">
+        <p class="explain">Budi menyederhanakan:</p>
+        <div class="big-equation">3x + 5y = 8xy</div>
+        <p class="explain">Menurutmu, di bagian mana kesalahan Budi?</p>
+        <button class="action" onclick="reveal('budiAnswer')">UNGKAP KESALAHAN</button>
+        <div class="reveal" id="budiAnswer">Budi menggabungkan suku yang tidak sejenis. Variabel x dan y berbeda. Bentuk yang benar tetap 3x + 5y.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">13 / Papan skor</div>
+      <h2>Rekap poin tim</h2>
+      <p>Jawaban benar: +10 poin. Penjelasan yang tepat: +5 poin. Guru dapat mengatur skor secara manual.</p>
+      <div class="scoreboard">
+        <div class="team"><strong>Tim 1</strong><div class="score" id="score0">0</div><div class="score-controls"><button onclick="addScore(0,-5)">−5</button><button onclick="addScore(0,5)">+5</button><button onclick="addScore(0,10)">+10</button></div></div>
+        <div class="team"><strong>Tim 2</strong><div class="score" id="score1">0</div><div class="score-controls"><button onclick="addScore(1,-5)">−5</button><button onclick="addScore(1,5)">+5</button><button onclick="addScore(1,10)">+10</button></div></div>
+        <div class="team"><strong>Tim 3</strong><div class="score" id="score2">0</div><div class="score-controls"><button onclick="addScore(2,-5)">−5</button><button onclick="addScore(2,5)">+5</button><button onclick="addScore(2,10)">+10</button></div></div>
+      </div>
+      <div class="center" style="margin-top:18px"><button class="action secondary" onclick="resetScores()">RESET SKOR</button></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">14 / Tantangan individu</div>
+      <h2>Exit Ticket</h2>
+      <div class="card">
+        <p class="explain">Tentukan hasil penyederhanaan berikut:</p>
+        <div class="big-equation">5p + 2q + 3p</div>
+        <input type="text" id="exitAnswer" placeholder="Tuliskan jawabanmu, contoh: 8p + 2q">
+        <div style="margin-top:14px"><button class="action" onclick="checkExit()">PERIKSA JAWABAN</button></div>
+        <div class="feedback" id="exitFeedback"></div>
+        <div class="note">Tuliskan juga alasanmu di buku catatan.</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="hero">
+        <div class="hero symbol">🏆</div>
+        <div class="eyebrow">Misi selesai</div>
+        <h1>KASUS<br><span class="highlight">TERPECAHKAN!</span></h1>
+        <p>Ingat: suku sejenis memiliki variabel dan pangkat yang sama. Koefisiennya dapat dijumlahkan atau dikurangkan.</p>
+        <button class="action" onclick="goToSlide(0)">ULANGI MISI ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Sebelumnya</button>
+    <div class="slide-count" id="slideCount">01 / 15</div>
+    <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Berikutnya →</button>
+  </footer>
+</div>
+
+<aside class="score-panel">
+  <div class="panel-title">🏆 PAPAN SKOR</div>
+  <div class="side-team" id="sideTeam0">
+    <div class="tname">Tim 1 <span class="crown">👑</span></div>
+    <div class="side-score" id="sideScore0">0</div>
+    <div class="judge-row"><button onclick="judge(0,5)">+5</button><button onclick="judge(0,10)">+10</button><button class="neg" onclick="judge(0,-5)">−5</button></div>
+  </div>
+  <div class="side-team" id="sideTeam1">
+    <div class="tname">Tim 2 <span class="crown">👑</span></div>
+    <div class="side-score" id="sideScore1">0</div>
+    <div class="judge-row"><button onclick="judge(1,5)">+5</button><button onclick="judge(1,10)">+10</button><button class="neg" onclick="judge(1,-5)">−5</button></div>
+  </div>
+  <div class="side-team" id="sideTeam2">
+    <div class="tname">Tim 3 <span class="crown">👑</span></div>
+    <div class="side-score" id="sideScore2">0</div>
+    <div class="judge-row"><button onclick="judge(2,5)">+5</button><button onclick="judge(2,10)">+10</button><button class="neg" onclick="judge(2,-5)">−5</button></div>
+  </div>
+  <button class="reset-btn" onclick="resetScores()">RESET SKOR</button>
+</aside>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let current = 0;
+function updateSlide(){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+  document.getElementById('slideCount').textContent =
+    String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%';
+  document.getElementById('prevBtn').disabled=current===0;
+  document.getElementById('nextBtn').disabled=current===slides.length-1;
+  document.querySelector('main').scrollTop=0;
+}
+function nextSlide(){if(current<slides.length-1){current++;updateSlide()}}
+function prevSlide(){if(current>0){current--;updateSlide()}}
+function goToSlide(n){current=n;updateSlide()}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();nextSlide()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevSlide()}
+  if(e.key==='Home')goToSlide(0);
+  if(e.key==='End')goToSlide(slides.length-1);
+  if(e.key==='f'||e.key==='F')toggleFullscreen();
+});
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    const p=document.documentElement.requestFullscreen?.();
+    if(p&&p.catch)p.catch(()=>alert('Fullscreen tidak didukung browser ini. Tekan F11.'));
+  }else document.exitFullscreen?.();
+}
+function reveal(id){document.getElementById(id).classList.toggle('show')}
+function checkChoice(btn,correct,message){
+  const parent=btn.closest('.card');
+  parent.querySelectorAll('.choice').forEach(b=>{b.disabled=true});
+  btn.classList.add(correct?'correct':'wrong');
+  parent.querySelector('.feedback').textContent=(correct?'✓ ':'✕ ')+message;
+  parent.querySelector('.feedback').style.color=correct?'var(--green)':'var(--red)';
+}
+let tfIndex=0,tfAnswered=false;
+const tfItems=[
+ {q:'Pernyataan 1: 2x dan 8x adalah suku sejenis.',a:true,why:'Benar. Variabel dan pangkatnya sama.'},
+ {q:'Pernyataan 2: 3a dan 3b adalah suku sejenis.',a:false,why:'Salah. Variabelnya berbeda, yaitu a dan b.'},
+ {q:'Pernyataan 3: 4x² dan 9x² adalah suku sejenis.',a:true,why:'Benar. Variabel dan pangkatnya sama.'},
+ {q:'Pernyataan 4: 5y dan 5y² adalah suku sejenis.',a:false,why:'Salah. Pangkat variabelnya berbeda.'}
+];
+function answerTF(value){
+ if(tfAnswered)return;
+ tfAnswered=true;const item=tfItems[tfIndex],ok=value===item.a;
+ document.getElementById('tfFeedback').textContent=(ok?'✓ Tepat! ':'✕ Belum tepat. ')+item.why;
+ document.getElementById('tfFeedback').style.color=ok?'var(--green)':'var(--red)';
+ document.getElementById('tfNext').style.display='inline-block';
+}
+function nextTF(){
+ tfIndex=(tfIndex+1)%tfItems.length;tfAnswered=false;
+ document.getElementById('tfQuestion').textContent=tfItems[tfIndex].q;
+ document.getElementById('tfFeedback').textContent='';
+ document.getElementById('tfNext').style.display='none';
+ document.getElementById('tfProgress').textContent='Pernyataan '+(tfIndex+1)+' dari 4';
+}
+let scores=[0,0,0];
+function judge(team,amount){addScore(team,amount)}
+function updateLeader(){
+ const max=Math.max(...scores);
+ document.querySelectorAll('.side-team').forEach((el,i)=>el.classList.toggle('leader',max>0&&scores[i]===max));
+}
+function addScore(team,amount){
+ scores[team]=Math.max(0,scores[team]+amount);
+ document.getElementById('score'+team).textContent=scores[team];
+ document.getElementById('sideScore'+team).textContent=scores[team];
+ updateLeader();
+}
+function resetScores(){
+ if(!confirm('Yakin reset semua skor tim menjadi 0?'))return;
+ scores=[0,0,0];
+ scores.forEach((s,i)=>{document.getElementById('score'+i).textContent=s;document.getElementById('sideScore'+i).textContent=s});
+ updateLeader();
+}
+// Bar penilaian otomatis pada setiap slide yang berisi soal/tantangan
+document.querySelectorAll('.slide').forEach(sl=>{
+ if(!sl.querySelector('.choice, .reveal, #exitAnswer'))return;
+ const bar=document.createElement('div');bar.className='judge-bar';
+ bar.innerHTML='<span class="jlabel">⭐ Nilai tim:</span>'+[0,1,2].map(t=>
+   `<div class="judge-group"><b>T${t+1}</b><button onclick="judge(${t},5)">+5</button><button onclick="judge(${t},10)">+10</button><button class="neg" onclick="judge(${t},-5)">−5</button></div>`
+ ).join('');
+ sl.appendChild(bar);
+});
+function checkExit(){
+ const value=document.getElementById('exitAnswer').value.toLowerCase().replace(/\s/g,'').replace(/[×·]/g,'');
+ const feedback=document.getElementById('exitFeedback');
+ const ok=['8p+2q','2q+8p'].includes(value);
+ feedback.textContent=ok?'✓ Benar! 5p + 3p = 8p, sedangkan 2q tetap.':'Belum tepat. Gabungkan 5p dan 3p; suku 2q tetap.';
+ feedback.style.color=ok?'var(--green)':'var(--red)';
+}
+let soundOn=false;
+function toggleSound(){
+ soundOn=!soundOn;
+ document.getElementById('soundBtn').textContent=soundOn?'🔊 Suara: Aktif':'🔊 Suara: Mati';
+ // Audio is intentionally optional; the presentation works without external audio files.
+}
+updateSlide();
+</script>
+</body>
+</html>

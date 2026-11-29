@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD — Menyederhanakan Bentuk Aljabar | Kelas VIII</title>
+<style>
+:root{
+  --accent:#2563eb;
+  --accent-dark:#1e3a8a;
+  --bg:#eef2f8;
+  --ink:#1f2937;
+  --muted:#5b6472;
+  --line:#dde5f0;
+  --ok:#16a34a;
+  --bad:#dc2626;
+  --warn:#f59e0b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:18px 14px 40px}
+a{color:var(--accent)}
+.top{background:linear-gradient(135deg,var(--accent-dark),var(--accent));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+.top .back{display:inline-block;background:#ffffff2e;color:#fff;text-decoration:none;padding:6px 13px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:12px}
+.top .back:hover{background:#ffffff4d}
+.crumb{margin:0 0 6px;font-size:13px;opacity:.9;letter-spacing:.4px}
+.top h1{margin:0 0 6px;font-size:26px;line-height:1.25}
+.lead{margin:0;opacity:.95}
+.target{background:#fff;border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin-bottom:16px;box-shadow:0 3px 12px #0f172a0f}
+.target p{margin:6px 0 0}
+.target ol{margin:8px 0 0;padding-left:22px}
+.section{background:#fff;border-radius:18px;padding:20px 22px;margin-bottom:16px;box-shadow:0 3px 14px #0f172a12}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:bold;color:var(--accent-dark);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sec-desc{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.pemantik{background:#fff8e6;border:1px solid #fde68a;border-radius:14px;padding:16px 18px}
+.pemantik h3{margin:0 0 8px;color:#92400e}
+.tanya{background:#f8fafc;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:15.5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent);color:#fff;font-size:14px}
+tr:nth-child(even) td{background:#f8fafc}
+.example{background:#f1f5f9;border-radius:12px;padding:12px 14px;margin:12px 0;border:1px dashed #cbd5e1}
+.example .lbl{display:block;color:var(--accent-dark);font-weight:bold;margin-bottom:6px}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+details{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0}
+summary{cursor:pointer;font-weight:bold;color:var(--accent-dark)}
+details[open]{background:#fff}
+details p,details li{font-size:15px}
+.level-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.level-btn{border:2px solid var(--line);background:#f8fafc;padding:12px 8px;border-radius:12px;cursor:pointer;font-weight:bold;color:var(--muted);font-size:14px;font-family:inherit}
+.level-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.level-btn.locked{opacity:.5;cursor:not-allowed}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.q.correct{border:2px solid var(--ok);background:#f0fdf4}
+.q.wrong{border:2px solid var(--bad);background:#fef2f2}
+.qt{font-weight:bold;font-size:16.5px;margin-bottom:10px}
+.choices{display:flex;gap:9px;flex-wrap:wrap}
+.choice{flex:1;min-width:120px;border:2px solid var(--line);background:#fff;padding:11px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit;color:inherit}
+.choice:hover{border-color:var(--accent)}
+.choice.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice.ok{background:#dcfce7;border-color:var(--ok);color:#166534}
+.choice.no{background:#fee2e2;border-color:var(--bad);color:#991b1b}
+.inp{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+.inp:focus{outline:none;border-color:var(--accent)}
+.fb{margin-top:10px;font-size:14.5px;display:none}
+.fb.show{display:block}
+.fb.ok-fb{color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:9px 12px}
+.fb.no-fb{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:9px 12px}
+.btn{border:none;padding:12px 18px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;margin:6px 6px 0 0}
+.btn-success{background:var(--ok);color:#fff}
+.btn-light{background:#e2e8f0;color:#1f2937}
+.btn-print{background:var(--accent);color:#fff}
+#hasil{margin-top:14px;font-size:15.5px}
+.score-card{background:#f1f5f9;border-radius:12px;padding:14px;margin-top:12px}
+.score-card b{font-size:20px;color:var(--accent-dark)}
+.misi{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.misi h4{margin:0 0 8px;color:var(--accent-dark)}
+.ident{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:6px}
+.ident label{font-size:13.5px;font-weight:bold;color:var(--muted);display:block;margin-bottom:4px}
+.ident input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;width:100%;background:#f8fafc}
+.refl{display:grid;gap:10px}
+.refl label{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;cursor:pointer}
+.refl input{margin-top:4px;width:18px;height:18px;flex:0 0 auto}
+.lines{border:1px dashed #cbd5e1;border-radius:12px;padding:12px;background:#fcfdff;min-height:110px}
+.lines .ln{border-bottom:1px solid #e2e8f0;height:26px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 0 0}
+@media(min-width:640px){.ident{grid-template-columns:2fr 1fr 1.2fr}}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .top{background:#fff!important;color:#000;border:2px solid #000;border-radius:0}
+  .top .back,.btn,.level-btns{display:none!important}
+  .section{box-shadow:none;border:1px solid #999;page-break-inside:avoid}
+  .choice.ok,.choice.no{background:#fff!important;color:#000!important}
+  details{display:block}
+  details>summary{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="back" href="../index.html">← Beranda Media Belajar</a>
+  <p class="crumb">MATEMATIKA KELAS VIII • BAB 1 — BENTUK ALJABAR</p>
+  <h1>LKPD — Menyederhanakan Bentuk Aljabar</h1>
+  <p class="lead">Menggabungkan suku sejenis, sifat distributif, serta perkalian dan pembagian bentuk aljabar.</p>
+</header>
+
+<section class="section">
+  <div class="ident">
+    <div><label for="nm">Nama Peserta Didik</label><input id="nm" placeholder="Tulis nama lengkap"></div>
+    <div><label for="kl">Kelas</label><input id="kl" placeholder="VIII …" value="VIII"></div>
+    <div><label for="tg">Tanggal</label><input id="tg" type="date"></div>
+  </div>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+</section>
+
+<div class="target">
+  <strong>🎯 Tujuan Pembelajaran</strong>
+  <ol>
+    <li>Menyederhanakan bentuk aljabar dengan menggabungkan suku-suku sejenis.</li>
+    <li>Menggunakan sifat distributif untuk menjabarkan dan memfaktorkan bentuk aljabar sederhana.</li>
+    <li>Melakukan perkalian dan pembagian bentuk aljabar.</li>
+    <li>Menyelesaikan masalah kontekstual dengan bentuk aljabar yang sudah disederhanakan.</li>
+  </ol>
+</div>
+
+<section class="section">
+  <h2 class="sec-title">A. Pertanyaan Pemantik</h2>
+  <div class="pemantik">
+    <h3>💡 Toko alat tulis sekolah</h3>
+    <p>Rani membeli <strong>3 buku</strong> dan <strong>2 pensil</strong>. Sementara itu, Dika membeli <strong>5 buku</strong> dan <strong>4 pensil</strong> yang sama.</p>
+    <p>Jika harga 1 buku = <strong>b</strong> rupiah dan 1 pensil = <strong>p</strong> rupiah, maka belanja Rani adalah <strong>3b + 2p</strong> dan belanja Dika <strong>5b + 4p</strong>.</p>
+    <div class="tanya">
+      Berapa total belanja mereka berdua? Bisakah jawabanmu ditulis lebih singkat, yaitu <strong>8b + 6p</strong>?<br>
+      Mengapa <strong>3b + 2p</strong> tidak boleh disederhanakan menjadi <strong>5bp</strong>?
+    </div>
+    <p>Tulis dugaanmu dahulu, lalu bandingkan dengan bagian B.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">B. Ringkasan Materi</h2>
+
+  <p><strong>1) Suku sejenis</strong> — suku yang memiliki variabel dan pangkat yang sama. Hanya suku sejenis yang boleh digabungkan.</p>
+  <table>
+    <tr><th>Bentuk</th><th>Boleh digabung?</th><th>Hasil</th></tr>
+    <tr><td>3x + 5x</td><td>Ya (sama-sama x)</td><td>8x</td></tr>
+    <tr><td>7a − 2a</td><td>Ya</td><td>5a</td></tr>
+    <tr><td>5a + 3b</td><td>Tidak (variabel berbeda)</td><td>tetap 5a + 3b</td></tr>
+    <tr><td>4x² + 3x</td><td>Tidak (pangkat berbeda)</td><td>tetap 4x² + 3x</td></tr>
+  </table>
+
+  <div class="example">
+    <span class="lbl">2) Sifat distributif: a(b + c) = ab + ac</span>
+    4(x + 3) = 4x + 12<br>
+    2(3x − 5) = 6x − 10<br>
+    −3(2x − 5) = −6x + 15
+  </div>
+
+  <div class="example">
+    <span class="lbl">3) Perkalian dan pembagian</span>
+    2x · 3x = 6x² &nbsp;•&nbsp; x · (x + 5) = x² + 5x<br>
+    12y ÷ 4 = 3y &nbsp;•&nbsp; (6x² + 9x) ÷ 3x = 2x + 3
+  </div>
+
+  <div class="warn">
+    ⚠️ <strong>Kesalahan yang sering terjadi:</strong> 3x + 5 dianggap 8x. Ini salah, karena 3x (suku bervariabel) dan 5 (konstanta) bukan suku sejenis. Yang benar: 3x + 5 sudah paling sederhana.
+  </div>
+
+  <div class="note">
+    💡 <strong>Langkah menyederhanakan:</strong> (1) buka tanda kurung, (2) kumpulkan suku sejenis, (3) jumlahkan koefisiennya, (4) tulis hasil paling sederhana.
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">C. Latihan Bertingkat</h2>
+  <p class="sec-desc">Kerjakan berurutan: <strong>Mudah → Menengah → Sulit (HOTS)</strong>. Raih skor minimal <strong>80</strong> pada satu level untuk membuka level berikutnya. Soal diacak setiap kali dimuat.</p>
+
+  <div class="level-btns">
+    <button class="level-btn active" id="btnLevel1" onclick="pilihLevel(1)">🟢 Level 1<br>Mudah</button>
+    <button class="level-btn locked" id="btnLevel2" onclick="pilihLevel(2)">🟡 Level 2<br>Menengah</button>
+    <button class="level-btn locked" id="btnLevel3" onclick="pilihLevel(3)">🔴 Level 3<br>Sulit (HOTS)</button>
+  </div>
+
+  <div style="border:1px solid var(--line);border-radius:14px;padding:16px">
+    <div class="sec-title" style="font-size:17px" id="judulLevel">🟢 Level 1 — Mudah</div>
+    <div id="petunjuk"></div>
+    <div id="soalContainer"></div>
+    <div>
+      <button class="btn btn-success" onclick="periksa()">✓ Periksa Jawaban</button>
+      <button class="btn btn-light" onclick="tampil()">🔄 Soal Baru</button>
+    </div>
+    <div id="hasil"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">D. Misi Tantangan</h2>
+  <p class="sec-desc">Kerjakan di buku catatan terlebih dahulu, baru buka kunci pembahasan untuk membandingkan.</p>
+
+  <div class="misi">
+    <h4>🕵️ Misi 1 — Menganalisis kesalahan</h4>
+    <p>Seorang siswa menulis:</p>
+    <div class="tanya">“3x + 5 = 8x, karena 3 + 5 = 8.”</div>
+    <p>a) Mengapa cara berpikir ini keliru? b) Berikan satu contoh kasus yang membuktikan jawaban 8x salah. c) Tuliskan bentuk yang benar.</p>
+    <details>
+      <summary>Kunci jawaban dan pembahasan</summary>
+      <p><strong>a)</strong> Keliru karena 3x dan 5 bukan suku sejenis: 3x memiliki variabel x, sedangkan 5 adalah konstanta. Hanya koefisien dari suku sejenis yang boleh dijumlahkan.</p>
+      <p><strong>b)</strong> Uji x = 10. Ruas kiri 3(10) + 5 = 35, sedangkan 8x = 80. Karena 35 ≠ 80, penyederhanaan itu salah.</p>
+      <p><strong>c)</strong> Bentuk yang benar: <strong>3x + 5</strong> (sudah paling sederhana).</p>
+    </details>
+  </div>
+
+  <div class="misi">
+    <h4>📐 Misi 2 — Taman sekolah</h4>
+    <p>Taman berbentuk persegi panjang memiliki panjang <strong>(3x + 2)</strong> meter dan lebar <strong>(x + 5)</strong> meter.</p>
+    <ol>
+      <li>Tentukan keliling taman dalam bentuk paling sederhana.</li>
+      <li>Tentukan luas taman, lalu tuliskan koefisien dari x² dan x.</li>
+      <li>Jika x = 4 meter, hitung keliling dan luasnya.</li>
+    </ol>
+    <details>
+      <summary>Kunci jawaban dan pembahasan</summary>
+      <p><strong>1)</strong> Keliling = 2(p + l) = 2((3x + 2) + (x + 5)) = 2(4x + 7) = <strong>8x + 14</strong> meter.</p>
+      <p><strong>2)</strong> Luas = (3x + 2)(x + 5) = 3x² + 15x + 2x + 10 = <strong>3x² + 17x + 10</strong>. Koefisien x² = <strong>3</strong>, koefisien x = <strong>17</strong>.</p>
+      <p><strong>3)</strong> x = 4: keliling = 8(4) + 14 = <strong>46 m</strong>; luas = 3(16) + 17(4) + 10 = 48 + 68 + 10 = <strong>126 m²</strong>.</p>
+    </details>
+  </div>
+
+  <div class="misi">
+    <h4>🧩 Misi 3 — Tebak bentuk asal</h4>
+    <p>Hasil penyederhanaan suatu bentuk adalah <strong>5p + 15q</strong>. Tuliskan dua bentuk berbeda sebelum disederhanakan, yang keduanya menghasilkan bentuk tersebut.</p>
+    <details>
+      <summary>Kunci jawaban dan pembahasan</summary>
+      <p>Contoh 1: <strong>4(2p + 3q) − 3(p − q)</strong> = 8p + 12q − 3p + 3q = 5p + 15q.<br>
+      Contoh 2: <strong>5(p + 3q)</strong> (bentuk distributif).<br>
+      Jawaban lain tetap benar selama penjabarannya menghasilkan 5p + 15q.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">E. Lembar Kerja — Tulis Penyelesaianmu</h2>
+  <p class="sec-desc">Sederhanakan setiap bentuk berikut. Tulis langkahnya, bukan hanya hasil akhir.</p>
+  <table>
+    <tr><th style="width:52%">Bentuk aljabar</th><th>Langkah &amp; hasil</th></tr>
+    <tr><td>5a + 3b − 2a + b</td><td>&nbsp;</td></tr>
+    <tr><td>2(3x − 4) + 5</td><td>&nbsp;</td></tr>
+    <tr><td>4(2p + 3q) − 3(p − q)</td><td>&nbsp;</td></tr>
+    <tr><td>(6x² + 9x) ÷ 3x</td><td>&nbsp;</td></tr>
+    <tr><td>3(2x − 1) − 2(x + 4)</td><td>&nbsp;</td></tr>
+    <tr><td>(8x²y − 12xy²) ÷ 4xy</td><td>&nbsp;</td></tr>
+  </table>
+  <details>
+    <summary>Kunci lembar kerja</summary>
+    <ol>
+      <li>5a − 2a + 3b + b = <strong>3a + 4b</strong></li>
+      <li>6x − 8 + 5 = <strong>6x − 3</strong></li>
+      <li>8p + 12q − 3p + 3q = <strong>5p + 15q</strong></li>
+      <li>6x² ÷ 3x + 9x ÷ 3x = <strong>2x + 3</strong></li>
+      <li>6x − 3 − 2x − 8 = <strong>4x − 11</strong></li>
+      <li>8x²y ÷ 4xy − 12xy² ÷ 4xy = <strong>2x − 3y</strong></li>
+    </ol>
+  </details>
+</section>
+
+<section class="section">
+  <h2 class="sec-title">F. Refleksi</h2>
+  <div class="refl">
+    <label><input type="checkbox"> Saya dapat menggabungkan suku sejenis dengan benar.</label>
+    <label><input type="checkbox"> Saya dapat menggunakan sifat distributif untuk membuka tanda kurung.</label>
+    <label><input type="checkbox"> Saya dapat mengalikan dan membagi bentuk aljabar.</label>
+    <label><input type="checkbox"> Saya masih perlu berlatih pada bagian …</label>
+  </div>
+  <p class="sec-desc" style="margin-top:14px">Tulis satu hal yang paling sulit dan satu hal yang sudah kamu kuasai hari ini:</p>
+  <div class="lines"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+
+<footer>LKPD Matematika Kelas VIII · SMP-IT Al-Faruq Wahdah Islamiyah Gorontalo</footer>
+</div>
+
+<script>
+/* =========================================================
+   BANK SOAL — 3 LEVEL
+   tipe "pilihan" : p = pilihan, k = index kunci
+   tipe "isian"   : a = daftar jawaban yang diterima
+========================================================= */
+const bank = {
+
+1:{
+  judul:"🟢 Level 1 — Mudah",
+  petunjuk:"Pilih satu jawaban yang paling tepat. Perhatikan tanda dan jenis sukunya.",
+  soal:[
+    {tipe:"pilihan", q:"Hasil dari 3x + 5x adalah …", p:["8x","8x²","15x","8"], k:0,
+     e:"3x dan 5x sejenis, jadi koefisiennya dijumlahkan: 3 + 5 = 8 → 8x."},
+    {tipe:"pilihan", q:"Hasil dari 7a − 2a adalah …", p:["9a","5a","5a²","14a"], k:1,
+     e:"Keduanya suku sejenis. 7 − 2 = 5 → 5a."},
+    {tipe:"pilihan", q:"Bentuk 4(x + 3) jika dijabarkan adalah …", p:["4x + 3","x + 12","4x + 12","4x + 7"], k:2,
+     e:"Sifat distributif: 4 dikalikan ke setiap suku dalam kurung → 4x + 12."},
+    {tipe:"pilihan", q:"Hasil dari 2x · 3x adalah …", p:["6x","5x","6x²","6x³"], k:2,
+     e:"Kalikan koefisiennya (2 × 3 = 6) dan variabelnya (x · x = x²) → 6x²."},
+    {tipe:"pilihan", q:"Hasil dari 12y ÷ 4 adalah …", p:["3y","8y","3","48y"], k:0,
+     e:"12 ÷ 4 = 3, variabel y tetap → 3y."},
+    {tipe:"pilihan", q:"Hasil dari −3(2x − 5) adalah …", p:["−6x − 15","−6x + 15","6x − 15","−6x − 5"], k:1,
+     e:"−3 · 2x = −6x dan −3 · (−5) = +15 → −6x + 15."},
+    {tipe:"pilihan", q:"Bentuk 5a + 3b dapat disederhanakan menjadi …", p:["8ab","8a + 8b","tetap 5a + 3b","8(a + b)"], k:2,
+     e:"a dan b variabel berbeda, jadi bukan suku sejenis dan tidak dapat digabungkan."}
+  ]
+},
+
+2:{
+  judul:"🟡 Level 2 — Menengah",
+  petunjuk:"Tulis jawabanmu pada kolom yang tersedia, tanpa spasi. Contoh: 3a+4b atau 6x-3. Gunakan x^2 untuk x kuadrat.",
+  soal:[
+    {tipe:"isian", q:"Sederhanakan: 5a + 3b − 2a + b", a:["3a+4b","4b+3a"],
+     e:"Kumpulkan sejenis: 5a − 2a = 3a dan 3b + b = 4b → 3a + 4b."},
+    {tipe:"isian", q:"Sederhanakan: 2(3x − 4) + 5", a:["6x-3","-3+6x"],
+     e:"6x − 8 + 5 = 6x − 3."},
+    {tipe:"isian", q:"Sederhanakan: 4(2p + 3q) − 3(p − q)", a:["5p+15q","15q+5p"],
+     e:"8p + 12q − 3p + 3q = 5p + 15q."},
+    {tipe:"isian", q:"Sederhanakan: (6x² + 9x) ÷ 3x", a:["2x+3","3+2x"],
+     e:"Bagi tiap suku: 6x² ÷ 3x = 2x dan 9x ÷ 3x = 3 → 2x + 3."},
+    {tipe:"isian", q:"Sederhanakan: 3(2x − 1) − 2(x + 4)", a:["4x-11","-11+4x"],
+     e:"6x − 3 − 2x − 8 = 4x − 11."},
+    {tipe:"isian", q:"Sederhanakan: x(x + 5)", a:["x2+5x","5x+x2","x^2+5x"],
+     e:"x dikalikan x = x² dan x dikalikan 5 = 5x → x² + 5x."},
+    {tipe:"isian", q:"Sederhanakan: 5(2a − 3) − 2(a − 7)", a:["8a-1","-1+8a"],
+     e:"10a − 15 − 2a + 14 = 8a − 1."}
+  ]
+},
+
+3:{
+  judul:"🔴 Level 3 — Sulit (HOTS)",
+  petunjuk:"Baca situasinya dengan teliti, lalu gunakan bentuk aljabar untuk menyelesaikannya.",
+  soal:[
+    {tipe:"isian", q:"Persegi panjang memiliki panjang (3x + 2) dan lebar (x + 5). Tuliskan kelilingnya dalam bentuk paling sederhana.", a:["8x+14","14+8x"],
+     e:"Keliling = 2((3x + 2) + (x + 5)) = 2(4x + 7) = 8x + 14."},
+    {tipe:"isian", q:"Dari persegi panjang di atas, tuliskan luasnya (gunakan x^2 untuk x kuadrat).", a:["3x2+17x+10","3x^2+17x+10"],
+     e:"(3x + 2)(x + 5) = 3x² + 15x + 2x + 10 = 3x² + 17x + 10."},
+    {tipe:"isian", q:"Jika x = 4 pada persegi panjang tersebut, berapa kelilingnya (dalam meter)?", a:["46"],
+     e:"8(4) + 14 = 32 + 14 = 46 meter."},
+    {tipe:"isian", q:"Sederhanakan: (8x²y − 12xy²) ÷ 4xy", a:["2x-3y","-3y+2x"],
+     e:"8x²y ÷ 4xy = 2x dan 12xy² ÷ 4xy = 3y → 2x − 3y."},
+    {tipe:"pilihan", q:"Hasil dari 2(3x + 4) − (x − 6) adalah …",
+     p:["5x + 2","5x + 14","7x + 2","5x − 2"], k:1,
+     e:"6x + 8 − x + 6 = 5x + 14. Tanda minus di depan kurung mengubah −6 menjadi +6."},
+    {tipe:"pilihan", q:"Sebuah bentuk disederhanakan menjadi 4x + 10. Manakah bentuk asal yang mungkin?",
+     p:["2(2x + 5)","4(x + 10)","2(2x + 10)","4x + 5 + 5x"], k:0,
+     e:"2(2x + 5) = 4x + 10. Pilihan lain menghasilkan 4x + 40, 4x + 20, dan 9x + 5."}
+  ]
+}
+
+};
+
+/* =========================================================
+   MESIN KUIS
+========================================================= */
+let lvl = 1;
+let soalAktif = [];
+let dipilih = [];
+let lulus = {1:false, 2:false, 3:false};
+
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/rp/g, "")
+    .replace(/[\s.,]/g, "")
+    .replace(/[−–—]/g, "-")
+    .replace(/[×·∙]/g, "*")
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, d => "0123456789"["⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(d)])
+    .replace(/\^/g, "");
+}
+
+function acak(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pilihLevel(n){
+  if(n > 1 && !lulus[n - 1]){
+    alert("Selesaikan Level " + (n - 1) + " terlebih dahulu (skor minimal 80).");
+    return;
+  }
+  lvl = n;
+  document.querySelectorAll(".level-btn")
+    .forEach((b, i) => b.classList.toggle("active", i === n - 1));
+  tampil();
+}
+
+function tampil(){
+  const b = bank[lvl];
+  document.getElementById("judulLevel").textContent = b.judul;
+  document.getElementById("petunjuk").innerHTML = "<p>📌 " + b.petunjuk + "</p>";
+
+  soalAktif = acak(b.soal).slice(0, Math.min(5, b.soal.length));
+  dipilih = new Array(soalAktif.length).fill(null);
+
+  let html = "";
+  soalAktif.forEach((s, i) => {
+    let isi;
+    if(s.tipe === "pilihan"){
+      isi = '<div class="choices">' +
+        s.p.map((c, j) =>
+          '<button class="choice" id="c-' + i + '-' + j + '" onclick="pilih(' + i + ',' + j + ')">' + c + '</button>'
+        ).join("") + '</div>';
+    } else {
+      isi = '<input class="inp" id="in-' + i + '" placeholder="Tulis jawabanmu di sini...">';
+    }
+    html += '<div class="q" id="q-' + i + '">' +
+      '<div class="qt">' + (i + 1) + '. ' + s.q + '</div>' + isi +
+      '<div class="fb" id="fb-' + i + '"></div></div>';
+  });
+
+  document.getElementById("soalContainer").innerHTML = html;
+  document.getElementById("hasil").innerHTML = "";
+}
+
+function pilih(i, j){
+  dipilih[i] = j;
+  soalAktif.forEach((s, idx) => {
+    if(s.tipe !== "pilihan") return;
+    s.p.forEach((c, k) => {
+      const el = document.getElementById("c-" + idx + "-" + k);
+      if(el) el.classList.toggle("sel", idx === i && k === j);
+    });
+  });
+}
+
+function periksa(){
+  let kosong = false;
+  soalAktif.forEach((s, i) => {
+    if(s.tipe === "pilihan" && dipilih[i] === null) kosong = true;
+    if(s.tipe === "isian"){
+      const el = document.getElementById("in-" + i);
+      if(!el || !el.value.trim()) kosong = true;
+    }
+  });
+  if(kosong){ alert("Jawab semua soal terlebih dahulu."); return; }
+
+  let benar = 0;
+  soalAktif.forEach((s, i) => {
+    const box = document.getElementById("q-" + i);
+    const fb = document.getElementById("fb-" + i);
+    let ok = false, tampilJawab = "";
+
+    if(s.tipe === "pilihan"){
+      ok = dipilih[i] === s.k;
+      tampilJawab = s.p[s.k];
+      s.p.forEach((c, j) => {
+        const btn = document.getElementById("c-" + i + "-" + j);
+        btn.classList.remove("sel", "ok", "no");
+        if(j === s.k) btn.classList.add("ok");
+        else if(j === dipilih[i]) btn.classList.add("no");
+      });
+    } else {
+      const el = document.getElementById("in-" + i);
+      ok = s.a.some(a => norm(a) === norm(el.value));
+      tampilJawab = s.a[0];
+    }
+
+    if(ok) benar++;
+    box.classList.remove("correct", "wrong");
+    box.classList.add(ok ? "correct" : "wrong");
+    fb.className = "fb show " + (ok ? "ok-fb" : "no-fb");
+    fb.innerHTML = ok
+      ? "✅ Tepat. " + s.e
+      : "❌ Belum tepat. Jawaban benar: <strong>" + tampilJawab + "</strong>.<br>" + s.e;
+  });
+
+  const skor = Math.round(benar / soalAktif.length * 100);
+  const lulusLvl = skor >= 80;
+  if(lulusLvl) lulus[lvl] = true;
+
+  let pesan = "Benar " + benar + " dari " + soalAktif.length + " soal.";
+  if(lulusLvl && lvl < 3){
+    document.getElementById("btnLevel" + (lvl + 1)).classList.remove("locked");
+    pesan += " Level berikutnya terbuka. 🎉";
+  } else if(lulusLvl){
+    pesan += " Semua level selesai — luar biasa! 🏆";
+  } else {
+    pesan += " Coba lagi agar mencapai skor 80.";
+  }
+
+  const nama = document.getElementById("nm").value.trim();
+  document.getElementById("hasil").innerHTML =
+    '<div class="score-card"><b>Skor: ' + skor + '</b> / 100 — ' + pesan +
+    (nama ? '<br><small>Nama: ' + nama.replace(/</g, "&lt;") + '</small>' : '') + '</div>';
+}
+
+document.getElementById("tg").valueAsDate = new Date();
+tampil();
+</script>
+</body>
+</html>
